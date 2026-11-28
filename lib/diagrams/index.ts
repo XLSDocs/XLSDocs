@@ -21,6 +21,9 @@ import { textjoin } from './textjoin';
 import { rankEq } from './rank-eq';
 import { large } from './large';
 import { textsplit } from './textsplit';
+import { offset } from './offset';
+import { sequence } from './sequence';
+import { transpose } from './transpose';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -46,4 +49,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   'rank-eq': rankEq,
   large,
   textsplit,
+  offset,
+  sequence,
+  transpose,
 };

@@ -58,6 +58,7 @@ const isNumeric = (v: string | number) =>
 
 /** Colors each argument reference in the formula the same as its range. */
 function ColoredFormula({ spec }: { spec: DiagramSpec }) {
+  if (spec.args.length === 0) return <>{spec.formula}</>;
   const refs = [...spec.args].sort((a, b) => b.ref.length - a.ref.length);
   const re = new RegExp(
     `(?<![A-Za-z0-9$:])(${refs.map((a) => escapeRe(a.ref)).join('|')})(?![0-9:])`,
