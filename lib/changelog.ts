@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-11-28',
+    title: '3 more interactive function diagrams: OFFSET, SEQUENCE, TRANSPOSE',
+    description:
+      "25 functions now have a \"how it works\" diagram. OFFSET shows a reference physically shifting to a new cell. TRANSPOSE shows rows and columns swapping places. SEQUENCE is the first diagram for a function with no input cells at all — it generates a grid purely from the numbers typed into the formula itself.",
+    tags: ['Improvement'],
+    href: '/docs/lookup/offset',
+  },
+  {
+    date: '2026-11-28',
     title: '3 more interactive function diagrams: RANK.EQ, LARGE, TEXTSPLIT',
     description:
       "The diagram library is now 22 functions deep. RANK.EQ and LARGE share one small tied-scores dataset to show how ties are handled two different ways — sharing a rank vs. not skipping a duplicate when picking the kth-largest. TEXTSPLIT shows a single cell breaking apart into several, the reverse direction from TEXTJOIN's diagram added last round.",
