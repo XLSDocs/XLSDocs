@@ -18,6 +18,9 @@ import { filterFn } from './filter';
 import { unique } from './unique';
 import { sortFn } from './sort';
 import { textjoin } from './textjoin';
+import { rankEq } from './rank-eq';
+import { large } from './large';
+import { textsplit } from './textsplit';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -40,4 +43,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   unique,
   sort: sortFn,
   textjoin,
+  'rank-eq': rankEq,
+  large,
+  textsplit,
 };
