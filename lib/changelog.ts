@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-11-28',
+    title: '3 more interactive function diagrams: RANK.EQ, LARGE, TEXTSPLIT',
+    description:
+      "The diagram library is now 22 functions deep. RANK.EQ and LARGE share one small tied-scores dataset to show how ties are handled two different ways — sharing a rank vs. not skipping a duplicate when picking the kth-largest. TEXTSPLIT shows a single cell breaking apart into several, the reverse direction from TEXTJOIN's diagram added last round.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/rank-eq',
+  },
+  {
     date: '2026-11-27',
     title: '3 more interactive function diagrams: UNIQUE, SORT, TEXTJOIN',
     description:
