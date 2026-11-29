@@ -24,6 +24,9 @@ import { textsplit } from './textsplit';
 import { offset } from './offset';
 import { sequence } from './sequence';
 import { transpose } from './transpose';
+import { switchFn } from './switch';
+import { networkdays } from './networkdays';
+import { choose } from './choose';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -52,4 +55,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   offset,
   sequence,
   transpose,
+  switch: switchFn,
+  networkdays,
+  choose,
 };
