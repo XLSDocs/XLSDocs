@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-11-29',
+    title: '3 more interactive function diagrams: SWITCH, NETWORKDAYS, CHOOSE',
+    description:
+      "28 functions now have a \"how it works\" diagram. SWITCH shows a value checked against a list in order until one matches. NETWORKDAYS shows a date range shrinking as weekends and holidays get excluded from the count. CHOOSE shows one value picked out of a fixed list by its position.",
+    tags: ['Improvement'],
+    href: '/docs/logical/switch',
+  },
+  {
     date: '2026-11-28',
     title: '3 more interactive function diagrams: OFFSET, SEQUENCE, TRANSPOSE',
     description:
