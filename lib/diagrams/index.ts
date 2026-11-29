@@ -27,6 +27,9 @@ import { transpose } from './transpose';
 import { switchFn } from './switch';
 import { networkdays } from './networkdays';
 import { choose } from './choose';
+import { mid } from './mid';
+import { edate } from './edate';
+import { groupby } from './groupby';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -58,4 +61,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   switch: switchFn,
   networkdays,
   choose,
+  mid,
+  edate,
+  groupby,
 };
