@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-11-29',
+    title: '3 more interactive function diagrams: MID, EDATE, GROUPBY',
+    description:
+      "31 functions now have a \"how it works\" diagram. MID shows a chunk of text getting pulled out of the middle of a string. EDATE shows a date landing on the last valid day of a shorter month when a straight calendar shift would overshoot. GROUPBY shows the full PivotTable-style move: 6 raw rows collapsing into 3 grouped totals.",
+    tags: ['Improvement'],
+    href: '/docs/lookup/groupby',
+  },
+  {
+    date: '2026-11-29',
     title: '3 more interactive function diagrams: SWITCH, NETWORKDAYS, CHOOSE',
     description:
       "28 functions now have a \"how it works\" diagram. SWITCH shows a value checked against a list in order until one matches. NETWORKDAYS shows a date range shrinking as weekends and holidays get excluded from the count. CHOOSE shows one value picked out of a fixed list by its position.",
