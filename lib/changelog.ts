@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-11-30',
+    title: '3 more interactive function diagrams: WORKDAY, HSTACK, PMT',
+    description:
+      "34 functions now have a \"how it works\" diagram. WORKDAY shows a start date stepping forward day by day, skipping weekends and holidays, to land on a working day. HSTACK shows two separate columns getting laid side by side into one combined array. PMT shows a loan's rate, term, and amount collapsing into a single monthly payment.",
+    tags: ['Improvement'],
+    href: '/docs/financial/pmt',
+  },
+  {
     date: '2026-11-29',
     title: '3 more interactive function diagrams: MID, EDATE, GROUPBY',
     description:
