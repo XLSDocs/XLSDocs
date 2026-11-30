@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-11-30',
+    title: '3 more interactive function diagrams: VSTACK, TEXTBEFORE, DATEDIF',
+    description:
+      "37 functions now have a \"how it works\" diagram. VSTACK shows two columns of different lengths stacking into one. TEXTBEFORE shows an email address getting cut right before its \"@\". DATEDIF shows a date range collapsing into a single elapsed-year count.",
+    tags: ['Improvement'],
+    href: '/docs/date/datedif',
+  },
+  {
+    date: '2026-11-30',
     title: '3 more interactive function diagrams: WORKDAY, HSTACK, PMT',
     description:
       "34 functions now have a \"how it works\" diagram. WORKDAY shows a start date stepping forward day by day, skipping weekends and holidays, to land on a working day. HSTACK shows two separate columns getting laid side by side into one combined array. PMT shows a loan's rate, term, and amount collapsing into a single monthly payment.",
