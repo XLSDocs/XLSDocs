@@ -30,6 +30,9 @@ import { choose } from './choose';
 import { mid } from './mid';
 import { edate } from './edate';
 import { groupby } from './groupby';
+import { workday } from './workday';
+import { hstack } from './hstack';
+import { pmt } from './pmt';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -64,4 +67,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   mid,
   edate,
   groupby,
+  workday,
+  hstack,
+  pmt,
 };
