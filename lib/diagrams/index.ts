@@ -33,6 +33,9 @@ import { groupby } from './groupby';
 import { workday } from './workday';
 import { hstack } from './hstack';
 import { pmt } from './pmt';
+import { vstack } from './vstack';
+import { textbefore } from './textbefore';
+import { datedif } from './datedif';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -70,4 +73,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   workday,
   hstack,
   pmt,
+  vstack,
+  textbefore,
+  datedif,
 };
