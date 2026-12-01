@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-01',
+    title: '3 more interactive function diagrams: IFS, SUBSTITUTE, FV',
+    description:
+      "43 functions now have a \"how it works\" diagram. IFS shows a value checked against grade thresholds in order, stopping at the first match. SUBSTITUTE shows a specific occurrence of repeated text getting swapped out while an earlier match stays untouched. FV shows a series of monthly deposits compounding into a single future balance.",
+    tags: ['Improvement'],
+    href: '/docs/financial/fv',
+  },
+  {
+    date: '2026-12-01',
     title: '3 more interactive function diagrams: TEXTAFTER, EOMONTH, NPV',
     description:
       "40 functions now have a \"how it works\" diagram. TEXTAFTER shows an email address getting cut right after its \"@\", the mirror of TEXTBEFORE. EOMONTH shows a date jumping straight to the last day of a month several months away, ignoring the original day entirely. NPV shows a series of future cash flows getting discounted and summed into a single value.",
