@@ -39,6 +39,9 @@ import { datedif } from './datedif';
 import { textafter } from './textafter';
 import { eomonth } from './eomonth';
 import { npv } from './npv';
+import { ifs } from './ifs';
+import { substitute } from './substitute';
+import { fv } from './fv';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -82,4 +85,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   textafter,
   eomonth,
   npv,
+  ifs,
+  substitute,
+  fv,
 };
