@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-01',
+    title: '3 more interactive function diagrams: TEXTAFTER, EOMONTH, NPV',
+    description:
+      "40 functions now have a \"how it works\" diagram. TEXTAFTER shows an email address getting cut right after its \"@\", the mirror of TEXTBEFORE. EOMONTH shows a date jumping straight to the last day of a month several months away, ignoring the original day entirely. NPV shows a series of future cash flows getting discounted and summed into a single value.",
+    tags: ['Improvement'],
+    href: '/docs/financial/npv',
+  },
+  {
     date: '2026-11-30',
     title: '3 more interactive function diagrams: VSTACK, TEXTBEFORE, DATEDIF',
     description:
