@@ -36,6 +36,9 @@ import { pmt } from './pmt';
 import { vstack } from './vstack';
 import { textbefore } from './textbefore';
 import { datedif } from './datedif';
+import { textafter } from './textafter';
+import { eomonth } from './eomonth';
+import { npv } from './npv';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -76,4 +79,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   vstack,
   textbefore,
   datedif,
+  textafter,
+  eomonth,
+  npv,
 };
