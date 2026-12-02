@@ -48,6 +48,9 @@ import { irr } from './irr';
 import { right } from './right';
 import { weekday } from './weekday';
 import { pv } from './pv';
+import { nper } from './nper';
+import { yearfrac } from './yearfrac';
+import { proper } from './proper';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -100,4 +103,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   right,
   weekday,
   pv,
+  nper,
+  yearfrac,
+  proper,
 };
