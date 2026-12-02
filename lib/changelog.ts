@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-02',
+    title: '3 more interactive function diagrams: LEFT, DATE, IRR',
+    description:
+      "46 functions now have a \"how it works\" diagram. LEFT shows a fixed-length chunk getting pulled off the start of a string. DATE shows an out-of-range month rolling over into the next year instead of being rejected. IRR shows a 5-period cash-flow stream collapsing into the single rate that makes it break even.",
+    tags: ['Improvement'],
+    href: '/docs/financial/irr',
+  },
+  {
     date: '2026-12-01',
     title: '3 more interactive function diagrams: IFS, SUBSTITUTE, FV',
     description:
