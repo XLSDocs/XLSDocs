@@ -42,6 +42,9 @@ import { npv } from './npv';
 import { ifs } from './ifs';
 import { substitute } from './substitute';
 import { fv } from './fv';
+import { left } from './left';
+import { date } from './date';
+import { irr } from './irr';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -88,4 +91,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   ifs,
   substitute,
   fv,
+  left,
+  date,
+  irr,
 };
