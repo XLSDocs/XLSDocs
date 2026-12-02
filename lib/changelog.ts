@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-02',
+    title: '3 more interactive function diagrams: RIGHT, WEEKDAY, PV',
+    description:
+      "49 functions now have a \"how it works\" diagram. RIGHT shows a fixed-length chunk getting pulled off the end of a string, the mirror of LEFT. WEEKDAY shows a date landing on a specific numbered day of the week. PV shows a series of future payments discounting down into a single lump sum today.",
+    tags: ['Improvement'],
+    href: '/docs/financial/pv',
+  },
+  {
+    date: '2026-12-02',
     title: '3 more interactive function diagrams: LEFT, DATE, IRR',
     description:
       "46 functions now have a \"how it works\" diagram. LEFT shows a fixed-length chunk getting pulled off the start of a string. DATE shows an out-of-range month rolling over into the next year instead of being rejected. IRR shows a 5-period cash-flow stream collapsing into the single rate that makes it break even.",
