@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-02',
+    title: '3 more interactive function diagrams: NPER, YEARFRAC, PROPER',
+    description:
+      "52 functions now have a \"how it works\" diagram. NPER closes the loop on the financial family, confirming the same rate/payment/present-value inputs PV and FV used both mean exactly 24 periods. YEARFRAC shows a date gap collapsing into a decimal fraction of a year instead of a whole count. PROPER shows an all-lowercase string getting title-cased word by word.",
+    tags: ['Improvement'],
+    href: '/docs/financial/nper',
+  },
+  {
+    date: '2026-12-02',
     title: '3 more interactive function diagrams: RIGHT, WEEKDAY, PV',
     description:
       "49 functions now have a \"how it works\" diagram. RIGHT shows a fixed-length chunk getting pulled off the end of a string, the mirror of LEFT. WEEKDAY shows a date landing on a specific numbered day of the week. PV shows a series of future payments discounting down into a single lump sum today.",
