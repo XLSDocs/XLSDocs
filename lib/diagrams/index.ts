@@ -45,6 +45,9 @@ import { fv } from './fv';
 import { left } from './left';
 import { date } from './date';
 import { irr } from './irr';
+import { right } from './right';
+import { weekday } from './weekday';
+import { pv } from './pv';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -94,4 +97,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   left,
   date,
   irr,
+  right,
+  weekday,
+  pv,
 };
