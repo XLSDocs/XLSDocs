@@ -216,7 +216,8 @@ export function FunctionDiagram({ fn, spec: specProp }: { fn?: string; spec?: Di
               return (
                 <text key={ref} x={x} y={rowY(r + 1) + 21}
                   textAnchor={align === 'right' ? 'end' : align === 'center' ? 'middle' : 'start'}
-                  fontSize={13} fontWeight={bold ? 600 : 400} fill={FG}>
+                  fontSize={13} fontWeight={bold ? 600 : 400} fill={FG}
+                  style={{ whiteSpace: 'pre' }}>
                   {String(v)}
                 </text>
               );

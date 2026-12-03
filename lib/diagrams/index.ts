@@ -57,6 +57,9 @@ import { rate } from './rate';
 import { small } from './small';
 import { len } from './len';
 import { mod } from './mod';
+import { trim } from './trim';
+import { year } from './year';
+import { text } from './text';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -118,4 +121,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   small,
   len,
   mod,
+  trim,
+  year,
+  text,
 };
