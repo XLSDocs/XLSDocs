@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-03',
+    title: '3 more interactive function diagrams: TRIM, YEAR, TEXT',
+    description:
+      "61 functions now have a \"how it works\" diagram. TRIM shows stray spaces at the edges and doubled-up spaces in the middle of a string collapsing down to one clean gap. YEAR shows a full date collapsing into just its year. TEXT shows a plain number getting a format code applied, turning it into a formatted string like \"$1,234.50\".",
+    tags: ['Improvement'],
+    href: '/docs/text/text',
+  },
+  {
+    date: '2026-12-03',
     title: '3 more interactive function diagrams: SMALL, LEN, MOD',
     description:
       "58 functions now have a \"how it works\" diagram. SMALL shows the same tied scores LARGE already uses, this time sorted the other direction to find the 2nd-smallest instead of 2nd-largest. LEN shows a string collapsing into a plain character count. MOD shows a division problem keeping only the leftover remainder.",
