@@ -51,6 +51,9 @@ import { pv } from './pv';
 import { nper } from './nper';
 import { yearfrac } from './yearfrac';
 import { proper } from './proper';
+import { concat } from './concat';
+import { round } from './round';
+import { rate } from './rate';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -106,4 +109,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   nper,
   yearfrac,
   proper,
+  concat,
+  round,
+  rate,
 };
