@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-03',
+    title: '3 more interactive function diagrams: CONCAT, ROUND, RATE',
+    description:
+      "55 functions now have a \"how it works\" diagram. CONCAT shows text and a literal separator getting glued together with no delimiter argument to configure, unlike TEXTJOIN. ROUND shows the one hidden digit that decides whether a number rounds up or down. RATE completes the financial family, solving backward for the periodic rate behind the same payment stream PV, FV, and NPER all share.",
+    tags: ['Improvement'],
+    href: '/docs/financial/rate',
+  },
+  {
     date: '2026-12-02',
     title: '3 more interactive function diagrams: NPER, YEARFRAC, PROPER',
     description:
