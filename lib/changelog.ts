@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-03',
+    title: '3 more interactive function diagrams: SMALL, LEN, MOD',
+    description:
+      "58 functions now have a \"how it works\" diagram. SMALL shows the same tied scores LARGE already uses, this time sorted the other direction to find the 2nd-smallest instead of 2nd-largest. LEN shows a string collapsing into a plain character count. MOD shows a division problem keeping only the leftover remainder.",
+    tags: ['Improvement'],
+    href: '/docs/math/mod',
+  },
+  {
+    date: '2026-12-03',
     title: '3 more interactive function diagrams: CONCAT, ROUND, RATE',
     description:
       "55 functions now have a \"how it works\" diagram. CONCAT shows text and a literal separator getting glued together with no delimiter argument to configure, unlike TEXTJOIN. ROUND shows the one hidden digit that decides whether a number rounds up or down. RATE completes the financial family, solving backward for the periodic rate behind the same payment stream PV, FV, and NPER all share.",
