@@ -54,6 +54,9 @@ import { proper } from './proper';
 import { concat } from './concat';
 import { round } from './round';
 import { rate } from './rate';
+import { small } from './small';
+import { len } from './len';
+import { mod } from './mod';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -112,4 +115,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   concat,
   round,
   rate,
+  small,
+  len,
+  mod,
 };
