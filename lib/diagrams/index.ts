@@ -60,6 +60,9 @@ import { mod } from './mod';
 import { trim } from './trim';
 import { year } from './year';
 import { text } from './text';
+import { upper } from './upper';
+import { ceiling } from './ceiling';
+import { today } from './today';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -124,4 +127,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   trim,
   year,
   text,
+  upper,
+  ceiling,
+  today,
 };
