@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-03',
+    title: '3 more interactive function diagrams: UPPER, CEILING, TODAY',
+    description:
+      "64 functions now have a \"how it works\" diagram. UPPER shows an all-lowercase string getting capitalized letter by letter. CEILING shows a number jumping up to the next multiple of a chosen step, not the nearest one. TODAY shows a formula with no arguments at all, returning whatever the current date is and recalculating automatically every day.",
+    tags: ['Improvement'],
+    href: '/docs/date/today',
+  },
+  {
+    date: '2026-12-03',
     title: '3 more interactive function diagrams: TRIM, YEAR, TEXT',
     description:
       "61 functions now have a \"how it works\" diagram. TRIM shows stray spaces at the edges and doubled-up spaces in the middle of a string collapsing down to one clean gap. YEAR shows a full date collapsing into just its year. TEXT shows a plain number getting a format code applied, turning it into a formatted string like \"$1,234.50\".",
