@@ -69,6 +69,9 @@ import { notFn } from './not';
 import { sum } from './sum';
 import { average } from './average';
 import { count } from './count';
+import { max } from './max';
+import { min } from './min';
+import { counta } from './counta';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -142,4 +145,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   sum,
   average,
   count,
+  max,
+  min,
+  counta,
 };
