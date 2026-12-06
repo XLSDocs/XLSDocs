@@ -72,6 +72,9 @@ import { count } from './count';
 import { max } from './max';
 import { min } from './min';
 import { counta } from './counta';
+import { lower } from './lower';
+import { find } from './find';
+import { search } from './search';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -148,4 +151,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   max,
   min,
   counta,
+  lower,
+  find,
+  search,
 };
