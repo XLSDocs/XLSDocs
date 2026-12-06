@@ -63,6 +63,9 @@ import { text } from './text';
 import { upper } from './upper';
 import { ceiling } from './ceiling';
 import { today } from './today';
+import { andFn } from './and';
+import { orFn } from './or';
+import { notFn } from './not';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -130,4 +133,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   upper,
   ceiling,
   today,
+  and: andFn,
+  or: orFn,
+  not: notFn,
 };
