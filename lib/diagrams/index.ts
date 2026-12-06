@@ -66,6 +66,9 @@ import { today } from './today';
 import { andFn } from './and';
 import { orFn } from './or';
 import { notFn } from './not';
+import { sum } from './sum';
+import { average } from './average';
+import { count } from './count';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -136,4 +139,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   and: andFn,
   or: orFn,
   not: notFn,
+  sum,
+  average,
+  count,
 };
