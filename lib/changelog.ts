@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-06',
+    title: '3 more interactive function diagrams: SUM, AVERAGE, COUNT',
+    description:
+      "70 functions now have a \"how it works\" diagram. SUM, AVERAGE, and COUNT share one dataset with a text value and a blank cell mixed in, showing exactly which cells each one actually counts toward its result — and why COUNT returns 3, not 5.",
+    tags: ['Improvement'],
+    href: '/docs/math/count',
+  },
+  {
+    date: '2026-12-06',
     title: '3 more interactive function diagrams: AND, OR, NOT',
     description:
       "67 functions now have a \"how it works\" diagram. AND and OR share the same two test conditions side by side, so the contrast between \"every condition must be true\" and \"only one needs to be\" is easy to see directly. NOT shows a single comparison getting flipped from FALSE to TRUE.",
