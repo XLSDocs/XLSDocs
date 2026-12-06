@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-06',
+    title: '3 more interactive function diagrams: MAX, MIN, COUNTA',
+    description:
+      "73 functions now have a \"how it works\" diagram. MAX and MIN join the same shared dataset SUM, AVERAGE, and COUNT use to find the largest and smallest numeric values. COUNTA contrasts directly with COUNT on the exact same cells — it counts the text value too, returning 4 instead of 3.",
+    tags: ['Improvement'],
+    href: '/docs/math/counta',
+  },
+  {
+    date: '2026-12-06',
     title: '3 more interactive function diagrams: SUM, AVERAGE, COUNT',
     description:
       "70 functions now have a \"how it works\" diagram. SUM, AVERAGE, and COUNT share one dataset with a text value and a blank cell mixed in, showing exactly which cells each one actually counts toward its result — and why COUNT returns 3, not 5.",
