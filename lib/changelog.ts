@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-06',
+    title: '3 more interactive function diagrams: AND, OR, NOT',
+    description:
+      "67 functions now have a \"how it works\" diagram. AND and OR share the same two test conditions side by side, so the contrast between \"every condition must be true\" and \"only one needs to be\" is easy to see directly. NOT shows a single comparison getting flipped from FALSE to TRUE.",
+    tags: ['Improvement'],
+    href: '/docs/logical/not',
+  },
+  {
     date: '2026-12-03',
     title: '3 more interactive function diagrams: UPPER, CEILING, TODAY',
     description:
