@@ -75,6 +75,9 @@ import { counta } from './counta';
 import { lower } from './lower';
 import { find } from './find';
 import { search } from './search';
+import { roundup } from './roundup';
+import { rounddown } from './rounddown';
+import { abs } from './abs';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -154,4 +157,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   lower,
   find,
   search,
+  roundup,
+  rounddown,
+  abs,
 };
