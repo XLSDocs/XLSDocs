@@ -78,6 +78,9 @@ import { search } from './search';
 import { roundup } from './roundup';
 import { rounddown } from './rounddown';
 import { abs } from './abs';
+import { isnumber } from './isnumber';
+import { istext } from './istext';
+import { isblank } from './isblank';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -160,4 +163,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   roundup,
   rounddown,
   abs,
+  isnumber,
+  istext,
+  isblank,
 };
