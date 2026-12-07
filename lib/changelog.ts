@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-07',
+    title: '3 more interactive function diagrams: ROUNDUP, ROUNDDOWN, ABS',
+    description:
+      "79 functions now have a \"how it works\" diagram. ROUNDUP and ROUNDDOWN run on the identical number, making the contrast with ROUND obvious: ROUND looks at the next digit to decide a direction, while these two always round the same way regardless of it. ABS shows a negative number losing its sign entirely.",
+    tags: ['Improvement'],
+    href: '/docs/math/abs',
+  },
+  {
     date: '2026-12-06',
     title: '3 more interactive function diagrams: LOWER, FIND, SEARCH',
     description:
