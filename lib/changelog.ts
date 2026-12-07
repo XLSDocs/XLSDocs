@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: '3 more interactive function diagrams: ISNUMBER, ISTEXT, ISBLANK',
+    description:
+      "82 functions now have a \"how it works\" diagram. This trio of basic type-checking functions — commonly nested inside IF to guard against the wrong kind of value — each shows the exact TRUE case for its own test, with the result note naming what the other scenarios would return instead.",
+    tags: ['Improvement'],
+    href: '/docs/info/isblank',
+  },
+  {
+    date: '2026-12-07',
     title: '3 more interactive function diagrams: ROUNDUP, ROUNDDOWN, ABS',
     description:
       "79 functions now have a \"how it works\" diagram. ROUNDUP and ROUNDDOWN run on the identical number, making the contrast with ROUND obvious: ROUND looks at the next digit to decide a direction, while these two always round the same way regardless of it. ABS shows a negative number losing its sign entirely.",
