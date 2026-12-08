@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-08',
+    title: '3 more interactive function diagrams: MONTH, DAY, NOW',
+    description:
+      "85 functions now have a \"how it works\" diagram. MONTH and DAY complete the YEAR/MONTH/DAY date-part family, all three pulling a different piece out of the exact same date. NOW pairs with TODAY — the same zero-argument shape, but returning the time of day too.",
+    tags: ['Improvement'],
+    href: '/docs/date/now',
+  },
+  {
     date: '2026-12-07',
     title: '3 more interactive function diagrams: ISNUMBER, ISTEXT, ISBLANK',
     description:
