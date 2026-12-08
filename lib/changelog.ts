@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-08',
+    title: '3 more interactive function diagrams: REPLACE, VALUE, TRUNC',
+    description:
+      "88 functions now have a \"how it works\" diagram. REPLACE shows why it's the position-based counterpart to SUBSTITUTE — it swaps out whatever sits at a given spot, regardless of content. VALUE turns a text-formatted number back into a real one. TRUNC cuts off a decimal with no rounding at all, contrasting with INT's floor-toward-negative-infinity behavior.",
+    tags: ['Improvement'],
+    href: '/docs/math/trunc',
+  },
+  {
+    date: '2026-12-08',
     title: '3 more interactive function diagrams: MONTH, DAY, NOW',
     description:
       "85 functions now have a \"how it works\" diagram. MONTH and DAY complete the YEAR/MONTH/DAY date-part family, all three pulling a different piece out of the exact same date. NOW pairs with TODAY — the same zero-argument shape, but returning the time of day too.",
