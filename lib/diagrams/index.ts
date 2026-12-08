@@ -81,6 +81,9 @@ import { abs } from './abs';
 import { isnumber } from './isnumber';
 import { istext } from './istext';
 import { isblank } from './isblank';
+import { month } from './month';
+import { day } from './day';
+import { now } from './now';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -166,4 +169,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   isnumber,
   istext,
   isblank,
+  month,
+  day,
+  now,
 };
