@@ -84,6 +84,9 @@ import { isblank } from './isblank';
 import { month } from './month';
 import { day } from './day';
 import { now } from './now';
+import { replace } from './replace';
+import { value } from './value';
+import { trunc } from './trunc';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -172,4 +175,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   month,
   day,
   now,
+  replace,
+  value,
+  trunc,
 };
