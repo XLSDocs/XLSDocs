@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-11',
+    title: '3 more interactive function diagrams: XOR, CONCATENATE, REPT',
+    description:
+      "106 functions now have a \"how it works\" diagram. XOR reuses AND's own example data to show the real distinction — AND and OR both return TRUE on 82/90, but XOR returns FALSE, since an even count of TRUE conditions cancels out. CONCATENATE reuses CONCAT's exact \"Jane\" + \"Smith\" example to show they give the identical result, just with CONCATENATE as the older, backward-compatible version. REPT builds a quick in-cell bar by repeating a character a set number of times.",
+    tags: ['Improvement'],
+    href: '/docs/logical/xor',
+  },
+  {
+    date: '2026-12-11',
     title: '3 more interactive function diagrams: ISEVEN, ISODD, ISLOGICAL',
     description:
       "103 functions now have a \"how it works\" diagram. ISEVEN and ISODD share the identical input, 7, so you can see directly that they return opposite answers (FALSE and TRUE) on the same cell. ISLOGICAL shows the distinction everyone trips over — a genuine TRUE/FALSE value returns TRUE, but the text \"TRUE\" typed as a string would return FALSE instead.",
