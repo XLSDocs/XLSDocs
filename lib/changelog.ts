@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-11',
+    title: '3 more interactive function diagrams: POWER, SQRT, PRODUCT',
+    description:
+      "97 functions now have a \"how it works\" diagram. POWER and SQRT share the same input, 16, so you can see directly that POWER(16, 0.5) and SQRT(16) both land on 4 — a fractional exponent and a dedicated root function doing the identical math. PRODUCT joins the SUM/COUNT/MAX/MIN family on the same shared dataset, multiplying only the numeric cells the same way SUM only adds them.",
+    tags: ['Improvement'],
+    href: '/docs/math/product',
+  },
+  {
+    date: '2026-12-11',
     title: '3 more interactive function diagrams: ISERROR, ISNA, COUNTBLANK',
     description:
       "94 functions now have a \"how it works\" diagram. ISERROR and ISNA show the real distinction that trips people up — ISERROR catches every error type, while ISNA catches only #N/A. COUNTBLANK joins COUNT and COUNTA on the same shared dataset, and the three results now add up to the full count of cells.",
