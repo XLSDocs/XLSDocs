@@ -102,6 +102,9 @@ import { second } from './second';
 import { iseven } from './iseven';
 import { isodd } from './isodd';
 import { islogical } from './islogical';
+import { xorFn } from './xor';
+import { concatenate } from './concatenate';
+import { rept } from './rept';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -208,4 +211,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   iseven,
   isodd,
   islogical,
+  xor: xorFn,
+  concatenate,
+  rept,
 };
