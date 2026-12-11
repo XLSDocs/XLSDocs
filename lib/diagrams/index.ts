@@ -96,6 +96,9 @@ import { countblank } from './countblank';
 import { power } from './power';
 import { sqrt } from './sqrt';
 import { product } from './product';
+import { hour } from './hour';
+import { minute } from './minute';
+import { second } from './second';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -196,4 +199,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   power,
   sqrt,
   product,
+  hour,
+  minute,
+  second,
 };
