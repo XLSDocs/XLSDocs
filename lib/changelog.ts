@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-11',
+    title: '3 more interactive function diagrams: ISEVEN, ISODD, ISLOGICAL',
+    description:
+      "103 functions now have a \"how it works\" diagram. ISEVEN and ISODD share the identical input, 7, so you can see directly that they return opposite answers (FALSE and TRUE) on the same cell. ISLOGICAL shows the distinction everyone trips over — a genuine TRUE/FALSE value returns TRUE, but the text \"TRUE\" typed as a string would return FALSE instead.",
+    tags: ['Improvement'],
+    href: '/docs/info/islogical',
+  },
+  {
+    date: '2026-12-11',
     title: '3 more interactive function diagrams: HOUR, MINUTE, SECOND',
     description:
       "100 functions now have a \"how it works\" diagram. HOUR, MINUTE, and SECOND join YEAR/MONTH/DAY as a complete time-of-day family — all three pull a different piece out of the exact same timestamp, 2:35:52 PM, so you can see at a glance that HOUR returns 14 (always 24-hour), MINUTE returns 35, and SECOND returns 52.",
