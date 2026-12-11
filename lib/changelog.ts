@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-10',
+    title: '3 more interactive function diagrams: INT, EXACT, MEDIAN',
+    description:
+      "91 functions now have a \"how it works\" diagram. INT runs on the exact same number TRUNC uses, making the negative-number divergence between the two obvious. EXACT shows why it's the only case-sensitive text comparison in Excel. MEDIAN finds the typical value in a salary list with one huge outlier, barely moving where AVERAGE on the same numbers would swing wildly.",
+    tags: ['Improvement'],
+    href: '/docs/math/median',
+  },
+  {
     date: '2026-12-08',
     title: '3 more interactive function diagrams: REPLACE, VALUE, TRUNC',
     description:
