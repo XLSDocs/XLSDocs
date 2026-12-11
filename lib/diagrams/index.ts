@@ -90,6 +90,9 @@ import { trunc } from './trunc';
 import { int } from './int';
 import { exact } from './exact';
 import { median } from './median';
+import { iserror } from './iserror';
+import { isna } from './isna';
+import { countblank } from './countblank';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -184,4 +187,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   int,
   exact,
   median,
+  iserror,
+  isna,
+  countblank,
 };
