@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-11',
+    title: '3 more interactive function diagrams: HOUR, MINUTE, SECOND',
+    description:
+      "100 functions now have a \"how it works\" diagram. HOUR, MINUTE, and SECOND join YEAR/MONTH/DAY as a complete time-of-day family — all three pull a different piece out of the exact same timestamp, 2:35:52 PM, so you can see at a glance that HOUR returns 14 (always 24-hour), MINUTE returns 35, and SECOND returns 52.",
+    tags: ['Improvement'],
+    href: '/docs/date/hour',
+  },
+  {
+    date: '2026-12-11',
     title: '3 more interactive function diagrams: POWER, SQRT, PRODUCT',
     description:
       "97 functions now have a \"how it works\" diagram. POWER and SQRT share the same input, 16, so you can see directly that POWER(16, 0.5) and SQRT(16) both land on 4 — a fractional exponent and a dedicated root function doing the identical math. PRODUCT joins the SUM/COUNT/MAX/MIN family on the same shared dataset, multiplying only the numeric cells the same way SUM only adds them.",
