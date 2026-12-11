@@ -105,6 +105,9 @@ import { islogical } from './islogical';
 import { xorFn } from './xor';
 import { concatenate } from './concatenate';
 import { rept } from './rept';
+import { time } from './time';
+import { datevalue } from './datevalue';
+import { days } from './days';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -214,4 +217,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   xor: xorFn,
   concatenate,
   rept,
+  time,
+  datevalue,
+  days,
 };
