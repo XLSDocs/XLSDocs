@@ -99,6 +99,9 @@ import { product } from './product';
 import { hour } from './hour';
 import { minute } from './minute';
 import { second } from './second';
+import { iseven } from './iseven';
+import { isodd } from './isodd';
+import { islogical } from './islogical';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -202,4 +205,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   hour,
   minute,
   second,
+  iseven,
+  isodd,
+  islogical,
 };
