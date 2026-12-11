@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-11',
+    title: '3 more interactive function diagrams: ISERROR, ISNA, COUNTBLANK',
+    description:
+      "94 functions now have a \"how it works\" diagram. ISERROR and ISNA show the real distinction that trips people up — ISERROR catches every error type, while ISNA catches only #N/A. COUNTBLANK joins COUNT and COUNTA on the same shared dataset, and the three results now add up to the full count of cells.",
+    tags: ['Improvement'],
+    href: '/docs/math/countblank',
+  },
+  {
     date: '2026-12-10',
     title: '3 more interactive function diagrams: INT, EXACT, MEDIAN',
     description:
