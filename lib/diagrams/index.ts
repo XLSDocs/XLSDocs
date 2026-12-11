@@ -87,6 +87,9 @@ import { now } from './now';
 import { replace } from './replace';
 import { value } from './value';
 import { trunc } from './trunc';
+import { int } from './int';
+import { exact } from './exact';
+import { median } from './median';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -178,4 +181,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   replace,
   value,
   trunc,
+  int,
+  exact,
+  median,
 };
