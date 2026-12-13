@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-13',
+    title: 'New guide: find or insert a character by its code',
+    description:
+      "A new guide compares CODE/CHAR (basic ASCII, 1-255) against UNICODE/UNICHAR (the full Unicode range), with a full printable ASCII reference table and the most common Unicode code points (currency symbols, arrows, emoji) in one place. All 4 related function pages now link to it.",
+    tags: ['Feature'],
+    href: '/docs/guides/find-or-insert-a-character-by-its-code',
+  },
+  {
+    date: '2026-12-13',
     title: '3 more interactive function diagrams: CODE, CHAR, SIGN',
     description:
       "121 functions now have a \"how it works\" diagram. CODE and CHAR are exact reverses of each other — CODE(\"A\") returns 65, and CHAR(65) converts that same number straight back into \"A\", each diagram's result note naming the other. SIGN discards a number's magnitude entirely, returning just 1, -1, or 0 depending on its direction.",
