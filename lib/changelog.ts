@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '3 more interactive function diagrams: LOOKUP, QUOTIENT, CLEAN',
+    description:
+      "130 functions now have a \"how it works\" diagram. LOOKUP finds the nearest match at or below a target in a sorted list. QUOTIENT reuses MOD's exact 17-and-5 pair, keeping only the whole-number part (3) where MOD keeps the remainder (2). CLEAN strips an invisible line break, with LEN proving it's really gone since the character itself can't be seen either way.",
+    tags: ['Improvement'],
+    href: '/docs/lookup/lookup',
+  },
+  {
+    date: '2026-12-14',
     title: '3 more interactive function diagrams: RANK.AVG, GCD, LCM',
     description:
       "127 functions now have a \"how it works\" diagram. RANK.AVG reuses the same tied-score list RANK.EQ ranks, showing how a tie splits into an averaged 1.5 instead of RANK.EQ's whole-number 1. GCD and LCM share the identical pair 12 and 18, finding the greatest common divisor (6) and least common multiple (36) on the same two numbers.",
