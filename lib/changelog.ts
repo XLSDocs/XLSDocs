@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-13',
+    title: '3 more interactive function diagrams: IFERROR, IFNA, FLOOR',
+    description:
+      "118 functions now have a \"how it works\" diagram. IFERROR catches the same #DIV/0! error ISERROR already shows, returning a fallback value instead of just TRUE. IFNA does the same for #N/A specifically, leaving every other error type to surface normally. FLOOR rounds a number down to the nearest multiple, the mirror image of CEILING's own round-up example.",
+    tags: ['Improvement'],
+    href: '/docs/logical/iferror',
+  },
+  {
     date: '2026-12-12',
     title: '3 more interactive function diagrams: ISNONTEXT, TIMEVALUE, WEEKNUM',
     description:
