@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-14',
+    title: '3 more interactive function diagrams: ROW, COLUMN, T',
+    description:
+      "124 functions now have a \"how it works\" diagram. ROW and COLUMN use the same product list laid out vertically and horizontally, each diagram's note naming the other's mirrored question. T returns the same \"1,234\" text N already shows unchanged, instead of converting it to 0.",
+    tags: ['Improvement'],
+    href: '/docs/lookup/row',
+  },
+  {
     date: '2026-12-13',
     title: 'New guide: find or insert a character by its code',
     description:
