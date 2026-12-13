@@ -126,6 +126,9 @@ import { t } from './t';
 import { rankAvg } from './rank-avg';
 import { gcd } from './gcd';
 import { lcm } from './lcm';
+import { lookup } from './lookup';
+import { quotient } from './quotient';
+import { clean } from './clean';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -256,4 +259,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   'rank-avg': rankAvg,
   gcd,
   lcm,
+  lookup,
+  quotient,
+  clean,
 };
