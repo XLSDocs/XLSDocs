@@ -123,6 +123,9 @@ import { sign } from './sign';
 import { row } from './row';
 import { column } from './column';
 import { t } from './t';
+import { rankAvg } from './rank-avg';
+import { gcd } from './gcd';
+import { lcm } from './lcm';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -250,4 +253,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   row,
   column,
   t,
+  'rank-avg': rankAvg,
+  gcd,
+  lcm,
 };
