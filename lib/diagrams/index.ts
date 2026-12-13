@@ -114,6 +114,9 @@ import { na } from './na';
 import { isnontext } from './isnontext';
 import { timevalue } from './timevalue';
 import { weeknum } from './weeknum';
+import { iferror } from './iferror';
+import { ifna } from './ifna';
+import { floor } from './floor';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -232,4 +235,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   isnontext,
   timevalue,
   weeknum,
+  iferror,
+  ifna,
+  floor,
 };
