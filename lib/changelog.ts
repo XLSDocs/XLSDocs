@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '3 more interactive function diagrams: RANK.AVG, GCD, LCM',
+    description:
+      "127 functions now have a \"how it works\" diagram. RANK.AVG reuses the same tied-score list RANK.EQ ranks, showing how a tie splits into an averaged 1.5 instead of RANK.EQ's whole-number 1. GCD and LCM share the identical pair 12 and 18, finding the greatest common divisor (6) and least common multiple (36) on the same two numbers.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/rank-avg',
+  },
+  {
+    date: '2026-12-14',
     title: '3 more interactive function diagrams: ROW, COLUMN, T',
     description:
       "124 functions now have a \"how it works\" diagram. ROW and COLUMN use the same product list laid out vertically and horizontally, each diagram's note naming the other's mirrored question. T returns the same \"1,234\" text N already shows unchanged, instead of converting it to 0.",
