@@ -108,6 +108,9 @@ import { rept } from './rept';
 import { time } from './time';
 import { datevalue } from './datevalue';
 import { days } from './days';
+import { typeFn } from './type';
+import { nFn } from './n';
+import { na } from './na';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -220,4 +223,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   time,
   datevalue,
   days,
+  type: typeFn,
+  n: nFn,
+  na,
 };
