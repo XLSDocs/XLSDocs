@@ -117,6 +117,9 @@ import { weeknum } from './weeknum';
 import { iferror } from './iferror';
 import { ifna } from './ifna';
 import { floor } from './floor';
+import { code } from './code';
+import { charFn } from './char';
+import { sign } from './sign';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -238,4 +241,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   iferror,
   ifna,
   floor,
+  code,
+  char: charFn,
+  sign,
 };
