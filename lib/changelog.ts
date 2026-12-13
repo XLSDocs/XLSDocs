@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-12',
+    title: '3 more interactive function diagrams: TYPE, N, NA',
+    description:
+      "112 functions now have a \"how it works\" diagram. N reuses VALUE's exact \"1,234\" text example to show the real distinction — VALUE genuinely parses text into 1234, but N follows fixed conversion rules and returns 0 for any text, no matter how numeric it looks. TYPE identifies what kind of value a cell holds as a numeric code. NA deliberately produces #N/A on purpose, the placeholder charts skip instead of plotting as zero.",
+    tags: ['Improvement'],
+    href: '/docs/info/n',
+  },
+  {
     date: '2026-12-11',
     title: '3 more interactive function diagrams: TIME, DATEVALUE, DAYS',
     description:
