@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '3 more interactive function diagrams: STDEV.P, STDEV.S, VAR.S',
+    description:
+      "133 functions now have a \"how it works\" diagram. STDEV.P and STDEV.S share the same 5 numbers (1 through 5) to show the real difference between them: STDEV.P divides by all 5 values for a population (1.41), while STDEV.S divides by 4 instead (n-1) for a sample (1.58). VAR.S shows the squared value, 2.5, that STDEV.S takes the square root of to get there.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/stdev-p',
+  },
+  {
+    date: '2026-12-14',
     title: '3 more interactive function diagrams: LOOKUP, QUOTIENT, CLEAN',
     description:
       "130 functions now have a \"how it works\" diagram. LOOKUP finds the nearest match at or below a target in a sorted list. QUOTIENT reuses MOD's exact 17-and-5 pair, keeping only the whole-number part (3) where MOD keeps the remainder (2). CLEAN strips an invisible line break, with LEN proving it's really gone since the character itself can't be seen either way.",
