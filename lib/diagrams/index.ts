@@ -129,6 +129,9 @@ import { lcm } from './lcm';
 import { lookup } from './lookup';
 import { quotient } from './quotient';
 import { clean } from './clean';
+import { stdevP } from './stdev-p';
+import { stdevS } from './stdev-s';
+import { varS } from './var-s';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -262,4 +265,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   lookup,
   quotient,
   clean,
+  'stdev-p': stdevP,
+  'stdev-s': stdevS,
+  'var-s': varS,
 };
