@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '3 more interactive function diagrams: VAR.P, UNICODE, UNICHAR',
+    description:
+      "136 functions now have a \"how it works\" diagram. VAR.P completes the STDEV/VAR family, dividing the same 5-number dataset by all 5 values (2) instead of 4 (VAR.S's 2.5). UNICODE and UNICHAR extend CODE and CHAR to the full Unicode range, using the character \"你\" to show exactly where CODE and CHAR's 0-255 ANSI limit breaks down.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/var-p',
+  },
+  {
+    date: '2026-12-14',
     title: '3 more interactive function diagrams: STDEV.P, STDEV.S, VAR.S',
     description:
       "133 functions now have a \"how it works\" diagram. STDEV.P and STDEV.S share the same 5 numbers (1 through 5) to show the real difference between them: STDEV.P divides by all 5 values for a population (1.41), while STDEV.S divides by 4 instead (n-1) for a sample (1.58). VAR.S shows the squared value, 2.5, that STDEV.S takes the square root of to get there.",
