@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-18',
+    title: '3 more interactive function diagrams: GEOMEAN, CORREL, ADDRESS',
+    description:
+      "145 functions now have a \"how it works\" diagram. GEOMEAN finds 6 for the pair 4 and 9 — smaller than AVERAGE's 6.5, since it multiplies and roots instead of adding and dividing. CORREL shows a perfect 1.00 correlation between two columns that move in perfect lockstep. ADDRESS turns row 2, column 3 into the plain text \"$C$2\", not a working link to that cell.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/geomean',
+  },
+  {
+    date: '2026-12-18',
     title: '3 more interactive function diagrams: FACT, PERMUT, COMBIN',
     description:
       "142 functions now have a \"how it works\" diagram. FACT(5) returns 120, the building block PERMUT and COMBIN both divide down from. PERMUT(5, 3) finds 60 ordered arrangements; COMBIN(5, 3) finds 10 unordered groups from the exact same pool, with each page's result note showing the division that connects all three.",
