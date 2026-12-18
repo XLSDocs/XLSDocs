@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-18',
+    title: '3 more interactive function diagrams: DOLLAR, FIXED, NUMBERVALUE',
+    description:
+      "148 functions now have a \"how it works\" diagram. DOLLAR and FIXED format the exact same number (1234.5) as text — \"$1,234.50\" with a currency symbol, or \"1,234.50\" without one. NUMBERVALUE closes the loop, parsing a European-style string (\"1.234,50\") back into that same 1234.5.",
+    tags: ['Improvement'],
+    href: '/docs/text/dollar',
+  },
+  {
+    date: '2026-12-18',
     title: '3 more interactive function diagrams: GEOMEAN, CORREL, ADDRESS',
     description:
       "145 functions now have a \"how it works\" diagram. GEOMEAN finds 6 for the pair 4 and 9 — smaller than AVERAGE's 6.5, since it multiplies and roots instead of adding and dividing. CORREL shows a perfect 1.00 correlation between two columns that move in perfect lockstep. ADDRESS turns row 2, column 3 into the plain text \"$C$2\", not a working link to that cell.",
