@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-17',
+    title: '3 more interactive function diagrams: ROWS, COLUMNS, MODE.SNGL',
+    description:
+      "139 functions now have a \"how it works\" diagram. ROWS and COLUMNS count the size of a range (3 rows, 4 columns) rather than a position, contrasted directly against the already-shipped ROW and COLUMN. MODE.SNGL reuses RANK.EQ and RANK.AVG's tied-score dataset to find the one value that actually repeats: 92.",
+    tags: ['Improvement'],
+    href: '/docs/lookup/rows',
+  },
+  {
     date: '2026-12-14',
     title: '3 more interactive function diagrams: VAR.P, UNICODE, UNICHAR',
     description:
