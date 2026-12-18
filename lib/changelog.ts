@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-18',
+    title: '3 more interactive function diagrams: FACT, PERMUT, COMBIN',
+    description:
+      "142 functions now have a \"how it works\" diagram. FACT(5) returns 120, the building block PERMUT and COMBIN both divide down from. PERMUT(5, 3) finds 60 ordered arrangements; COMBIN(5, 3) finds 10 unordered groups from the exact same pool, with each page's result note showing the division that connects all three.",
+    tags: ['Improvement'],
+    href: '/docs/math/fact',
+  },
+  {
     date: '2026-12-17',
     title: '3 more interactive function diagrams: ROWS, COLUMNS, MODE.SNGL',
     description:
