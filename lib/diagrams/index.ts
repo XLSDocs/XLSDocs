@@ -135,6 +135,9 @@ import { varS } from './var-s';
 import { varP } from './var-p';
 import { unicode } from './unicode';
 import { unichar } from './unichar';
+import { rows } from './rows';
+import { columnsFn } from './columns';
+import { modeSngl } from './mode-sngl';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -274,4 +277,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   'var-p': varP,
   unicode,
   unichar,
+  rows,
+  columns: columnsFn,
+  'mode-sngl': modeSngl,
 };
