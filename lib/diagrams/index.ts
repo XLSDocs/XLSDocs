@@ -144,6 +144,9 @@ import { combin } from './combin';
 import { geomean } from './geomean';
 import { correl } from './correl';
 import { address } from './address';
+import { dollar } from './dollar';
+import { fixed } from './fixed';
+import { numbervalue } from './numbervalue';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -292,4 +295,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   geomean,
   correl,
   address,
+  dollar,
+  fixed,
+  numbervalue,
 };
