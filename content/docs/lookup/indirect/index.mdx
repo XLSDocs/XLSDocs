@@ -111,6 +111,10 @@ export const faqs = [
     question: 'Is INDIRECT as slow as OFFSET?',
     answer: 'Yes — both are volatile functions that recalculate on every workbook edit, not just when their own inputs change. Heavy use of either can measurably slow down a large workbook.',
   },
+  {
+    question: 'How does INDIRECT make dependent dropdown lists work?',
+    answer: "A dependent (cascading) dropdown — where picking a department in one cell filters a second dropdown to just that department's employees — typically pairs INDIRECT with named ranges: one named range per category (e.g. a range named Sales listing just the Sales team), and a Data Validation list whose source is =INDIRECT(A2), where A2 holds the category selected in the first dropdown. Changing A2 then automatically repoints the second dropdown's source range.",
+  },
 ];
 
 <Faq items={faqs} />
@@ -192,4 +196,18 @@ export const compatibility = [
   Returns `#REF!` if the "Sales" sheet has since been renamed —
   unlike a normal formula reference, this doesn't update
   automatically.
+</ExampleCard>
+
+<ExampleCard number="06" label="Reference a named range" formula={`=INDIRECT("Sales")`}>
+  If `Sales` is a defined name referring to `B2:B10`, this returns a
+  reference to that range — useful when the name itself is chosen
+  dynamically, e.g. from a dropdown cell.
+</ExampleCard>
+
+<ExampleCard number="07" label="R1C1-style reference" formula={`=INDIRECT("R2C3", FALSE)`}>
+  Returns the value in `C2` — row 2, column 3 in R1C1 notation. The
+  second argument, `a1`, switches INDIRECT from its default A1 style
+  to R1C1 style; most formulas never need it, but it matters when
+  `ref_text` is itself built from a row/column pair, e.g. from
+  `ADDRESS(..., ..., ..., FALSE)`.
 </ExampleCard>
