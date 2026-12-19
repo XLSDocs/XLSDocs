@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-19',
+    title: '3 more interactive function diagrams: ISFORMULA, FORMULATEXT, PERCENTILE.INC',
+    description:
+      "151 functions now have a \"how it works\" diagram. ISFORMULA and FORMULATEXT both look past a cell's displayed value (15) to the real formula behind it (=SUM(B2:B4)) — one confirms it's a formula, the other reveals the formula text itself. PERCENTILE.INC finds 20, the value sitting exactly at the 25th percentile of 10, 20, 30, 40, 50.",
+    tags: ['Improvement'],
+    href: '/docs/info/isformula',
+  },
+  {
     date: '2026-12-18',
     title: '3 more interactive function diagrams: DOLLAR, FIXED, NUMBERVALUE',
     description:
