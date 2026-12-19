@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-19',
+    title: '3 more interactive function diagrams: INDIRECT, CONVERT, QUARTILE.INC',
+    description:
+      "154 functions now have a \"how it works\" diagram. INDIRECT turns the text \"C2\" into a live reference, reading that cell's real value — the reverse of what ADDRESS builds. CONVERT turns 5 miles into 8.04672 kilometers without looking up the conversion factor. QUARTILE.INC(array, 1) returns 20, the exact same result as PERCENTILE.INC(array, 0.25) on the same dataset.",
+    tags: ['Improvement'],
+    href: '/docs/lookup/indirect',
+  },
+  {
+    date: '2026-12-19',
     title: '3 more interactive function diagrams: ISFORMULA, FORMULATEXT, PERCENTILE.INC',
     description:
       "151 functions now have a \"how it works\" diagram. ISFORMULA and FORMULATEXT both look past a cell's displayed value (15) to the real formula behind it (=SUM(B2:B4)) — one confirms it's a formula, the other reveals the formula text itself. PERCENTILE.INC finds 20, the value sitting exactly at the 25th percentile of 10, 20, 30, 40, 50.",
