@@ -147,6 +147,9 @@ import { address } from './address';
 import { dollar } from './dollar';
 import { fixed } from './fixed';
 import { numbervalue } from './numbervalue';
+import { isformula } from './isformula';
+import { formulatext } from './formulatext';
+import { percentileInc } from './percentile-inc';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -298,4 +301,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   dollar,
   fixed,
   numbervalue,
+  isformula,
+  formulatext,
+  'percentile-inc': percentileInc,
 };
