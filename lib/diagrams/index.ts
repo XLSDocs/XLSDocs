@@ -153,6 +153,9 @@ import { percentileInc } from './percentile-inc';
 import { quartileInc } from './quartile-inc';
 import { indirect } from './indirect';
 import { convertFn } from './convert';
+import { percentileExc } from './percentile-exc';
+import { quartileExc } from './quartile-exc';
+import { mround } from './mround';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -310,4 +313,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   'quartile-inc': quartileInc,
   indirect,
   convert: convertFn,
+  'percentile-exc': percentileExc,
+  'quartile-exc': quartileExc,
+  mround,
 };
