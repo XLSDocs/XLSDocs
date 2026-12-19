@@ -150,6 +150,9 @@ import { numbervalue } from './numbervalue';
 import { isformula } from './isformula';
 import { formulatext } from './formulatext';
 import { percentileInc } from './percentile-inc';
+import { quartileInc } from './quartile-inc';
+import { indirect } from './indirect';
+import { convertFn } from './convert';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -304,4 +307,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   isformula,
   formulatext,
   'percentile-inc': percentileInc,
+  'quartile-inc': quartileInc,
+  indirect,
+  convert: convertFn,
 };
