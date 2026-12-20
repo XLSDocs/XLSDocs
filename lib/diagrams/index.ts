@@ -159,6 +159,9 @@ import { mround } from './mround';
 import { avedev } from './avedev';
 import { slope } from './slope';
 import { intercept } from './intercept';
+import { even } from './even';
+import { odd } from './odd';
+import { forecast } from './forecast';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -322,4 +325,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   avedev,
   slope,
   intercept,
+  even,
+  odd,
+  forecast,
 };
