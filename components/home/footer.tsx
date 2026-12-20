@@ -88,9 +88,9 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="mx-auto max-w-6xl border-t border-fd-border px-6 py-8">
-        <p className="text-xs font-medium tracking-wider text-fd-muted-foreground uppercase">More docs</p>
-        <ul className="mt-3 grid gap-4 text-sm sm:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-4 border-t border-fd-border px-6 py-8 text-sm sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <p className="sm:col-span-2 lg:col-span-1 text-xs font-medium tracking-wider text-fd-muted-foreground uppercase">More docs</p>
+        <ul className="contents">
           {moreDocs.map((site) => (
             <li key={site.href}>
               <a href={site.href} className="text-fd-muted-foreground transition-colors hover:text-fd-foreground">
