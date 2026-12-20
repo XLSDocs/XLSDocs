@@ -162,6 +162,9 @@ import { intercept } from './intercept';
 import { even } from './even';
 import { odd } from './odd';
 import { forecast } from './forecast';
+import { devsq } from './devsq';
+import { base } from './base';
+import { decimal } from './decimal';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -328,4 +331,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   even,
   odd,
   forecast,
+  devsq,
+  base,
+  decimal,
 };
