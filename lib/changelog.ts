@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-20',
+    title: '3 more interactive function diagrams: EVEN, ODD, FORECAST',
+    description:
+      "163 functions now have a \"how it works\" diagram. EVEN rounds 3 up to 4; ODD rounds that same 4 up to 5 — chained together, the two walk 3 → 4 → 5. FORECAST extends the SLOPE/INTERCEPT/CORREL family one step further, predicting 8 for a new X of 4 along the same perfect line those pages already describe.",
+    tags: ['Improvement'],
+    href: '/docs/math/even',
+  },
+  {
+    date: '2026-12-20',
     title: '3 more interactive function diagrams: AVEDEV, SLOPE, INTERCEPT',
     description:
       "160 functions now have a \"how it works\" diagram. AVEDEV finds 1.2, the average absolute deviation of 1 through 5 from their own mean — the same dataset STDEV.P and VAR.P already use, contrasted here against squared deviation. SLOPE and INTERCEPT reuse CORREL's perfect-correlation X/Y pairs, finding a slope of 2 and an intercept of 0 — and both diagrams call out that known_ys comes before known_xs, a common argument-order mistake.",
