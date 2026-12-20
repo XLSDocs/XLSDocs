@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-20',
+    title: '3 more interactive function diagrams: DEVSQ, BASE, DECIMAL',
+    description:
+      "166 functions now have a \"how it works\" diagram. DEVSQ finds 10, the sum of squared deviations of 1 through 5 — the exact number VAR.P and VAR.S already divide to get their own results. BASE and DECIMAL form a round trip: BASE(255, 16) writes 255 as the hex text \"FF\", and DECIMAL(\"FF\", 16) converts it straight back to 255.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/devsq',
+  },
+  {
+    date: '2026-12-20',
     title: '3 more interactive function diagrams: EVEN, ODD, FORECAST',
     description:
       "163 functions now have a \"how it works\" diagram. EVEN rounds 3 up to 4; ODD rounds that same 4 up to 5 — chained together, the two walk 3 → 4 → 5. FORECAST extends the SLOPE/INTERCEPT/CORREL family one step further, predicting 8 for a new X of 4 along the same perfect line those pages already describe.",
