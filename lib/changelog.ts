@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-20',
+    title: '3 more interactive function diagrams: AVEDEV, SLOPE, INTERCEPT',
+    description:
+      "160 functions now have a \"how it works\" diagram. AVEDEV finds 1.2, the average absolute deviation of 1 through 5 from their own mean — the same dataset STDEV.P and VAR.P already use, contrasted here against squared deviation. SLOPE and INTERCEPT reuse CORREL's perfect-correlation X/Y pairs, finding a slope of 2 and an intercept of 0 — and both diagrams call out that known_ys comes before known_xs, a common argument-order mistake.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/avedev',
+  },
+  {
     date: '2026-12-19',
     title: '3 more interactive function diagrams: PERCENTILE.EXC, QUARTILE.EXC, MROUND',
     description:
