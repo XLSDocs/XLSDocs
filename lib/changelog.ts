@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-19',
+    title: '3 more interactive function diagrams: PERCENTILE.EXC, QUARTILE.EXC, MROUND',
+    description:
+      "157 functions now have a \"how it works\" diagram. PERCENTILE.EXC and QUARTILE.EXC reuse the same 10/20/30/40/50 dataset as their INC counterparts, both landing on 15 instead of 20 — the exclusive method never lets a percentile reach the dataset's own min or max. MROUND rounds 22 to 20, the nearer multiple of 5, reusing the same numbers CEILING and FLOOR already use to contrast \"nearest\" against \"always up\" and \"always down\".",
+    tags: ['Improvement'],
+    href: '/docs/statistical/percentile-exc',
+  },
+  {
+    date: '2026-12-19',
     title: '3 more interactive function diagrams: INDIRECT, CONVERT, QUARTILE.INC',
     description:
       "154 functions now have a \"how it works\" diagram. INDIRECT turns the text \"C2\" into a live reference, reading that cell's real value — the reverse of what ADDRESS builds. CONVERT turns 5 miles into 8.04672 kilometers without looking up the conversion factor. QUARTILE.INC(array, 1) returns 20, the exact same result as PERCENTILE.INC(array, 0.25) on the same dataset.",
