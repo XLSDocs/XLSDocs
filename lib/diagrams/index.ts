@@ -156,6 +156,9 @@ import { convertFn } from './convert';
 import { percentileExc } from './percentile-exc';
 import { quartileExc } from './quartile-exc';
 import { mround } from './mround';
+import { avedev } from './avedev';
+import { slope } from './slope';
+import { intercept } from './intercept';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -316,4 +319,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   'percentile-exc': percentileExc,
   'quartile-exc': quartileExc,
   mround,
+  avedev,
+  slope,
+  intercept,
 };
