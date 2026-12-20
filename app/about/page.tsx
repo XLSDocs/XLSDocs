@@ -77,6 +77,14 @@ export default function AboutPage() {
               — that's the fastest way to get it fixed.
             </p>
 
+            <h2>Who builds it</h2>
+            <p>
+              xlsdocs.com is built by Dave Kern. More about him and his
+              other projects, including the sister sites for Power BI,
+              Fabric, and T-SQL, is at{' '}
+              <a href="https://davekern.com">davekern.com</a>.
+            </p>
+
             <h2>Not affiliated with Microsoft</h2>
             <p>
               xlsdocs.com is an independent site. It isn't affiliated with,

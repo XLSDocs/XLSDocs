@@ -41,6 +41,13 @@ const FOOTER_COLUMNS = [
   },
 ];
 
+// Sister docs sites, linked from every footer.
+const moreDocs = [
+  { label: 'pbidocs.com', href: 'https://pbidocs.com', blurb: 'Power BI and DAX' },
+  { label: 'fabdocs.dev', href: 'https://fabdocs.dev', blurb: 'Microsoft Fabric' },
+  { label: 'tsqldocs.com', href: 'https://tsqldocs.com', blurb: 'SQL reference' },
+];
+
 export function Footer() {
   return (
     <footer className="border-t border-fd-border">
@@ -80,6 +87,19 @@ export function Footer() {
             </nav>
           </div>
         ))}
+      </div>
+      <div className="mx-auto max-w-6xl border-t border-fd-border px-6 py-8">
+        <p className="text-xs font-medium tracking-wider text-fd-muted-foreground uppercase">More docs</p>
+        <ul className="mt-3 grid gap-4 text-sm sm:grid-cols-3">
+          {moreDocs.map((site) => (
+            <li key={site.href}>
+              <a href={site.href} className="text-fd-muted-foreground transition-colors hover:text-fd-foreground">
+                {site.label}
+              </a>
+              <span className="block text-xs text-fd-muted-foreground">{site.blurb}</span>
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="border-t border-fd-border px-6 py-4 text-center text-xs text-fd-muted-foreground">
         © {new Date().getFullYear()} xlsdocs.com
