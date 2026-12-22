@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-22',
+    title: '3 more interactive function diagrams: SUMSQ, ISREF, SLN',
+    description:
+      "175 functions now have a \"how it works\" diagram. SUMSQ reuses DEVSQ's exact 1 through 5 dataset, but sums the raw squares (55) instead of squared deviations from the mean (10) — a direct side-by-side contrast on identical numbers. ISREF and SLN are each getting their first diagram: ISREF shows a real cell reference returning TRUE, and SLN spreads a $9,000 depreciable amount evenly across 5 years at $1,800 a year.",
+    tags: ['Improvement'],
+    href: '/docs/math/sumsq',
+  },
+  {
+    date: '2026-12-22',
     title: '3 more interactive function diagrams: IPMT, PPMT, ISERR',
     description:
       "172 functions now have a \"how it works\" diagram. IPMT and PPMT split PMT's existing $10,000-loan example into its interest (-50.00) and principal (-254.22) for month 1 — add them together and you get PMT's own -304.22 exactly. ISERR completes the ISERROR/ISNA trio: on the same #N/A value ISNA's page uses, ISERR returns FALSE — the one error type it alone excludes.",
