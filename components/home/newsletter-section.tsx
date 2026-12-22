@@ -2,7 +2,7 @@ import { NewsletterForm } from '@/components/newsletter-form';
 
 export function NewsletterSection() {
   return (
-    <div className="mx-auto flex w-full max-w-6xl justify-center px-6 pb-16">
+    <div className="mx-auto flex w-full max-w-6xl justify-center px-6 pt-8 pb-16">
       <section
         className="relative flex w-full max-w-5xl flex-col items-center gap-4 rounded-xl border border-transparent p-8 text-center"
         style={{
