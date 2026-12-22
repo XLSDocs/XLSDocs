@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-22',
+    title: '3 more interactive function diagrams: EXP, LN, LOG',
+    description:
+      "169 functions now have a \"how it works\" diagram. EXP and LN are a true inverse pair: EXP(2) returns 7.389056099, and LN of that exact same number returns 2 right back. LOG generalizes the idea further, and its own example directly inverts POWER's — since POWER(16, 0.5) returns 4, LOG(4, 16) returns 0.5.",
+    tags: ['Improvement'],
+    href: '/docs/math/exp',
+  },
+  {
+    date: '2026-12-22',
     title: 'A newsletter signup on the homepage',
     description:
       "Occasional updates about new Excel content, no spam — subscribe with just an email, right from the homepage. Nothing else is collected, and the privacy policy spells out exactly how it's stored and used.",
