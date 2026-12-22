@@ -17,6 +17,13 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-22',
+    title: 'A newsletter signup on the homepage',
+    description:
+      "Occasional updates about new Excel content, no spam — subscribe with just an email, right from the homepage. Nothing else is collected, and the privacy policy spells out exactly how it's stored and used.",
+    tags: ['Feature'],
+  },
+  {
     date: '2026-12-20',
     title: '3 more interactive function diagrams: DEVSQ, BASE, DECIMAL',
     description:
