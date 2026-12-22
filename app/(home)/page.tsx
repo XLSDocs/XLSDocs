@@ -10,6 +10,7 @@ import { TryItShowcase } from '@/components/home/try-it-showcase';
 import { FunctionDiagramShowcase } from '@/components/home/function-diagram-showcase';
 import { LlmsShowcase } from '@/components/home/llms-showcase';
 import { ClosingCta } from '@/components/home/closing-cta';
+import { NewsletterSection } from '@/components/home/newsletter-section';
 import { AskClaude } from '@/components/ask-claude';
 import { getFunctionCatalog } from '@/lib/source';
 import { getTemplates } from '@/lib/templates';
@@ -43,6 +44,7 @@ export default function HomePage() {
       <ToolsShowcase />
       <LlmsShowcase />
       <ClosingCta />
+      <NewsletterSection />
       {/* AskClaudeShowcase above is a static mockup, not the real chat —
           this hidden-trigger instance is what actually opens when the
           live TryIt widget's own "Ask AI about this" button is clicked. */}

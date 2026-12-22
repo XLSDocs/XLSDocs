@@ -77,6 +77,16 @@ export default function PrivacyPage() {
               </p>
 
               <h2 id="what-we-collect" className="scroll-mt-24">What we collect</h2>
+              <h3>Newsletter signup</h3>
+              <p>
+                Just an email address, submitted voluntarily through the
+                signup form on the homepage. It's stored in Cloudflare's D1
+                database — the same infrastructure that hosts the rest of the
+                site — solely to send updates about new xlsdocs.com content,
+                and isn't used for anything else, analyzed, or shared with any
+                third party.
+              </p>
+
               <h3>Analytics</h3>
               <p>
                 Page views and performance metrics via Cloudflare Web
@@ -130,7 +140,8 @@ export default function PrivacyPage() {
               <ul>
                 <li>
                   <strong>Cloudflare</strong> — hosting, analytics, and the
-                  storage behind rate limiting and feedback counts.
+                  storage behind rate limiting, feedback counts, and
+                  newsletter signups.
                 </li>
                 <li>
                   <strong>Anthropic</strong> — processes prompts you submit to
@@ -155,7 +166,9 @@ export default function PrivacyPage() {
               <p>
                 Since there's no account system, there's no dashboard to
                 delete data from — rate-limit and feedback data are already
-                anonymous and short-lived by design. For a privacy question or
+                anonymous and short-lived by design. There isn't a
+                self-service unsubscribe link for the newsletter yet; to have
+                an email address removed, or for any other privacy question or
                 request, email{' '}
                 <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. For a
                 bug or a missing function,{' '}

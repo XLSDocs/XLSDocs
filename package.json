@@ -9,7 +9,9 @@
     "types:check": "next typegen && tsc --noEmit",
     "preview": "next build && wrangler pages dev ./out",
     "deploy": "next build && wrangler pages deploy ./out --project-name=xlsdocs",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "d1:subscribers": "wrangler d1 execute xlsdocs-subscribers --remote --command \"SELECT COUNT(*) AS total_subscribers FROM subscribers;\"",
+    "d1:subscribers:recent": "wrangler d1 execute xlsdocs-subscribers --remote --command \"SELECT email, created_at FROM subscribers ORDER BY created_at DESC LIMIT 20;\""
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "1.32.0",

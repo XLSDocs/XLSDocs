@@ -5,5 +5,12 @@
   "compatibility_date": "2026-08-03",
   "kv_namespaces": [
     { "binding": "FEEDBACK", "id": "925daacb91134dfa9c6835a256e52e08" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "xlsdocs-subscribers",
+      "database_id": "aadee018-f3f9-4712-9a97-4ddb21aafc09"
+    }
   ]
 }
