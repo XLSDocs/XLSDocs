@@ -165,6 +165,9 @@ import { forecast } from './forecast';
 import { devsq } from './devsq';
 import { base } from './base';
 import { decimal } from './decimal';
+import { exp } from './exp';
+import { ln } from './ln';
+import { log } from './log';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -334,4 +337,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   devsq,
   base,
   decimal,
+  exp,
+  ln,
+  log,
 };
