@@ -168,6 +168,9 @@ import { decimal } from './decimal';
 import { exp } from './exp';
 import { ln } from './ln';
 import { log } from './log';
+import { ipmt } from './ipmt';
+import { ppmt } from './ppmt';
+import { iserr } from './iserr';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -340,4 +343,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   exp,
   ln,
   log,
+  ipmt,
+  ppmt,
+  iserr,
 };
