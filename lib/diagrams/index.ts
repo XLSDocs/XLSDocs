@@ -171,6 +171,9 @@ import { log } from './log';
 import { ipmt } from './ipmt';
 import { ppmt } from './ppmt';
 import { iserr } from './iserr';
+import { sumsq } from './sumsq';
+import { isref } from './isref';
+import { sln } from './sln';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -346,4 +349,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   ipmt,
   ppmt,
   iserr,
+  sumsq,
+  isref,
+  sln,
 };
