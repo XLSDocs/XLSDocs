@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-23',
+    title: '3 more interactive function diagrams: SUBTOTAL, AGGREGATE, DDB',
+    description:
+      "178 functions now have a \"how it works\" diagram. SUBTOTAL and AGGREGATE share the identical 10/20/#DIV/0!/30 dataset, run side by side: SUBTOTAL propagates the error straight through, just like plain SUM, while AGGREGATE's ignore-errors option skips it and sums to 60. DDB extends the SLN depreciation family, front-loading year 1 of that same $10,000 asset to $4,000 — more than double SLN's flat $1,800.",
+    tags: ['Improvement'],
+    href: '/docs/math/subtotal',
+  },
+  {
     date: '2026-12-22',
     title: '3 more interactive function diagrams: SUMSQ, ISREF, SLN',
     description:
