@@ -1,0 +1,154 @@
+---
+title: Table.Combine
+description: Stack multiple tables into one, matching columns by name.
+---
+
+Stack a list of tables into one, matching columns by name rather than
+position. This is the function behind the Query Editor's "Append
+Queries" command — combining several months of exported data into a
+single table is the most common reason to reach for it.
+
+export const quickAnswerFacts = [
+  { text: 'tables is a list of tables, even to combine just two', type: 'check' },
+  { text: 'Columns are matched by name, not position — a mismatched column becomes null', type: 'warn' },
+  { text: 'Rows are NOT deduplicated — the same row appearing twice stays twice', type: 'warn' },
+];
+
+<QuickAnswer
+  formula={'Table.Combine({Table1, Table2})'}
+  facts={quickAnswerFacts}
+/>
+
+## Syntax
+
+<ExcelCode>{`Table.Combine(tables as list, optional columns as any) as table`}</ExcelCode>
+
+## Parameters
+
+export const parameters = [
+  {
+    name: 'tables',
+    type: 'list',
+    required: true,
+    description: 'A list of the tables to stack, e.g. {Q1, Q2}. Every table in the list contributes all of its rows to the result.',
+  },
+  {
+    name: 'columns',
+    type: 'any',
+    required: false,
+    description: "The exact output column set and types to use, overriding what Table.Combine would otherwise infer from the input tables. Rarely needed.",
+  },
+];
+
+<ParametersTable items={parameters} />
+
+## Return value
+
+A new table holding every row from every table in `tables`, stacked
+top to bottom in list order. Columns are matched **by name** across
+the input tables — a column present in one table but missing from
+another is filled with `null` for the rows that came from the table
+without it.
+
+## Description
+
+Most `Table.*` functions take a single table as their first argument.
+`Table.Combine` is the exception — its defining feature is that it
+expects a **list** of tables, which is also why it doesn't require
+every input table to share an identical column set; overlapping
+columns are enough.
+
+<Callout type="warn">
+  **Table.Combine never removes duplicate rows.** If the same row
+  appears in two of the tables being combined — say, because a
+  monthly export accidentally re-included the previous month's last
+  row — `Table.Combine` keeps both copies. Follow it with
+  `Table.Distinct` when exact duplicates shouldn't survive.
+</Callout>
+
+## Example
+
+<ExcelCode>{`let
+    Q1 = #table({"Name", "Region", "Amount"}, {
+        {"Alice", "East", 100},
+        {"Bob", "West", 50}
+    }),
+    Q2 = #table({"Name", "Region", "Amount"}, {
+        {"Alice", "East", 100},
+        {"Cara", "East", 300}
+    }),
+    Combined = Table.Combine({Q1, Q2})
+in
+    Combined`}</ExcelCode>
+
+`Q1` and `Q2` are two months of exported sales rows — Q2's first row
+is a re-export of a row Q1 already had:
+
+| Name | Region | Amount |
+| ---- | ------ | ------ |
+| Alice | East | 100 |
+| Bob | West | 50 |
+
+| Name | Region | Amount |
+| ---- | ------ | ------ |
+| Alice | East | 100 |
+| Cara | East | 300 |
+
+`Table.Combine({Q1, Q2})` stacks both tables in list order, duplicate
+row and all:
+
+| Name | Region | Amount |
+| ---- | ------ | ------ |
+| Alice | East | 100 |
+| Bob | West | 50 |
+| Alice | East | 100 |
+| Cara | East | 300 |
+
+Four rows from two 2-row tables — Alice's row appears twice, exactly
+as it did in the source exports. [Table.Distinct](/docs/power-query/table-distinct)'s
+own page picks up `Combined` from here and removes the duplicate.
+
+## Common errors
+
+### Passing tables directly instead of a list of tables
+
+<ExcelCode>{`Table.Combine(Q1, Q2) → Expression.Error: tables expects a single list argument`}</ExcelCode>
+
+`tables` needs one list argument holding every table, written
+`{Q1, Q2}` — not two separate table arguments. This mirrors the same
+list-of-things pattern as `Table.RenameColumns`'s `renames` and
+`Table.Sort`'s `comparisonCriteria`.
+
+### Expecting a mismatched column to raise an error
+
+<ExcelCode>{`Table.Combine({Q1, Q3}) where Q3 has no Region column → every Q3 row just gets Region = null, no error at all`}</ExcelCode>
+
+`Table.Combine` matches columns by name and fills in `null` for
+anything missing — it doesn't require every input table to share an
+identical column set, and it won't warn you when they don't.
+
+export const faqs = [
+  {
+    question: 'Does the order of tables in the list matter?',
+    answer: 'Yes — rows appear in the output in the same order as their source table appears in the list, and tables earlier in the list come first.',
+  },
+  {
+    question: 'Can I combine more than two tables at once?',
+    answer: 'Yes — tables can hold any number of table values, e.g. {Q1, Q2, Q3, Q4}.',
+  },
+  {
+    question: 'What happens if a column has a different data type in each table?',
+    answer: 'The column keeps whichever type Table.Combine infers (usually the first table\'s), and values from a table with a conflicting type can show as an error once that type is relied on later. The optional columns argument can pin down an exact type to avoid this.',
+  },
+];
+
+<Faq items={faqs} />
+
+## Related functions
+
+- [Table.Distinct](/docs/power-query/table-distinct) — commonly runs
+  right after, to drop any duplicate rows introduced by combining
+  overlapping source tables.
+- [Table.Group](/docs/power-query/table-group) — also reshapes a
+  table's rows, though it works on a single incoming table rather
+  than a list.

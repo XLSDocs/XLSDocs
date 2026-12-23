@@ -1,0 +1,149 @@
+---
+title: Table.SelectColumns
+description: Keep only the specified columns from a table, dropping the rest.
+---
+
+Keep only the named columns from a table, dropping every other
+column — the function behind unchecking a column in the Query
+Editor's "Choose Columns" dialog.
+
+export const quickAnswerFacts = [
+  { text: 'columns is a list, even to keep a single column', type: 'check' },
+  { text: 'Column ORDER in the output follows the columns list, not the original table', type: 'warn' },
+  { text: 'A missing column name raises an error by default — MissingField.Ignore changes that', type: 'warn' },
+];
+
+<QuickAnswer
+  formula={'Table.SelectColumns(table, {"Col1", "Col2"})'}
+  facts={quickAnswerFacts}
+/>
+
+## Syntax
+
+<ExcelCode>{`Table.SelectColumns(table as table, columns as any, optional missingField as nullable number) as table`}</ExcelCode>
+
+## Parameters
+
+export const parameters = [
+  {
+    name: 'table',
+    type: 'table',
+    required: true,
+    description: 'The table to select columns from.',
+  },
+  {
+    name: 'columns',
+    type: 'any',
+    required: true,
+    description: 'A column name or list of column names to keep, e.g. "Name" or {"Name", "Amount"}. Every other column is dropped.',
+  },
+  {
+    name: 'missingField',
+    type: 'number',
+    required: false,
+    description: 'What to do if a name in columns does not exist on table: MissingField.Error (default), MissingField.Ignore, or MissingField.UseNull.',
+  },
+];
+
+<ParametersTable items={parameters} />
+
+## Return value
+
+A copy of `table` holding only the columns listed in `columns`, in
+the order they're listed — every other column, and that column's
+values, is gone.
+
+## Description
+
+`columns` accepts either a single text value or a list, the same
+flexibility as `Table.Distinct`'s `equationCriteria` — but unlike
+`Distinct`, where that argument only affects comparison, here it
+directly determines what survives in the output. The order of names
+in `columns` becomes the order of columns in the result, regardless
+of their original position in `table`.
+
+<Callout type="warn">
+  **A typo in `columns` raises an error by default, not a silent
+  no-op** — `Table.SelectColumns(table, {"Amout"})` on a table with
+  no `Amout` column fails the whole step. Pass
+  `MissingField.Ignore` as the third argument when the source shape
+  might occasionally vary and a missing column should be skipped
+  quietly instead.
+</Callout>
+
+## Example
+
+<ExcelCode>{`let
+    Deduped = Table.Distinct(Combined),
+    Selected = Table.SelectColumns(Deduped, {"Name", "Amount"})
+in
+    Selected`}</ExcelCode>
+
+`Deduped` is the 3-row table [Table.Distinct](/docs/power-query/table-distinct)'s
+own page builds:
+
+| Name | Region | Amount |
+| ---- | ------ | ------ |
+| Alice | East | 100 |
+| Bob | West | 50 |
+| Cara | East | 300 |
+
+`Table.SelectColumns(Deduped, {"Name", "Amount"})` keeps only those
+two columns, dropping `Region` entirely:
+
+| Name | Amount |
+| ---- | ------ |
+| Alice | 100 |
+| Bob | 50 |
+| Cara | 300 |
+
+This completes a full 3-step pipeline: [Table.Combine](/docs/power-query/table-combine)
+stacked two months of exports into one table, [Table.Distinct](/docs/power-query/table-distinct)
+removed the one row that got exported twice, and this step narrows
+the result down to just the two columns a summary report actually
+needs.
+
+## Common errors
+
+### Naming a column that doesn't exist on the table
+
+<ExcelCode>{`Table.SelectColumns(Deduped, {"Name", "Region", "Total"}) → Expression.Error: Table.SelectColumns: Column 'Total' of the table wasn't found`}</ExcelCode>
+
+`MissingField.Error` is the default — a name in `columns` that
+doesn't match any column on `table` fails the step entirely, rather
+than being silently skipped.
+
+### Expecting SelectColumns to reorder an existing column set, not filter it
+
+<ExcelCode>{`Table.SelectColumns(Deduped, {"Amount", "Name", "Region"}) → still a 3-column table, just reordered — not an error, and nothing is removed`}</ExcelCode>
+
+Listing every column name, just in a different order, is a
+legitimate way to reorder columns — `SelectColumns` only drops the
+names you leave *out* of the list, so including all of them keeps
+everything, reordered to match.
+
+export const faqs = [
+  {
+    question: "What's the difference between Table.SelectColumns and Table.RemoveColumns?",
+    answer: 'They\'re complements — SelectColumns names the columns to KEEP, RemoveColumns names the columns to DROP. Picking 2 columns to keep out of 5 is usually shorter to write as SelectColumns; picking 1 to drop out of 5 is usually shorter as RemoveColumns.',
+  },
+  {
+    question: 'Does column order in the columns list matter?',
+    answer: "Yes — it determines the column order in the output table, independent of the columns' original order in table.",
+  },
+  {
+    question: "Can I use Table.SelectColumns to add a column that doesn't exist yet?",
+    answer: 'No — it can only keep or drop columns that already exist. Use Table.AddColumn to create a new one.',
+  },
+];
+
+<Faq items={faqs} />
+
+## Related functions
+
+- [Table.Distinct](/docs/power-query/table-distinct) — commonly runs
+  right before, to drop duplicate rows before narrowing down to a
+  final column set.
+- [Table.RenameColumns](/docs/power-query/table-renamecolumns) —
+  often pairs with this, to give a kept column a cleaner name for the
+  end report.

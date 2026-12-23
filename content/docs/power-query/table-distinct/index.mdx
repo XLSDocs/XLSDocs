@@ -1,0 +1,141 @@
+---
+title: Table.Distinct
+description: Remove duplicate rows from a table, comparing either every column or a chosen subset.
+---
+
+Remove duplicate rows from a table — comparing, by default, every
+single column, or just the columns you name instead. This is the
+function behind the Query Editor's "Remove Duplicates" command.
+
+export const quickAnswerFacts = [
+  { text: 'With no second argument, EVERY column must match for two rows to count as duplicates', type: 'check' },
+  { text: 'Pass a column name or list to dedupe on just those columns instead', type: 'check' },
+  { text: 'Keeps the FIRST occurrence of each distinct row, drops the rest', type: 'check' },
+];
+
+<QuickAnswer
+  formula={'Table.Distinct(table)'}
+  facts={quickAnswerFacts}
+/>
+
+## Syntax
+
+<ExcelCode>{`Table.Distinct(table as table, optional equationCriteria as any) as table`}</ExcelCode>
+
+## Parameters
+
+export const parameters = [
+  {
+    name: 'table',
+    type: 'table',
+    required: true,
+    description: 'The table to remove duplicate rows from.',
+  },
+  {
+    name: 'equationCriteria',
+    type: 'any',
+    required: false,
+    description: 'A column name or list of column names to compare instead of the whole row, e.g. "Name" or {"Name", "Region"}. Omit to require every column to match.',
+  },
+];
+
+<ParametersTable items={parameters} />
+
+## Return value
+
+A copy of `table` with duplicate rows removed, keeping the first
+occurrence of each distinct row (or distinct `equationCriteria` key)
+and dropping every row after it.
+
+## Description
+
+With no `equationCriteria`, two rows only count as duplicates if
+**every** column matches exactly — a row that differs by even one
+value, in one column, survives untouched. Passing a column name or
+list narrows that comparison to just those columns, which is useful
+when near-duplicate rows share a key but differ elsewhere.
+
+<Callout type="info">
+  **`equationCriteria` changes which columns decide a duplicate, not
+  which columns survive.** `Table.Distinct(table, "Name")` keeps the
+  *full* row for the first occurrence of each `Name` — every other
+  column rides along untouched, it isn't dropped the way
+  `Table.SelectColumns` would drop it.
+</Callout>
+
+## Example
+
+<ExcelCode>{`let
+    Combined = Table.Combine({Q1, Q2}),
+    Deduped = Table.Distinct(Combined)
+in
+    Deduped`}</ExcelCode>
+
+`Combined` is the 4-row table [Table.Combine](/docs/power-query/table-combine)'s
+own page builds, with Alice's row appearing twice:
+
+| Name | Region | Amount |
+| ---- | ------ | ------ |
+| Alice | East | 100 |
+| Bob | West | 50 |
+| Alice | East | 100 |
+| Cara | East | 300 |
+
+`Table.Distinct(Combined)` compares every column across all 4 rows
+and finds exactly one exact duplicate — the second Alice row matches
+the first in `Name`, `Region`, and `Amount` all at once:
+
+| Name | Region | Amount |
+| ---- | ------ | ------ |
+| Alice | East | 100 |
+| Bob | West | 50 |
+| Cara | East | 300 |
+
+Three rows survive. [Table.SelectColumns](/docs/power-query/table-selectcolumns)'s
+own page picks up `Deduped` from here.
+
+## Common errors
+
+### Expecting a near-duplicate to be removed
+
+<ExcelCode>{`Table.Distinct(table) on rows {"Alice","East",100} and {"Alice","East",150} → BOTH rows survive, nothing is removed`}</ExcelCode>
+
+With no `equationCriteria`, every column must match for a row to
+count as a duplicate. These two rows differ in `Amount`, so they're
+two legitimately distinct rows as far as `Table.Distinct` is
+concerned — pass `Table.Distinct(table, {"Name", "Region"})` to
+treat them as duplicates and keep only the first.
+
+### Expecting equationCriteria to also narrow the output's columns
+
+<ExcelCode>{`Table.Distinct(table, "Name") → output still has every original column, not just Name`}</ExcelCode>
+
+`equationCriteria` only controls which columns are **compared** to
+find duplicates — it has no effect on which columns are kept in the
+result. Follow with `Table.SelectColumns` to actually drop columns.
+
+export const faqs = [
+  {
+    question: 'Which occurrence does Table.Distinct keep — first or last?',
+    answer: 'Always the first occurrence in row order; every later row matching the same key is dropped, regardless of whether it might be a "better" record.',
+  },
+  {
+    question: 'Is Table.Distinct case-sensitive when comparing text columns?',
+    answer: 'Yes, by default — "Alice" and "ALICE" are treated as different values, consistent with Power Query\'s standard text comparison elsewhere.',
+  },
+  {
+    question: 'Does Table.Distinct work on a column with null values?',
+    answer: 'Yes — null is treated as a specific, comparable value, so two rows that are both null in every compared column count as duplicates of each other.',
+  },
+];
+
+<Faq items={faqs} />
+
+## Related functions
+
+- [Table.Combine](/docs/power-query/table-combine) — often runs
+  right before, since stacking overlapping tables is the most common
+  way duplicate rows show up.
+- [Table.Group](/docs/power-query/table-group) — also collapses
+  multiple rows down to fewer, but by computing an aggregate per
+  group instead of just dropping exact repeats.

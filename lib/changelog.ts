@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-23',
+    title: 'Power Query: Table.Combine, Table.Distinct, Table.SelectColumns',
+    description:
+      "3 more Power Query pages, a third connected pipeline: Table.Combine stacks two months of overlapping sales exports into one table (duplicate row included), Table.Distinct removes the one row that got exported twice, and Table.SelectColumns narrows the result down to just the two columns a summary report needs. 9 M functions now covered.",
+    tags: ['Feature'],
+    href: '/docs/power-query/table-combine',
+  },
+  {
+    date: '2026-12-23',
     title: 'Power Query: Table.Group, Table.RenameColumns, Table.Sort',
     description:
       "3 more Power Query pages, chained into a second real pipeline: Table.Group rolls a 4-row West/East sales table up to one row per region, Table.RenameColumns cleans up the auto-generated aggregate column name, and Table.Sort puts the larger region on top — reordering rows East-first even though West appeared first in every earlier step.",
