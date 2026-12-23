@@ -91,9 +91,8 @@ own page builds:
 | Alice | East   | 120    |
 | Cara  | East   | 300    |
 
-`Table.AddColumn(Filtered, "Tier", each if [Amount] >= 200 then
-"High" else "Standard")` appends a `Tier` column, computed from each
-row's own `Amount`:
+`Table.AddColumn(Filtered, "Tier", each if [Amount] >= 200 then "High" else "Standard")`
+appends a `Tier` column, computed from each row's own `Amount`:
 
 | Name  | Region | Amount | Tier     |
 | ----- | ------ | ------ | -------- |

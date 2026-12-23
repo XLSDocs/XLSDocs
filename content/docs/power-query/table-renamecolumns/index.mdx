@@ -1,0 +1,145 @@
+---
+title: Table.RenameColumns
+description: Rename one or more columns in a table, by their old and new names.
+---
+
+Rename one or more columns at once — position, values, and data type
+are all untouched; only the label changes. This is the function
+behind double-clicking (or right-click → Rename) a column header in
+the Query Editor's UI.
+
+export const quickAnswerFacts = [
+  { text: 'renames is a list of {"OldName", "NewName"} pairs, even for a single rename', type: 'check' },
+  { text: 'A missing OldName raises an error by default — missingField changes that', type: 'warn' },
+  { text: 'Column position and data type are both left exactly as they were', type: 'check' },
+];
+
+<QuickAnswer
+  formula={'Table.RenameColumns(table, {{"OldName", "NewName"}})'}
+  facts={quickAnswerFacts}
+/>
+
+## Syntax
+
+<ExcelCode>{`Table.RenameColumns(table as table, renames as list, optional missingField as nullable number) as table`}</ExcelCode>
+
+## Parameters
+
+export const parameters = [
+  {
+    name: 'table',
+    type: 'table',
+    required: true,
+    description: 'The table whose columns are being renamed.',
+  },
+  {
+    name: 'renames',
+    type: 'list',
+    required: true,
+    description: 'A list of {"OldName", "NewName"} pairs — one per column to rename, e.g. {{"Total Amount", "Region Total"}, {"Name", "Customer"}}.',
+  },
+  {
+    name: 'missingField',
+    type: 'number',
+    required: false,
+    description: 'What to do if an OldName in renames does not exist on table: MissingField.Error (default), MissingField.Ignore, or MissingField.UseNull.',
+  },
+];
+
+<ParametersTable items={parameters} />
+
+## Return value
+
+A copy of `table` with the listed columns renamed. Every column's
+position, values, and data type are unchanged — only the names in
+`renames` are affected.
+
+## Description
+
+`renames` is always a **list of pairs**, even when renaming a single
+column — a detail that trips people up coming from a single-value
+mental model. `{{"Total Amount", "Region Total"}}` is a list
+containing one pair; adding a second pair to that same list renames a
+second column in the same call.
+
+<Callout type="warn">
+  **A typo in `OldName` raises an error by default**, not a silent
+  no-op — `Table.RenameColumns(table, {{"Amout", "Fixed"}})` on a
+  table with no `Amout` column fails the whole step. Pass
+  `MissingField.Ignore` as the third argument when the source shape
+  might occasionally vary and a missing column should be skipped
+  quietly instead.
+</Callout>
+
+## Example
+
+<ExcelCode>{`let
+    Grouped = Table.Group(Source, {"Region"}, {{"Total Amount", each List.Sum([Amount]), type number}}),
+    Renamed = Table.RenameColumns(Grouped, {{"Total Amount", "Region Total"}})
+in
+    Renamed`}</ExcelCode>
+
+`Grouped` is the table [Table.Group](/docs/power-query/table-group)'s
+own page builds:
+
+| Region | Total Amount |
+| ------ | ------------- |
+| West   | 250           |
+| East   | 420           |
+
+`Table.RenameColumns(Grouped, {{"Total Amount", "Region Total"}})`
+changes only the second column's label — the values, order, and type
+are identical:
+
+| Region | Region Total |
+| ------ | ------------- |
+| West   | 250           |
+| East   | 420           |
+
+`Renamed` is exactly what [Table.Sort](/docs/power-query/table-sort)'s
+own page sorts next, largest region first.
+
+## Common errors
+
+### Renaming to a name that already exists
+
+<ExcelCode>{`Table.RenameColumns(Grouped, {{"Total Amount", "Region"}}) → Expression.Error: There was a problem renaming the columns. There weren't enough columns, or a column had a duplicate name.`}</ExcelCode>
+
+Every column in a table needs a unique name — renaming one column to
+match another already on the table fails the step rather than
+silently merging or overwriting anything.
+
+### Writing a single pair instead of a list of pairs
+
+<ExcelCode>{`Table.RenameColumns(Grouped, "Total Amount", "Region Total") → wrong argument count/shape entirely`}</ExcelCode>
+
+`renames` needs to be one list argument holding the pair(s), written
+`{{"Total Amount", "Region Total"}}` — not two separate text
+arguments. The doubled braces are easy to undercount at a glance, but
+both are required: the outer braces make the list, the inner braces
+make each pair.
+
+export const faqs = [
+  {
+    question: 'Does Table.RenameColumns change a column\'s position?',
+    answer: 'No — the renamed column stays exactly where it was. Reorder columns with Table.ReorderColumns if position needs to change too.',
+  },
+  {
+    question: 'What happens with MissingField.Ignore versus the default?',
+    answer: "By default, renaming a column name that doesn't exist on the table raises an error and stops the step. MissingField.Ignore instead silently skips that particular rename and leaves the rest of the table untouched; MissingField.UseNull adds a new all-null column under NewName instead.",
+  },
+  {
+    question: 'Can I rename a column to a name used elsewhere, swapping two names?',
+    answer: 'Not directly in one Table.RenameColumns call — renaming "A" to "B" while "B" already exists raises a duplicate-name error, even if "B" is also being renamed away in the same call. Rename one of them to a temporary third name first, then rename that to the final name.',
+  },
+];
+
+<Faq items={faqs} />
+
+## Related functions
+
+- [Table.Group](/docs/power-query/table-group) — often runs right
+  before, since its aggregate columns get auto-generated names worth
+  cleaning up.
+- [Table.Sort](/docs/power-query/table-sort) — commonly runs right
+  after, once column names are finalized.

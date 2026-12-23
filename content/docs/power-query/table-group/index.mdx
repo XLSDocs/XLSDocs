@@ -1,0 +1,173 @@
+---
+title: Table.Group
+description: Group a table's rows by one or more columns, computing an aggregate for each group.
+---
+
+Group a table's rows by one or more columns, then compute an
+aggregate — a sum, a count, an average — for each group. This is M's
+equivalent of a SQL `GROUP BY`, and the function behind "Group By" in
+the Query Editor's UI.
+
+export const quickAnswerFacts = [
+  { text: 'aggregatedColumns functions see the whole sub-table for that group, not one row', type: 'warn' },
+  { text: 'Returns one row per distinct key value — never more, never fewer', type: 'check' },
+  { text: 'key can be a single column name or a list, for grouping by several columns at once', type: 'check' },
+];
+
+<QuickAnswer
+  formula={'Table.Group(table, {"Column"}, {{"NewColumn", each List.Sum([OtherColumn]), type number}})'}
+  facts={quickAnswerFacts}
+/>
+
+## Syntax
+
+<ExcelCode>{`Table.Group(table as table, key as any, aggregatedColumns as list, optional groupKind as nullable number, optional comparer as nullable function) as table`}</ExcelCode>
+
+## Parameters
+
+export const parameters = [
+  {
+    name: 'table',
+    type: 'table',
+    required: true,
+    description: 'The table to group.',
+  },
+  {
+    name: 'key',
+    type: 'text or list',
+    required: true,
+    description: 'The column (or list of columns) whose distinct values define each group, e.g. "Region" or {"Region", "Product"}.',
+  },
+  {
+    name: 'aggregatedColumns',
+    type: 'list',
+    required: true,
+    description: 'A list of {"NewColumnName", function, optional type} entries, one per aggregate to compute for each group.',
+  },
+  {
+    name: 'groupKind',
+    type: 'number',
+    required: false,
+    description: 'GroupKind.Local (faster, requires the table pre-sorted by key) or the default GroupKind.Global. Rarely needed.',
+  },
+  {
+    name: 'comparer',
+    type: 'function',
+    required: false,
+    description: 'A custom equality comparer for matching key values, e.g. Comparer.OrdinalIgnoreCase for case-insensitive text keys. Rarely needed.',
+  },
+];
+
+<ParametersTable items={parameters} />
+
+## Return value
+
+A new table with one row per distinct value of `key`, plus one column
+per entry in `aggregatedColumns`. Every other original column is
+dropped — only `key` and the computed aggregates survive.
+
+## Description
+
+Each entry in `aggregatedColumns` is itself a function, written with
+`each` just like `Table.SelectRows`'s `condition` — but what `each`
+refers to is different here. In `Table.SelectRows`, `each` runs once
+per **row**, and a field reference like `[Amount]` is a single
+number. In `Table.Group`'s aggregation functions, `each` runs once
+per **group**, and `[Amount]` means something different: the full
+**list** of every `Amount` value belonging to that group — which is
+exactly why it gets wrapped in `List.Sum`, `List.Average`, or
+`List.Count` rather than used directly.
+
+<Callout type="info">
+  **The same `[ColumnName]` syntax means a single value in one
+  context and a list of values in another.** `Table.AddColumn`'s
+  `each if [Amount] >= 200 ...` reads one row's number; `Table.Group`'s
+  `each List.Sum([Amount])` reads an entire group's column as a list.
+  Which one applies depends on which function's `each` you're inside.
+</Callout>
+
+## Example
+
+<ExcelCode>{`let
+    Source = #table(
+        {"Name", "Region", "Amount"},
+        {
+            {"Bob",   "West", 50},
+            {"Alice", "East", 120},
+            {"Dana",  "West", 200},
+            {"Cara",  "East", 300}
+        }
+    ),
+    Grouped = Table.Group(Source, {"Region"}, {{"Total Amount", each List.Sum([Amount]), type number}})
+in
+    Grouped`}</ExcelCode>
+
+`Source` has 4 rows split across 2 regions, `Amount` already a real
+number:
+
+| Name  | Region | Amount |
+| ----- | ------ | ------ |
+| Bob   | West   | 50     |
+| Alice | East   | 120    |
+| Dana  | West   | 200    |
+| Cara  | East   | 300    |
+
+`Table.Group(Source, {"Region"}, {{"Total Amount", each List.Sum([Amount]), type number}})`
+collapses this to one row per region:
+
+| Region | Total Amount |
+| ------ | ------------- |
+| West   | 250           |
+| East   | 420           |
+
+West comes first because Bob's row — the first row with `Region = "West"` —
+appears before Alice's first `"East"` row in `Source`; `Table.Group`
+preserves first-occurrence order by default. [Table.RenameColumns](/docs/power-query/table-renamecolumns)
+picks up from here, cleaning up the `Total Amount` label.
+
+## Common errors
+
+### Treating the aggregation function like a per-row each
+
+<ExcelCode>{`Table.Group(Source, {"Region"}, {{"Total Amount", each [Amount] * 2, type number}}) → [Amount] here is a list, not a number — * 2 fails or behaves unexpectedly`}</ExcelCode>
+
+Inside `aggregatedColumns`, `[Amount]` is the list of every `Amount`
+value in that group, not one row's value — reach for a `List.*`
+function (`List.Sum`, `List.Average`, `List.Max`, ...) to turn that
+list into a single number, rather than treating `[Amount]` as though
+it were already one.
+
+### Expecting the original columns to survive untouched
+
+<ExcelCode>{`Table.Group(Source, {"Region"}, {{"Total Amount", each List.Sum([Amount]), type number}}) → Name is gone from the result entirely`}</ExcelCode>
+
+`Table.Group`'s output only ever contains the grouping key column(s)
+and the computed aggregate columns — `Name`, along with every other
+original column not listed in `key`, is dropped. If you need the
+individual rows too, keep a separate reference to `Source` rather
+than expecting `Grouped` to retain them.
+
+export const faqs = [
+  {
+    question: 'Can I group by more than one column at once?',
+    answer: 'Yes — pass a list of column names as key, e.g. {"Region", "Product"}, and Table.Group returns one row per distinct Region/Product combination.',
+  },
+  {
+    question: 'Can I compute more than one aggregate per group?',
+    answer: 'Yes — aggregatedColumns is a list, so {{"Total Amount", each List.Sum([Amount]), type number}, {"Row Count", each Table.RowCount(_), Int64.Type}} computes both in the same call.',
+  },
+  {
+    question: 'What does GroupKind.Local actually do?',
+    answer: "It's a performance hint telling Table.Group the input is already sorted by key, letting it group in a single pass instead of scanning the whole table per key. It only produces correct results if the table genuinely is pre-sorted — the default (GroupKind.Global) is always safe, just potentially slower on very large tables.",
+  },
+];
+
+<Faq items={faqs} />
+
+## Related functions
+
+- [Table.RenameColumns](/docs/power-query/table-renamecolumns) —
+  often runs right after, to give a computed aggregate column a
+  cleaner name.
+- [Table.Sort](/docs/power-query/table-sort) — commonly follows
+  grouping, to put the largest (or smallest) groups first.

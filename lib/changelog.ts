@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-23',
+    title: 'Power Query: Table.Group, Table.RenameColumns, Table.Sort',
+    description:
+      "3 more Power Query pages, chained into a second real pipeline: Table.Group rolls a 4-row West/East sales table up to one row per region, Table.RenameColumns cleans up the auto-generated aggregate column name, and Table.Sort puts the larger region on top — reordering rows East-first even though West appeared first in every earlier step.",
+    tags: ['Feature'],
+    href: '/docs/power-query/table-group',
+  },
+  {
+    date: '2026-12-23',
     title: 'A new Power Query reference, starting with 3 M functions',
     description:
       "xlsdocs' first Power Query content: a new docs tab for M, the formula language behind every query step in Excel's Get & Transform tools. The first 3 pages chain into one real pipeline — Table.TransformColumnTypes converts a text CSV import to real numbers, Table.SelectRows filters it, and Table.AddColumn adds a calculated column — each page's example picking up exactly where the previous one left off.",

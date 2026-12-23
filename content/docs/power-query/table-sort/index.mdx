@@ -1,0 +1,142 @@
+---
+title: Table.Sort
+description: Reorder a table's rows by one or more columns, ascending or descending.
+---
+
+Reorder a table's rows by one or more columns — the function behind
+clicking a column header's sort arrow in the Query Editor's UI. Row
+order is the only thing that changes; every value stays exactly where
+it was within its own row.
+
+export const quickAnswerFacts = [
+  { text: 'comparisonCriteria is a list, even for a single sort column', type: 'check' },
+  { text: 'Multiple criteria apply in order — the first is primary, later ones only break ties', type: 'warn' },
+  { text: 'Order.Ascending is the default if an order is omitted', type: 'check' },
+];
+
+<QuickAnswer
+  formula={'Table.Sort(table, {{"Column", Order.Descending}})'}
+  facts={quickAnswerFacts}
+/>
+
+## Syntax
+
+<ExcelCode>{`Table.Sort(table as table, comparisonCriteria as list) as table`}</ExcelCode>
+
+## Parameters
+
+export const parameters = [
+  {
+    name: 'table',
+    type: 'table',
+    required: true,
+    description: 'The table to reorder.',
+  },
+  {
+    name: 'comparisonCriteria',
+    type: 'list',
+    required: true,
+    description: 'A list of {"Column", order} pairs, e.g. {{"Region Total", Order.Descending}}. Earlier entries take priority; later ones only break ties.',
+  },
+];
+
+<ParametersTable items={parameters} />
+
+## Return value
+
+A copy of `table` with rows reordered according to
+`comparisonCriteria`. Column names, values, and types are completely
+unchanged — only the row order differs.
+
+## Description
+
+Like `Table.RenameColumns`'s `renames`, `comparisonCriteria` is a
+**list of pairs**, even for a single sort column —
+`{{"Region Total", Order.Descending}}` is a list holding one pair.
+List two pairs to sort by a second column whenever the first is tied:
+`{{"Region", Order.Ascending}, {"Amount", Order.Descending}}` sorts
+primarily by `Region`, and only uses `Amount` to order rows that share
+the same `Region`.
+
+<Callout type="info">
+  **Criteria are priority-ordered, not independent.** `Table.Sort`
+  doesn't sort by each column separately and combine the results — the
+  first pair decides the overall order, and every pair after it is
+  only ever consulted to break a tie left by the one before it.
+</Callout>
+
+## Example
+
+<ExcelCode>{`let
+    Renamed = Table.RenameColumns(Grouped, {{"Total Amount", "Region Total"}}),
+    Sorted = Table.Sort(Renamed, {{"Region Total", Order.Descending}})
+in
+    Sorted`}</ExcelCode>
+
+`Renamed` is the table [Table.RenameColumns](/docs/power-query/table-renamecolumns)'s
+own page builds, in its original West-then-East order:
+
+| Region | Region Total |
+| ------ | ------------- |
+| West   | 250           |
+| East   | 420           |
+
+`Table.Sort(Renamed, {{"Region Total", Order.Descending}})` puts the
+larger total first:
+
+| Region | Region Total |
+| ------ | ------------- |
+| East   | 420           |
+| West   | 250           |
+
+East and West swap places — East's 420 now leads, even though West
+appeared first in every earlier step. This completes a full 3-step
+pipeline: [Table.Group](/docs/power-query/table-group) computed
+each region's total, [Table.RenameColumns](/docs/power-query/table-renamecolumns)
+cleaned up the column name, and this step puts the biggest region on
+top.
+
+## Common errors
+
+### Omitting Order.Ascending or Order.Descending entirely
+
+<ExcelCode>{`Table.Sort(Renamed, {{"Region Total"}}) → Expression.Error: the comparisonCriteria pair needs exactly 2 items`}</ExcelCode>
+
+Each pair in `comparisonCriteria` always needs both the column name
+**and** an order — `{{"Region Total"}}` is missing the second
+element. Write `{{"Region Total", Order.Descending}}` (or
+`Order.Ascending`) instead.
+
+### Expecting a second sort column to apply independently
+
+<ExcelCode>{`Table.Sort(table, {{"Region", Order.Ascending}, {"Amount", Order.Descending}}) → rows are NOT sorted purely by Amount within every region-tie, only where Region is identical`}</ExcelCode>
+
+The second criterion, `Amount`, only ever reorders rows that are
+already tied on `Region` — it's a tiebreaker, not a second
+independent sort pass. If two rows have different `Region` values,
+`Amount` never comes into play for comparing them at all.
+
+export const faqs = [
+  {
+    question: 'What happens if I sort by a column that has errors or nulls in it?',
+    answer: 'Nulls sort first in ascending order (last in descending); error values raise an error during the sort, the same as they would anywhere else they\'re read.',
+  },
+  {
+    question: 'Is Table.Sort case-sensitive when sorting text columns?',
+    answer: "Yes, by default — Power Query's standard text ordering is case-sensitive and compares by Unicode code point, which can put \"Zebra\" before \"apple\" since uppercase letters sort before lowercase ones.",
+  },
+  {
+    question: 'Does Table.Sort change the original query step?',
+    answer: 'No — every M function returns a new table value rather than mutating anything. The step before it (here, Renamed) is left completely unaffected.',
+  },
+];
+
+<Faq items={faqs} />
+
+## Related functions
+
+- [Table.Group](/docs/power-query/table-group) — frequently runs
+  before sorting, to produce the aggregated totals being ordered.
+- [Table.RenameColumns](/docs/power-query/table-renamecolumns) —
+  often the step right before this one, giving the sort column a
+  clear name first.
