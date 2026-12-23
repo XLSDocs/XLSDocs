@@ -164,18 +164,19 @@ function getFunctionMdxFlags(
  * level deeper (`slugs.length === 2`, e.g. `.../lookup/xlookup/index.mdx`).
  * The docs root and the `test` placeholder page are excluded.
  *
- * `errors`, `shortcuts`, and `guides` are also excluded here even though
- * their sub-pages sit at the same `slugs.length === 2` depth
+ * `errors`, `shortcuts`, `guides`, and `power-query` are also excluded here
+ * even though their sub-pages sit at the same `slugs.length === 2` depth
  * (`content/docs/errors/ref/index.mdx`, `content/docs/shortcuts/navigation/index.mdx`,
- * `content/docs/guides/count-cells-that-meet-a-condition/index.mdx`) —
- * those are error-code, keyboard-shortcut, and task-based how-to pages,
- * not callable Excel functions, and must never be counted toward the
- * function total or listed as a "function" on /functions. The docs
- * sidebar, search, sitemap, and llms.txt all read from `source.getPages()`
- * directly instead of this function, so all three categories stay fully
- * visible there regardless of this filter.
+ * `content/docs/guides/count-cells-that-meet-a-condition/index.mdx`,
+ * `content/docs/power-query/table-selectrows/index.mdx`) — those are
+ * error-code, keyboard-shortcut, task-based how-to, and Power Query M
+ * function pages, not callable Excel worksheet functions, and must never
+ * be counted toward the function total or listed as a "function" on
+ * /functions. The docs sidebar, search, sitemap, and llms.txt all read
+ * from `source.getPages()` directly instead of this function, so all four
+ * categories stay fully visible there regardless of this filter.
  */
-const NON_FUNCTION_CATEGORIES = new Set(['test', 'errors', 'shortcuts', 'guides']);
+const NON_FUNCTION_CATEGORIES = new Set(['test', 'errors', 'shortcuts', 'guides', 'power-query']);
 
 export function getFunctionCatalog(): FunctionCategory[] {
   const pages = source.getPages();

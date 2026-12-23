@@ -1,0 +1,26 @@
+---
+title: Power Query
+description: Reference for Power Query's M language — the formula language behind every query step in Excel's Get & Transform tools.
+---
+
+Power Query is the data-import-and-shaping engine built into Excel
+(Data tab → Get & Transform). Every step you record in the Query
+Editor — filtering rows, adding a column, changing a data type — is
+really a line of **M**, Power Query's own formula language, visible
+in the Advanced Editor. This reference covers M functions directly,
+the same way the rest of this site covers worksheet functions.
+
+<Callout type="info">
+  M is a different language from Excel's worksheet formulas — no
+  shared syntax, and nothing here runs in a cell. If you're looking
+  for `=SUMIFS(...)` or `=XLOOKUP(...)`, see [Functions](/functions)
+  instead.
+</Callout>
+
+## Functions
+
+<Cards className="grid-cols-3">
+  <Card title="Table.SelectRows" description="Filter a table down to the rows that match a condition." href="/docs/power-query/table-selectrows" />
+  <Card title="Table.AddColumn" description="Add a calculated column, built by a formula applied to every row." href="/docs/power-query/table-addcolumn" />
+  <Card title="Table.TransformColumnTypes" description="Set the data type of one or more columns at once." href="/docs/power-query/table-transformcolumntypes" />
+</Cards>

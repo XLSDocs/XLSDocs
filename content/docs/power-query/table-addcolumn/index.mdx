@@ -1,0 +1,155 @@
+---
+title: Table.AddColumn
+description: Add a calculated column, built by a formula applied to every row.
+---
+
+Add a new column to a table, computed row by row — the M function
+behind "Add Column → Custom Column" in the Query Editor's UI. The
+original columns are untouched; the new one is appended with whatever
+value your formula returns for each row.
+
+export const quickAnswerFacts = [
+  { text: 'columnGenerator runs once per row, written as each ...', type: 'check' },
+  { text: 'The new column is always appended at the end, not inserted by position', type: 'warn' },
+  { text: 'Returns a new table — the input table is never changed', type: 'check' },
+];
+
+<QuickAnswer
+  formula={'Table.AddColumn(table, "NewColumn", each ...)'}
+  facts={quickAnswerFacts}
+/>
+
+## Syntax
+
+<ExcelCode>{`Table.AddColumn(table as table, newColumnName as text, columnGenerator as function, optional columnType as nullable type) as table`}</ExcelCode>
+
+## Parameters
+
+export const parameters = [
+  {
+    name: 'table',
+    type: 'table',
+    required: true,
+    description: 'The table to add a column to.',
+  },
+  {
+    name: 'newColumnName',
+    type: 'text',
+    required: true,
+    description: 'The name for the new column. Must not already exist on table.',
+  },
+  {
+    name: 'columnGenerator',
+    type: 'function',
+    required: true,
+    description: 'A function that takes one row and returns the value for the new column in that row — almost always written with each.',
+  },
+  {
+    name: 'columnType',
+    type: 'type',
+    required: false,
+    description: "The new column's data type, e.g. type text. If omitted, the column is left untyped (shown as any) until a later Table.TransformColumnTypes step sets it.",
+  },
+];
+
+<ParametersTable items={parameters} />
+
+## Return value
+
+A copy of `table` with one new column appended, named
+`newColumnName`, holding whatever `columnGenerator` returns for each
+row.
+
+## Description
+
+`columnGenerator` works exactly like [Table.SelectRows](/docs/power-query/table-selectrows)'s
+`condition` — a one-row-at-a-time function, almost always written
+with `each`. The difference is just what it returns: `SelectRows`
+needs `true`/`false`, `AddColumn` can return anything — text, a
+number, even a nested table — and that becomes the new column's
+value for that row.
+
+<Callout type="warn">
+  **The new column always lands at the far right**, regardless of
+  where it conceptually "belongs." Reorder columns afterward with
+  `Table.ReorderColumns` if position matters for how the query reads.
+</Callout>
+
+## Example
+
+<ExcelCode>{`let
+    Filtered = Table.SelectRows(Typed, each [Amount] >= 100),
+    Tiered = Table.AddColumn(Filtered, "Tier", each if [Amount] >= 200 then "High" else "Standard")
+in
+    Tiered`}</ExcelCode>
+
+`Filtered` is the table [Table.SelectRows](/docs/power-query/table-selectrows)'s
+own page builds:
+
+| Name  | Region | Amount |
+| ----- | ------ | ------ |
+| Alice | East   | 120    |
+| Cara  | East   | 300    |
+
+`Table.AddColumn(Filtered, "Tier", each if [Amount] >= 200 then
+"High" else "Standard")` appends a `Tier` column, computed from each
+row's own `Amount`:
+
+| Name  | Region | Amount | Tier     |
+| ----- | ------ | ------ | -------- |
+| Alice | East   | 120    | Standard |
+| Cara  | East   | 300    | High     |
+
+Cara's 300 clears the 200 threshold and gets "High"; Alice's 120
+doesn't, and gets "Standard" instead. Together with the
+[Table.TransformColumnTypes](/docs/power-query/table-transformcolumntypes)
+and [Table.SelectRows](/docs/power-query/table-selectrows) steps
+before it, this is a complete, realistic 3-step Power Query query:
+convert a text import to real types, filter it, then classify what's
+left.
+
+## Common errors
+
+### Reusing a column name that already exists
+
+<ExcelCode>{`Table.AddColumn(Filtered, "Amount", each [Amount] * 2) → Expression.Error: The column 'Amount' already exists in the table.`}</ExcelCode>
+
+`Table.AddColumn` only appends a brand-new column — it can't
+overwrite one, even to recompute it. To replace an existing column's
+values, use `Table.TransformColumns` instead, or add the new column
+under a different name and remove the old one afterward.
+
+### Forgetting each before the formula
+
+<ExcelCode>{`Table.AddColumn(Filtered, "Tier", if [Amount] >= 200 then "High" else "Standard") → [Amount] has no meaning outside a row context`}</ExcelCode>
+
+Just like `Table.SelectRows`'s `condition`, `columnGenerator` has to
+be a function — `each` (or an explicit `(row) => ...`) is what gives
+`[Amount]` a row to read from. Without it, there's no "current row"
+for the field access to resolve against.
+
+export const faqs = [
+  {
+    question: 'Can columnGenerator return something other than text or a number?',
+    answer: 'Yes — it can return anything M can represent, including a list, a record, or even a nested table per row. A common pattern is returning a table per row and then expanding it back out into columns with Table.ExpandTableColumn.',
+  },
+  {
+    question: 'How do I insert the new column in a specific position, not just at the end?',
+    answer: "Table.AddColumn always appends at the end. Follow it with Table.ReorderColumns(table, {\"Name\", \"Tier\", \"Region\", \"Amount\"}) (listing every column in the order you want) to move it.",
+  },
+  {
+    question: 'Is this the same as a calculated column in an Excel Table?',
+    answer: "Conceptually similar — both compute a value per row from other columns in that same row — but Table.AddColumn runs inside Power Query's query steps, before the data ever lands on a worksheet, rather than as a live worksheet formula.",
+  },
+];
+
+<Faq items={faqs} />
+
+## Related functions
+
+- [Table.SelectRows](/docs/power-query/table-selectrows) — filters
+  rows using the same per-row `each` pattern, instead of adding a
+  column.
+- [Table.TransformColumnTypes](/docs/power-query/table-transformcolumntypes) —
+  sets a real data type on a column, including one this function just
+  added.

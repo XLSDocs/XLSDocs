@@ -1,0 +1,157 @@
+---
+title: Table.TransformColumnTypes
+description: Set the data type of one or more columns in a table at once.
+---
+
+Set the data type of one or more columns at once — turning the text
+"120" that a CSV or web import hands you into the real number `120`,
+so later steps like filtering or math actually work on it. This is
+the step the Query Editor inserts automatically, labeled "Changed
+Type," the moment you load almost any new data source.
+
+export const quickAnswerFacts = [
+  { text: 'Pass a list of {"Column", type} pairs — one table, many columns, one call', type: 'check' },
+  { text: 'Values that cannot convert become errors in that cell, not a failed step', type: 'warn' },
+  { text: 'Runs in Power Query everywhere Excel runs it: desktop, web, and as a standalone engine in Power BI', type: 'check' },
+];
+
+<QuickAnswer
+  formula={'Table.TransformColumnTypes(table, {{"Column", type}})'}
+  facts={quickAnswerFacts}
+/>
+
+## Syntax
+
+<ExcelCode>{`Table.TransformColumnTypes(table as table, typeTransformations as list, optional culture as nullable text) as table`}</ExcelCode>
+
+## Parameters
+
+export const parameters = [
+  {
+    name: 'table',
+    type: 'table',
+    required: true,
+    description: 'The table whose column types are being set.',
+  },
+  {
+    name: 'typeTransformations',
+    type: 'list',
+    required: true,
+    description: 'A list of {"ColumnName", type} pairs, one per column to convert — e.g. {{"Amount", Int64.Type}, {"Date", type date}}.',
+  },
+  {
+    name: 'culture',
+    type: 'text',
+    required: false,
+    description: 'A locale like "en-US", used when parsing text into dates or numbers whose format depends on culture (decimal separator, month order, and so on).',
+  },
+];
+
+<ParametersTable items={parameters} />
+
+## Return value
+
+A copy of `table` with the listed columns' types changed. Every other
+column, and the row order, is left exactly as it was.
+
+## Description
+
+Most data doesn't arrive already typed. A CSV import, a web table, or
+a system export hands Power Query **text** for everything — even
+numbers and dates — until something tells it otherwise.
+`Table.TransformColumnTypes` is that something: it reads each listed
+column and tries to convert every value to the given type.
+
+<Callout type="warn">
+  **A value that can't convert becomes an error in that cell — it
+  doesn't fail the whole step.** Converting `"abc"` to `Int64.Type`
+  produces an error value sitting in that row's cell, which only
+  surfaces (as `Expression.Error`) once something downstream actually
+  reads it — a filter, a sum, or just scrolling to that row in the
+  preview.
+</Callout>
+
+## Example
+
+<ExcelCode>{`let
+    Source = #table(
+        {"Name", "Region", "Amount"},
+        {
+            {"Alice", "East", "120"},
+            {"Bob",   "West", "45"},
+            {"Cara",  "East", "300"}
+        }
+    ),
+    Typed = Table.TransformColumnTypes(Source, {{"Amount", Int64.Type}})
+in
+    Typed`}</ExcelCode>
+
+`Source` is exactly what a typical CSV import looks like before this
+step runs — every column, including `Amount`, holds **text**:
+
+| Name  | Region | Amount |
+| ----- | ------ | ------ |
+| Alice | East   | "120"  |
+| Bob   | West   | "45"   |
+| Cara  | East   | "300"  |
+
+After `Table.TransformColumnTypes(Source, {{"Amount", Int64.Type}})`,
+`Amount` holds real numbers instead:
+
+| Name  | Region | Amount |
+| ----- | ------ | ------ |
+| Alice | East   | 120    |
+| Bob   | West   | 45     |
+| Cara  | East   | 300    |
+
+Only `Amount` changed — `Name` and `Region` are left as text, since
+neither was listed in `typeTransformations`. [Table.SelectRows](/docs/power-query/table-selectrows)
+picks up from here, filtering this exact `Typed` table down to the
+rows where `Amount` is 100 or more — something that only works
+reliably now that `Amount` is a real number.
+
+## Common errors
+
+### Filtering or doing math before converting the type
+
+<ExcelCode>{`Table.SelectRows(Source, each [Amount] >= 100) → comparing text "120" to the number 100 doesn't do what you'd expect`}</ExcelCode>
+
+Comparing a text value to a number doesn't raise a clean error in
+every case, which is what makes this mistake easy to miss — it just
+quietly sorts or filters in text order instead of numeric order
+("120" coming before "45", alphabetically). Converting the column's
+type first removes the ambiguity entirely.
+
+### Expecting a failed conversion to stop the whole query
+
+<ExcelCode>{`Table.TransformColumnTypes(Source, {{"Amount", Int64.Type}}) → a non-numeric value like "N/A" becomes an error IN that cell, not a stopped query`}</ExcelCode>
+
+The step itself still succeeds — the table loads, just with an error
+value sitting in that one cell. Wrap the column in `try ... otherwise`
+inside a custom column, or use `Table.RemoveRowsWithErrors`, to handle
+these deliberately instead of letting them surface downstream.
+
+export const faqs = [
+  {
+    question: 'Why does Power Query add a "Changed Type" step automatically?',
+    answer: "Power Query inspects a sample of the incoming data and guesses each column's type the moment you load it, inserting its own Table.TransformColumnTypes step so later steps (sorting, filtering, math) work correctly by default. It's a guess, though — worth checking, not just trusting.",
+  },
+  {
+    question: 'Can I set multiple columns in one call?',
+    answer: 'Yes — typeTransformations is a list, so {{"Amount", Int64.Type}, {"Date", type date}} converts both columns in a single Table.TransformColumnTypes call rather than one call per column.',
+  },
+  {
+    question: "What's the difference between Int64.Type and type number?",
+    answer: 'Int64.Type is a whole-number integer type; type number is a general, decimal-capable number type. Use Int64.Type for counts and whole quantities, and type number (or Double.Type) for anything with decimals, like prices or percentages.',
+  },
+];
+
+<Faq items={faqs} />
+
+## Related functions
+
+- [Table.SelectRows](/docs/power-query/table-selectrows) — filters a
+  table by a condition; usually needs real types set first, not text.
+- [Table.AddColumn](/docs/power-query/table-addcolumn) — adds a new
+  calculated column, often built from a column this function just
+  converted.

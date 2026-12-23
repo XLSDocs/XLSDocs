@@ -25,13 +25,17 @@ const TAB_GROUPS: { folders: string[]; landing: string }[] = [
   { folders: ['financial', 'database'], landing: '/docs/financial' },
   { folders: ['arrays', 'vba', 'custom-functions', 'web'], landing: '/docs/arrays' },
   // Their own tabs rather than folded into one of the groups above — none
-  // of Errors, Shortcuts, or Guides is a function category (see the
-  // comment on getFunctionCatalog() in lib/source.ts), so grouping any of
-  // them under e.g. "Lookup, Logical, Info & Errors" would mislabel a tab
-  // that's actually about functions.
+  // of Errors, Shortcuts, Guides, or Power Query is an Excel worksheet
+  // function category (see the comment on getFunctionCatalog() in
+  // lib/source.ts), so grouping any of them under e.g. "Lookup, Logical,
+  // Info & Errors" would mislabel a tab that's actually about functions.
+  // Power Query gets its own tab rather than folding into an existing one
+  // for the same reason: it's a different language (M) entirely, not
+  // another Excel worksheet-function category.
   { folders: ['errors'], landing: '/docs/errors' },
   { folders: ['shortcuts'], landing: '/docs/shortcuts' },
   { folders: ['guides'], landing: '/docs/guides' },
+  { folders: ['power-query'], landing: '/docs/power-query' },
 ];
 
 // "A, B & C" — comma-separated with an ampersand before the last item,

@@ -1,0 +1,139 @@
+---
+title: Table.SelectRows
+description: Filter a table down to the rows that match a condition.
+---
+
+Filter a table down to just the rows that match a condition — the M
+function behind every "Filter Rows" the Query Editor's UI generates.
+Nothing is deleted from the original source; this returns a new table
+containing only the rows where `condition` evaluates to `true`.
+
+export const quickAnswerFacts = [
+  { text: 'condition runs once per row, written as each [Column] ...', type: 'check' },
+  { text: 'Returns a new table — the input table passed in is never changed', type: 'check' },
+  { text: 'Combine conditions with and / or for multiple criteria', type: 'check' },
+];
+
+<QuickAnswer
+  formula={'Table.SelectRows(table, each [Column] > value)'}
+  facts={quickAnswerFacts}
+/>
+
+## Syntax
+
+<ExcelCode>{`Table.SelectRows(table as table, condition as function) as table`}</ExcelCode>
+
+## Parameters
+
+export const parameters = [
+  {
+    name: 'table',
+    type: 'table',
+    required: true,
+    description: 'The table to filter.',
+  },
+  {
+    name: 'condition',
+    type: 'function',
+    required: true,
+    description: 'A function that takes one row and returns true or false — almost always written with each, e.g. each [Amount] >= 100.',
+  },
+];
+
+<ParametersTable items={parameters} />
+
+## Return value
+
+A new table containing only the rows where `condition` returned
+`true`. Column order and names are unchanged; rows that don't match
+are simply left out.
+
+## Description
+
+`condition` is a **function**, not a plain logical expression — that
+distinction is the single most common stumbling block with this
+function. `each [Amount] >= 100` is shorthand for
+`(_) => _[Amount] >= 100`: a one-argument function where `each`
+stands in for the parameter, and `[Amount]` reads the `Amount` field
+off whichever row is currently being tested.
+
+<Callout type="info">
+  **`each` is just syntax sugar.** `each [Amount] >= 100` always
+  expands to `(_) => _[Amount] >= 100`, with `_` standing in for
+  whichever row is currently being tested.
+</Callout>
+
+## Example
+
+<ExcelCode>{`let
+    Typed = Table.TransformColumnTypes(Source, {{"Amount", Int64.Type}}),
+    Filtered = Table.SelectRows(Typed, each [Amount] >= 100)
+in
+    Filtered`}</ExcelCode>
+
+`Typed` is the table [Table.TransformColumnTypes](/docs/power-query/table-transformcolumntypes)'s
+own page builds — `Amount` is a real number here, not text:
+
+| Name  | Region | Amount |
+| ----- | ------ | ------ |
+| Alice | East   | 120    |
+| Bob   | West   | 45     |
+| Cara  | East   | 300    |
+
+`Table.SelectRows(Typed, each [Amount] >= 100)` keeps only the rows
+where `Amount` is 100 or more:
+
+| Name  | Region | Amount |
+| ----- | ------ | ------ |
+| Alice | East   | 120    |
+| Cara  | East   | 300    |
+
+Bob's row is dropped entirely — 45 doesn't satisfy `>= 100`. The
+result, `Filtered`, is exactly what [Table.AddColumn](/docs/power-query/table-addcolumn)'s
+own page starts from next.
+
+## Common errors
+
+### Passing a plain condition instead of a function
+
+<ExcelCode>{`Table.SelectRows(Typed, [Amount] >= 100) → We cannot convert a value of type Logical to type Function.`}</ExcelCode>
+
+Without `each` (or an explicit `(row) => ...`), `[Amount] >= 100` is
+just a single `true`/`false` value evaluated once, outside the
+context of any row — not a function `condition` can call once per
+row. Add `each` in front to fix it.
+
+### Filtering before converting a column's type
+
+<ExcelCode>{`Table.SelectRows(Source, each [Amount] >= 100) → Amount is still text here, so this compares text to a number`}</ExcelCode>
+
+If `Amount` hasn't been run through
+[Table.TransformColumnTypes](/docs/power-query/table-transformcolumntypes)
+yet, this condition is comparing the text `"120"` to the number
+`100`, not two numbers — results can look plausible but be wrong.
+Convert the type first, then filter.
+
+export const faqs = [
+  {
+    question: 'Can I filter on more than one condition at once?',
+    answer: 'Yes — combine them with and or or inside the same each expression: each [Amount] >= 100 and [Region] = "East" keeps only East rows with Amount 100 or more.',
+  },
+  {
+    question: 'Does Table.SelectRows modify the original query step?',
+    answer: "No. Like every M function, it's non-destructive — it returns a brand new table value. The step before it (here, Typed) is completely unaffected and can still be referenced separately.",
+  },
+  {
+    question: 'What does the underscore _ mean in Power Query?',
+    answer: '_ is the parameter each quietly creates: each [Amount] >= 100 is shorthand for (_) => _[Amount] >= 100, where _ represents "the current row" being tested.',
+  },
+];
+
+<Faq items={faqs} />
+
+## Related functions
+
+- [Table.TransformColumnTypes](/docs/power-query/table-transformcolumntypes) —
+  usually run first, so the column being filtered is a real number or
+  date rather than text.
+- [Table.AddColumn](/docs/power-query/table-addcolumn) — adds a new
+  column after filtering, often using the same per-row `each` pattern.
