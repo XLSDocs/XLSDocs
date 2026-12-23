@@ -174,6 +174,9 @@ import { iserr } from './iserr';
 import { sumsq } from './sumsq';
 import { isref } from './isref';
 import { sln } from './sln';
+import { subtotal } from './subtotal';
+import { aggregate } from './aggregate';
+import { ddb } from './ddb';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -352,4 +355,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   sumsq,
   isref,
   sln,
+  subtotal,
+  aggregate,
+  ddb,
 };
