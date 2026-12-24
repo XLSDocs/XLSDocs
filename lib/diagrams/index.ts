@@ -186,6 +186,9 @@ import { regexreplace } from './regexreplace';
 import { choosecols } from './choosecols';
 import { chooserows } from './chooserows';
 import { tocol } from './tocol';
+import { torow } from './torow';
+import { wraprows } from './wraprows';
+import { wrapcols } from './wrapcols';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -376,4 +379,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   choosecols,
   chooserows,
   tocol,
+  torow,
+  wraprows,
+  wrapcols,
 };
