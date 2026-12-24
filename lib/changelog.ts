@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-24',
+    title: '3 more interactive function diagrams: REGEXTEST, REGEXEXTRACT, REGEXREPLACE',
+    description:
+      "184 functions now have a \"how it works\" diagram. All 3 of Excel's new regex functions share one example: REGEXTEST confirms \"SKU-4521-RED\" matches the pattern \\d+ (TRUE), REGEXEXTRACT pulls out the exact match (\"4521\"), and REGEXREPLACE swaps that same match for \"0000\", leaving the rest of the text untouched.",
+    tags: ['Improvement'],
+    href: '/docs/text/regextest',
+  },
+  {
+    date: '2026-12-24',
     title: '3 more interactive function diagrams: TAKE, DROP, SORTBY',
     description:
       "181 functions now have a \"how it works\" diagram. TAKE and DROP are a complementary pair that split SORT's own 5-row source table in half — TAKE(A2:B6, 2) keeps just Bolt and Gasket, DROP(A2:B6, 2) keeps everything else. SORTBY contrasts directly with SORT: it reorders a column of product names by a completely separate Priority column that never appears in the result, something SORT alone can't do.",
