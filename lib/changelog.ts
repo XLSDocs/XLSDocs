@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-24',
+    title: '3 more interactive function diagrams: CHOOSECOLS, CHOOSEROWS, TOCOL',
+    description:
+      "187 functions now have a \"how it works\" diagram. CHOOSECOLS and CHOOSEROWS share one 4-row table: CHOOSECOLS reorders it down to just Amount and Product (dropping Region), while CHOOSEROWS keeps only the first and last row, skipping the two in between. TOCOL flattens a simple 2\u00d72 grid into a single column, highlighting its row-by-row-then-down default scan order.",
+    tags: ['Improvement'],
+    href: '/docs/arrays/choosecols',
+  },
+  {
+    date: '2026-12-24',
     title: '3 more interactive function diagrams: REGEXTEST, REGEXEXTRACT, REGEXREPLACE',
     description:
       "184 functions now have a \"how it works\" diagram. All 3 of Excel's new regex functions share one example: REGEXTEST confirms \"SKU-4521-RED\" matches the pattern \\d+ (TRUE), REGEXEXTRACT pulls out the exact match (\"4521\"), and REGEXREPLACE swaps that same match for \"0000\", leaving the rest of the text untouched.",
