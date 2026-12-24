@@ -177,6 +177,9 @@ import { sln } from './sln';
 import { subtotal } from './subtotal';
 import { aggregate } from './aggregate';
 import { ddb } from './ddb';
+import { take } from './take';
+import { drop } from './drop';
+import { sortby } from './sortby';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -358,4 +361,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   subtotal,
   aggregate,
   ddb,
+  take,
+  drop,
+  sortby,
 };
