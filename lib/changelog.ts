@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-24',
+    title: '3 more interactive function diagrams: TAKE, DROP, SORTBY',
+    description:
+      "181 functions now have a \"how it works\" diagram. TAKE and DROP are a complementary pair that split SORT's own 5-row source table in half — TAKE(A2:B6, 2) keeps just Bolt and Gasket, DROP(A2:B6, 2) keeps everything else. SORTBY contrasts directly with SORT: it reorders a column of product names by a completely separate Priority column that never appears in the result, something SORT alone can't do.",
+    tags: ['Improvement'],
+    href: '/docs/arrays/take',
+  },
+  {
     date: '2026-12-23',
     title: 'Power Query: Table.Combine, Table.Distinct, Table.SelectColumns',
     description:
