@@ -183,6 +183,9 @@ import { sortby } from './sortby';
 import { regextest } from './regextest';
 import { regexextract } from './regexextract';
 import { regexreplace } from './regexreplace';
+import { choosecols } from './choosecols';
+import { chooserows } from './chooserows';
+import { tocol } from './tocol';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -370,4 +373,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   regextest,
   regexextract,
   regexreplace,
+  choosecols,
+  chooserows,
+  tocol,
 };
