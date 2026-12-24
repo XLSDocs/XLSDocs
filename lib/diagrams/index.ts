@@ -180,6 +180,9 @@ import { ddb } from './ddb';
 import { take } from './take';
 import { drop } from './drop';
 import { sortby } from './sortby';
+import { regextest } from './regextest';
+import { regexextract } from './regexextract';
+import { regexreplace } from './regexreplace';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -364,4 +367,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   take,
   drop,
   sortby,
+  regextest,
+  regexextract,
+  regexreplace,
 };
