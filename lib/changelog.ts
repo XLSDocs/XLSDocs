@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-24',
+    title: '3 more interactive function diagrams: TOROW, WRAPROWS, WRAPCOLS',
+    description:
+      "190 functions now have a \"how it works\" diagram, completing a connected reshape family with TOCOL: TOROW flattens the same 2\u00d72 grid TOCOL uses, but spills it across a row instead of down a column. WRAPROWS and WRAPCOLS then both take TOROW's own flattened row as input and wrap it back into a 2\u00d72 shape two different ways \u2014 row-by-row versus column-by-column \u2014 from the identical source values.",
+    tags: ['Improvement'],
+    href: '/docs/arrays/torow',
+  },
+  {
+    date: '2026-12-24',
     title: '3 more interactive function diagrams: CHOOSECOLS, CHOOSEROWS, TOCOL',
     description:
       "187 functions now have a \"how it works\" diagram. CHOOSECOLS and CHOOSEROWS share one 4-row table: CHOOSECOLS reorders it down to just Amount and Product (dropping Region), while CHOOSEROWS keeps only the first and last row, skipping the two in between. TOCOL flattens a simple 2\u00d72 grid into a single column, highlighting its row-by-row-then-down default scan order.",
