@@ -204,6 +204,9 @@ import { atan } from './atan';
 import { radians } from './radians';
 import { degrees } from './degrees';
 import { atan2 } from './atan2';
+import { pi } from './pi';
+import { roman } from './roman';
+import { arabic } from './arabic';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -412,4 +415,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   radians,
   degrees,
   atan2,
+  pi,
+  roman,
+  arabic,
 };
