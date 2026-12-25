@@ -192,6 +192,9 @@ import { wrapcols } from './wrapcols';
 import { rank } from './rank';
 import { mode } from './mode';
 import { percentile } from './percentile';
+import { stdev } from './stdev';
+import { varFn } from './var';
+import { averagea } from './averagea';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -388,4 +391,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   rank,
   mode,
   percentile,
+  stdev,
+  var: varFn,
+  averagea,
 };
