@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-25',
+    title: '3 more interactive function diagrams: RAND, RANDBETWEEN, RANDARRAY',
+    description:
+      "214 functions now have a \"how it works\" diagram. These are the first diagrams for genuinely random functions — RAND returns a decimal between 0 and 1 with no arguments at all, RANDBETWEEN returns a whole number within a chosen range, and RANDARRAY spills an entire grid of random decimals in one formula. Each diagram's example value is frozen for illustration, with a note explaining it would be different every time the sheet recalculates.",
+    tags: ['Improvement'],
+    href: '/docs/math/rand',
+  },
+  {
+    date: '2026-12-25',
     title: '3 more interactive function diagrams: EXPAND, ARRAYTOTEXT, VALUETOTEXT',
     description:
       "211 functions now have a \"how it works\" diagram. EXPAND pads the same 2\u00d72 grid TOROW, TOCOL, WRAPROWS, and WRAPCOLS all reshape \u2014 but unlike those, it can only grow an array, never shrink it. ARRAYTOTEXT and VALUETOTEXT are an array/single-value pair: VALUETOTEXT(\"Apple\", 1) wraps a text value in quotes exactly as it would need to be typed into a formula, while format=0 leaves it bare.",
