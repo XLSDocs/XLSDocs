@@ -1,0 +1,73 @@
+---
+title: Why does VLOOKUP return #N/A when the value is clearly there?
+description: VLOOKUP does an exact match — a value that looks identical but has a trailing space, leading space, or other invisible character will never match, and the formula itself can't tell you why.
+---
+
+You've checked the value is there. You can see it, typed exactly the
+same, in both cells. And VLOOKUP still returns `#N/A`. The usual
+suspect: one of the two values has a **trailing space** (or another
+invisible character) that the other doesn't — and VLOOKUP's default
+match is exact, not "looks the same."
+
+## See it live
+
+<ExactMatchDemo
+  defaultValue="West "
+  tableValue="West"
+  foundResult="420"
+  formula="=VLOOKUP(A1, B:C, 2, FALSE)"
+/>
+
+Type in the field above, or hit "Remove the trailing space" to see the
+result flip from `#N/A` to a real match — same two values, same
+formula, the only difference is one invisible character.
+
+## Why this happens
+
+VLOOKUP's fourth argument, `range_lookup`, is normally set to `FALSE`
+for an exact match — and "exact" means *character-for-character*.
+`"West"` and `"West "` are different strings as far as Excel is
+concerned, even though they render identically in a cell. The extra
+character is usually one of:
+
+- A trailing or leading space, often from pasted data or a form export
+- A non-breaking space (`CHAR(160)`) instead of a regular space —
+  common in data copied from a web page
+- Other invisible characters, most often `CHAR(9)` (tab) or a line break
+  pasted in from another source
+
+## How to confirm it
+
+Don't guess — check directly:
+
+<ExcelCode>{`=TRIM(A2)=TRIM(B2)`}</ExcelCode>
+
+If this returns `TRUE`, the values are only *textually* different
+because of whitespace, confirming that's the cause. If it still
+returns `FALSE`, the mismatch is something else — see
+[#N/A](/docs/errors/na) for the other common causes, like a genuinely
+missing value or a text/number type mismatch.
+
+## How to fix it
+
+**Fastest fix — wrap the lookup value in TRIM:**
+
+<ExcelCode>{`=VLOOKUP(TRIM(A2), B:C, 2, FALSE)`}</ExcelCode>
+
+This only protects the side you wrap. If the *table* data itself has
+the trailing spaces, wrap that side instead — or clean the source data
+once with Find & Replace (search for a single space, replace with
+nothing, with "Match entire cell contents" off) so the fix doesn't
+have to live inside every formula that reads it.
+
+**For a non-breaking space specifically**, `TRIM` alone won't catch
+it — strip it with `SUBSTITUTE` first:
+
+<ExcelCode>{`=VLOOKUP(TRIM(SUBSTITUTE(A2,CHAR(160),"")), B:C, 2, FALSE)`}</ExcelCode>
+
+## Related
+
+- [VLOOKUP](/docs/lookup/vlookup) — the function itself
+- [#N/A](/docs/errors/na) — every cause of this error, not just this one
+- [TRIM](/docs/text/trim) — removes extra spaces, keeping single spaces between words
+- [XLOOKUP](/docs/lookup/xlookup) — same exact-match behavior, same fix applies

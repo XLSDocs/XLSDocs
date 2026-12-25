@@ -20,6 +20,7 @@ import { ParetoChart } from './tutorial/pareto-chart';
 import { WaterfallChart } from './tutorial/waterfall-chart';
 import { PipelineDiagram } from './tutorial/pipeline-diagram';
 import { TemplateDownload } from './template-download';
+import { ExactMatchDemo } from './exact-match-demo';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -67,6 +68,7 @@ export function getMDXComponents(components?: MDXComponents) {
     WaterfallChart,
     PipelineDiagram,
     TemplateDownload,
+    ExactMatchDemo,
     ...components,
   } satisfies MDXComponents;
 }
