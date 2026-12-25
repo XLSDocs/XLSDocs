@@ -207,6 +207,9 @@ import { atan2 } from './atan2';
 import { pi } from './pi';
 import { roman } from './roman';
 import { arabic } from './arabic';
+import { expand } from './expand';
+import { arraytotext } from './arraytotext';
+import { valuetotext } from './valuetotext';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -418,4 +421,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   pi,
   roman,
   arabic,
+  expand,
+  arraytotext,
+  valuetotext,
 };
