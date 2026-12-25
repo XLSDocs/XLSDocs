@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-25',
+    title: 'New guide: why VLOOKUP returns #N/A when the value is clearly there',
+    description:
+      "A new kind of guide, targeting the exact way people search for this problem rather than the function name: a live, editable demo shows VLOOKUP returning #N/A against a value with an invisible trailing space, then flips to a real match when the space is removed — followed by how to confirm it (TRIM(A2)=TRIM(B2)) and how to fix it (wrapping the lookup value in TRIM, or stripping a non-breaking space with SUBSTITUTE first).",
+    tags: ['Feature'],
+    href: '/docs/guides/vlookup-na-trailing-spaces',
+  },
+  {
+    date: '2026-12-25',
     title: '3 more interactive function diagrams: RADIANS, DEGREES, ATAN2',
     description:
       "205 functions now have a \"how it works\" diagram. RADIANS and DEGREES are true inverses, converting the exact 30\u00b0/0.5236-radian angle used throughout SIN/COS/TAN/ASIN/ACOS/ATAN's own diagrams back and forth. ATAN2 shows why it exists alongside ATAN: ATAN2(-1, 1) correctly places a point in quadrant II, while plain ATAN(1/-1) returns the wrong quadrant \u2014 and its diagram highlights Excel's reversed x-before-y argument order, a classic gotcha.",
