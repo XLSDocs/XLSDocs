@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-25',
+    title: '3 more interactive function diagrams: TRUE, FALSE, LOG10',
+    description:
+      "217 functions now have a \"how it works\" diagram. TRUE() and FALSE() close out the basic logical family alongside AND/OR/NOT/XOR \u2014 both take no arguments and are identical to just typing the word directly into a cell. LOG10 completes the EXP/LN/LOG trio: LOG10(1000) returns 3, the same answer as LOG(1000, 10), since LOG10 is just shorthand for base 10.",
+    tags: ['Improvement'],
+    href: '/docs/logical/true',
+  },
+  {
+    date: '2026-12-25',
     title: '3 more interactive function diagrams: RAND, RANDBETWEEN, RANDARRAY',
     description:
       "214 functions now have a \"how it works\" diagram. These are the first diagrams for genuinely random functions — RAND returns a decimal between 0 and 1 with no arguments at all, RANDBETWEEN returns a whole number within a chosen range, and RANDARRAY spills an entire grid of random decimals in one formula. Each diagram's example value is frozen for illustration, with a note explaining it would be different every time the sheet recalculates.",
