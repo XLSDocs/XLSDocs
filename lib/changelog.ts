@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-25',
+    title: '3 more interactive function diagrams: PI, ROMAN, ARABIC',
+    description:
+      "208 functions now have a \"how it works\" diagram. PI takes no arguments at all and always returns the same 3.14159265358979 \u2014 the exact value referenced throughout today's RADIANS/DEGREES diagrams. ROMAN and ARABIC are a genuine inverse pair: ROMAN(1994) returns \"MCMXCIV\", and ARABIC(\"MCMXCIV\") converts it straight back to 1994.",
+    tags: ['Improvement'],
+    href: '/docs/math/pi',
+  },
+  {
+    date: '2026-12-25',
     title: 'New guide: why VLOOKUP returns #N/A when the value is clearly there',
     description:
       "A new kind of guide, targeting the exact way people search for this problem rather than the function name: a live, editable demo shows VLOOKUP returning #N/A against a value with an invisible trailing space, then flips to a real match when the space is removed — followed by how to confirm it (TRIM(A2)=TRIM(B2)) and how to fix it (wrapping the lookup value in TRIM, or stripping a non-breaking space with SUBSTITUTE first).",
