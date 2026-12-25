@@ -189,6 +189,9 @@ import { tocol } from './tocol';
 import { torow } from './torow';
 import { wraprows } from './wraprows';
 import { wrapcols } from './wrapcols';
+import { rank } from './rank';
+import { mode } from './mode';
+import { percentile } from './percentile';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -382,4 +385,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   torow,
   wraprows,
   wrapcols,
+  rank,
+  mode,
+  percentile,
 };
