@@ -195,6 +195,9 @@ import { percentile } from './percentile';
 import { stdev } from './stdev';
 import { varFn } from './var';
 import { averagea } from './averagea';
+import { sin } from './sin';
+import { cos } from './cos';
+import { tan } from './tan';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -394,4 +397,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   stdev,
   var: varFn,
   averagea,
+  sin,
+  cos,
+  tan,
 };
