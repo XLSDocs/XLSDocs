@@ -201,6 +201,9 @@ import { tan } from './tan';
 import { asin } from './asin';
 import { acos } from './acos';
 import { atan } from './atan';
+import { radians } from './radians';
+import { degrees } from './degrees';
+import { atan2 } from './atan2';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -406,4 +409,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   asin,
   acos,
   atan,
+  radians,
+  degrees,
+  atan2,
 };
