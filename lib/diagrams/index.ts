@@ -213,6 +213,9 @@ import { valuetotext } from './valuetotext';
 import { rand } from './rand';
 import { randbetween } from './randbetween';
 import { randarray } from './randarray';
+import { trueFn } from './true';
+import { falseFn } from './false';
+import { log10 } from './log10';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -430,4 +433,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   rand,
   randbetween,
   randarray,
+  true: trueFn,
+  false: falseFn,
+  log10,
 };
