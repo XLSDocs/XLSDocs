@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-25',
+    title: '3 more interactive function diagrams: RADIANS, DEGREES, ATAN2',
+    description:
+      "205 functions now have a \"how it works\" diagram. RADIANS and DEGREES are true inverses, converting the exact 30\u00b0/0.5236-radian angle used throughout SIN/COS/TAN/ASIN/ACOS/ATAN's own diagrams back and forth. ATAN2 shows why it exists alongside ATAN: ATAN2(-1, 1) correctly places a point in quadrant II, while plain ATAN(1/-1) returns the wrong quadrant \u2014 and its diagram highlights Excel's reversed x-before-y argument order, a classic gotcha.",
+    tags: ['Improvement'],
+    href: '/docs/math/radians',
+  },
+  {
     date: '2026-12-24',
     title: '3 more interactive function diagrams: ASIN, ACOS, ATAN',
     description:
