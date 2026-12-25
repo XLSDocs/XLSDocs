@@ -210,6 +210,9 @@ import { arabic } from './arabic';
 import { expand } from './expand';
 import { arraytotext } from './arraytotext';
 import { valuetotext } from './valuetotext';
+import { rand } from './rand';
+import { randbetween } from './randbetween';
+import { randarray } from './randarray';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -424,4 +427,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   expand,
   arraytotext,
   valuetotext,
+  rand,
+  randbetween,
+  randarray,
 };
