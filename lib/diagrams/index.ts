@@ -198,6 +198,9 @@ import { averagea } from './averagea';
 import { sin } from './sin';
 import { cos } from './cos';
 import { tan } from './tan';
+import { asin } from './asin';
+import { acos } from './acos';
+import { atan } from './atan';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -400,4 +403,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   sin,
   cos,
   tan,
+  asin,
+  acos,
+  atan,
 };
