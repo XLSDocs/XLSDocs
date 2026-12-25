@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-25',
+    title: '3 more interactive function diagrams: EXPAND, ARRAYTOTEXT, VALUETOTEXT',
+    description:
+      "211 functions now have a \"how it works\" diagram. EXPAND pads the same 2\u00d72 grid TOROW, TOCOL, WRAPROWS, and WRAPCOLS all reshape \u2014 but unlike those, it can only grow an array, never shrink it. ARRAYTOTEXT and VALUETOTEXT are an array/single-value pair: VALUETOTEXT(\"Apple\", 1) wraps a text value in quotes exactly as it would need to be typed into a formula, while format=0 leaves it bare.",
+    tags: ['Improvement'],
+    href: '/docs/lookup/expand',
+  },
+  {
+    date: '2026-12-25',
     title: '3 more interactive function diagrams: PI, ROMAN, ARABIC',
     description:
       "208 functions now have a \"how it works\" diagram. PI takes no arguments at all and always returns the same 3.14159265358979 \u2014 the exact value referenced throughout today's RADIANS/DEGREES diagrams. ROMAN and ARABIC are a genuine inverse pair: ROMAN(1994) returns \"MCMXCIV\", and ARABIC(\"MCMXCIV\") converts it straight back to 1994.",
