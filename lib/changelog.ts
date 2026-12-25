@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-24',
+    title: '3 more interactive function diagrams: SIN, COS, TAN',
+    description:
+      "199 functions now have a \"how it works\" diagram. SIN, COS, and TAN all share one angle, 30\u00b0 (0.5236 radians via RADIANS(30)), to show how differently the three core trig functions treat the exact same input: SIN(30\u00b0) = 0.5 exactly, COS(30\u00b0) \u2248 0.866, and TAN(30\u00b0) \u2248 0.577 \u2014 the only one of the three that isn't bounded between -1 and 1.",
+    tags: ['Improvement'],
+    href: '/docs/math/sin',
+  },
+  {
+    date: '2026-12-24',
     title: '3 more interactive function diagrams: STDEV, VAR, AVERAGEA',
     description:
       "196 functions now have a \"how it works\" diagram. STDEV and VAR are each the legacy name for a modern function (STDEV.S and VAR.S) and reuse that function's exact dataset to show the identical result. AVERAGEA reuses AVERAGE's own dataset too, but gets a genuinely different answer \u2014 90, not AVERAGE's 120 \u2014 since it counts the text \"N/A\" as 0 instead of skipping it, while still ignoring the one truly blank cell.",
