@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-24',
+    title: '3 more interactive function diagrams: ASIN, ACOS, ATAN',
+    description:
+      "202 functions now have a \"how it works\" diagram. ASIN, ACOS, and ATAN complete the SIN/COS/TAN family by inverting it: each one takes that function's own 30\u00b0 output (0.5, \u22480.866, and \u22480.577 respectively) and returns exactly 0.5236 radians \u2014 30\u00b0 again \u2014 closing the loop between a trig function and its inverse.",
+    tags: ['Improvement'],
+    href: '/docs/math/asin',
+  },
+  {
+    date: '2026-12-24',
     title: '3 more interactive function diagrams: SIN, COS, TAN',
     description:
       "199 functions now have a \"how it works\" diagram. SIN, COS, and TAN all share one angle, 30\u00b0 (0.5236 radians via RADIANS(30)), to show how differently the three core trig functions treat the exact same input: SIN(30\u00b0) = 0.5 exactly, COS(30\u00b0) \u2248 0.866, and TAN(30\u00b0) \u2248 0.577 \u2014 the only one of the three that isn't bounded between -1 and 1.",
