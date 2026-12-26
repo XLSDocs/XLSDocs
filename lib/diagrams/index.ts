@@ -219,6 +219,9 @@ import { log10 } from './log10';
 import { sinh } from './sinh';
 import { cosh } from './cosh';
 import { tanh } from './tanh';
+import { asinh } from './asinh';
+import { acosh } from './acosh';
+import { atanh } from './atanh';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -442,4 +445,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   sinh,
   cosh,
   tanh,
+  asinh,
+  acosh,
+  atanh,
 };
