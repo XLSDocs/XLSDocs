@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-26',
+    title: '3 more interactive function diagrams: ASINH, ACOSH, ATANH',
+    description:
+      "223 functions now have a \"how it works\" diagram. These invert the SINH/COSH/TANH batch back to 2 exactly: ASINH(3.6269) = 2 with no restricted input range at all, ACOSH(3.7622) = 2 but only for inputs of 1 or greater, and ATANH(0.9640) = 2 with an unbounded result \u2014 unlike ATAN, which caps at \u00b190\u00b0.",
+    tags: ['Improvement'],
+    href: '/docs/math/asinh',
+  },
+  {
+    date: '2026-12-26',
     title: '3 more interactive function diagrams: SINH, COSH, TANH',
     description:
       "220 functions now have a \"how it works\" diagram. The hyperbolic-trig counterpart to the SIN/COS/TAN batch — all 3 share one input, 2, to contrast genuinely different outputs: SINH(2) \u2248 3.6269 (unbounded, grows fast), COSH(2) \u2248 3.7622 (always 1 or greater), and TANH(2) \u2248 0.9640, the one of the three that stays strictly between -1 and 1.",
