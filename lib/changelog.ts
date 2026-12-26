@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-26',
+    title: '3 more interactive function diagrams: SINH, COSH, TANH',
+    description:
+      "220 functions now have a \"how it works\" diagram. The hyperbolic-trig counterpart to the SIN/COS/TAN batch — all 3 share one input, 2, to contrast genuinely different outputs: SINH(2) \u2248 3.6269 (unbounded, grows fast), COSH(2) \u2248 3.7622 (always 1 or greater), and TANH(2) \u2248 0.9640, the one of the three that stays strictly between -1 and 1.",
+    tags: ['Improvement'],
+    href: '/docs/math/sinh',
+  },
+  {
     date: '2026-12-25',
     title: '3 more interactive function diagrams: TRUE, FALSE, LOG10',
     description:
