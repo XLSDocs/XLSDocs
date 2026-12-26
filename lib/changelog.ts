@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-26',
+    title: '3 more interactive function diagrams: COT, SEC, CSC',
+    description:
+      "226 functions now have a \"how it works\" diagram. The reciprocal-trig trio, extending the SIN/COS/TAN family at the exact same 30\u00b0/0.5236-radian angle: COT(30\u00b0) \u2248 1.7321 (the reciprocal of TAN), SEC(30\u00b0) \u2248 1.1547 (the reciprocal of COS), and CSC(30\u00b0) = 2 exactly (the reciprocal of SIN) \u2014 each result note shows the 1/x relationship directly.",
+    tags: ['Improvement'],
+    href: '/docs/math/cot',
+  },
+  {
+    date: '2026-12-26',
     title: '3 more interactive function diagrams: ASINH, ACOSH, ATANH',
     description:
       "223 functions now have a \"how it works\" diagram. These invert the SINH/COSH/TANH batch back to 2 exactly: ASINH(3.6269) = 2 with no restricted input range at all, ACOSH(3.7622) = 2 but only for inputs of 1 or greater, and ATANH(0.9640) = 2 with an unbounded result \u2014 unlike ATAN, which caps at \u00b190\u00b0.",
