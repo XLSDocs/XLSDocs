@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-26',
+    title: '3 more interactive function diagrams: ACOT, COTH, ACOTH',
+    description:
+      "229 functions now have a \"how it works\" diagram. ACOT(1.7321) inverts the just-shipped COT(30\u00b0) back to 0.5236 rad \u2014 note that its result range (0 to \u03c0) differs from ATAN's (-\u03c0/2 to \u03c0/2). COTH(2) \u2248 1.0373, the reciprocal of TANH(2), and ACOTH(1.0373) inverts it back to 2 exactly \u2014 with the opposite input restriction from ATANH (|x| > 1 instead of |x| < 1).",
+    tags: ['Improvement'],
+    href: '/docs/math/acot',
+  },
+  {
+    date: '2026-12-26',
     title: '3 more interactive function diagrams: COT, SEC, CSC',
     description:
       "226 functions now have a \"how it works\" diagram. The reciprocal-trig trio, extending the SIN/COS/TAN family at the exact same 30\u00b0/0.5236-radian angle: COT(30\u00b0) \u2248 1.7321 (the reciprocal of TAN), SEC(30\u00b0) \u2248 1.1547 (the reciprocal of COS), and CSC(30\u00b0) = 2 exactly (the reciprocal of SIN) \u2014 each result note shows the 1/x relationship directly.",
