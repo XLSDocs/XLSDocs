@@ -216,6 +216,9 @@ import { randarray } from './randarray';
 import { trueFn } from './true';
 import { falseFn } from './false';
 import { log10 } from './log10';
+import { sinh } from './sinh';
+import { cosh } from './cosh';
+import { tanh } from './tanh';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -436,4 +439,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   true: trueFn,
   false: falseFn,
   log10,
+  sinh,
+  cosh,
+  tanh,
 };
