@@ -225,6 +225,9 @@ import { atanh } from './atanh';
 import { cot } from './cot';
 import { sec } from './sec';
 import { csc } from './csc';
+import { acot } from './acot';
+import { coth } from './coth';
+import { acoth } from './acoth';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -454,4 +457,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   cot,
   sec,
   csc,
+  acot,
+  coth,
+  acoth,
 };
