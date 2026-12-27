@@ -18,6 +18,13 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-27',
+    title: 'Footer now has a subtle decorative spreadsheet grid',
+    description:
+      'A faint column-letter grid with a couple of cells lit in the brand accent now sits behind the copyright bar — drawn from this site\u2019s own FunctionDiagram grid rather than a generic chart illustration.',
+    tags: ['Improvement'],
+  },
+  {
+    date: '2026-12-27',
     title: '3 more interactive function diagrams: BIN2DEC, BIN2HEX, BIN2OCT',
     description:
       "238 functions now have a \"how it works\" diagram. Inverts the DEC2BIN/DEC2HEX/DEC2OCT batch exactly, reusing its \"1100100\" result as this batch's shared input: BIN2DEC gives back the number 100, while BIN2HEX and BIN2OCT skip the decimal step entirely and convert straight to \"64\" and \"144\".",
