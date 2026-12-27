@@ -231,6 +231,9 @@ import { acoth } from './acoth';
 import { bitand } from './bitand';
 import { bitor } from './bitor';
 import { bitxor } from './bitxor';
+import { dec2bin } from './dec2bin';
+import { dec2hex } from './dec2hex';
+import { dec2oct } from './dec2oct';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -466,4 +469,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   bitand,
   bitor,
   bitxor,
+  dec2bin,
+  dec2hex,
+  dec2oct,
 };

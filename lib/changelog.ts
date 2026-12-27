@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-27',
+    title: '3 more interactive function diagrams: DEC2BIN, DEC2HEX, DEC2OCT',
+    description:
+      "235 functions now have a \"how it works\" diagram. The decimal-to-base conversion trio, sharing one input (100) across all three so each result note cross-references the other two: DEC2BIN gives \"1100100\", DEC2HEX gives \"64\", and DEC2OCT gives \"144\" \u2014 each a digit-only string that's genuinely text, not a number.",
+    tags: ['Improvement'],
+    href: '/docs/engineering/dec2bin',
+  },
+  {
+    date: '2026-12-27',
     title: '3 more interactive function diagrams: BITAND, BITOR, BITXOR',
     description:
       "232 functions now have a \"how it works\" diagram. The bitwise-logic trio, sharing the same pair (5 and 3, binary 101 and 011) across all three: BITAND gives 1 (only the shared bit survives), BITOR gives 7 (every set bit carries through), and BITXOR gives 6 (only disagreeing bits survive) \u2014 each result note cross-references the other two.",
