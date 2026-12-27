@@ -14,6 +14,7 @@ import { NewsletterSection } from '@/components/home/newsletter-section';
 import { AskClaude } from '@/components/ask-claude';
 import { getFunctionCatalog } from '@/lib/source';
 import { getTemplates } from '@/lib/templates';
+import { getChangelog } from '@/lib/changelog';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -30,9 +31,23 @@ export default function HomePage() {
   const functionCount = categories.reduce((sum, cat) => sum + cat.functions.length, 0);
   const templateCount = getTemplates().length;
 
+  const changelog = getChangelog();
+  const latestDate = changelog[0]?.date;
+  const sevenDaysAgo = new Date();
+  sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+  const recentChangeCount = changelog.filter((entry) => new Date(entry.date) >= sevenDaysAgo).length;
+  const updatedDate = latestDate
+    ? new Date(latestDate).toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC',
+      })
+    : undefined;
+
   return (
     <div className="flex flex-1 flex-col">
-      <Hero />
+      <Hero updatedDate={updatedDate} recentChangeCount={recentChangeCount} />
       <FormulaTicker functionCount={functionCount} categoryCount={categories.length} />
       <Categories categories={categories} />
       <CodeWriterSection />

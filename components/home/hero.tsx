@@ -4,7 +4,13 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import { HeroCanvas } from './hero-canvas';
 
-export function Hero() {
+export function Hero({
+  updatedDate,
+  recentChangeCount,
+}: {
+  updatedDate?: string;
+  recentChangeCount?: number;
+}) {
   const sectionRef = useRef<HTMLElement>(null);
 
   return (
@@ -49,6 +55,16 @@ export function Hero() {
         <p className="mt-3 text-xs text-fd-muted-foreground">
           Built by Excel power users · No sign-up needed
         </p>
+        {updatedDate && (
+          <p className="mt-4 text-xs text-fd-muted-foreground">
+            Updated {updatedDate}
+            {recentChangeCount ? ` · ${recentChangeCount} changes in the last week` : ''}
+            {' · '}
+            <Link href="/changelog" className="text-fd-primary hover:underline">
+              See what&apos;s new
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );
