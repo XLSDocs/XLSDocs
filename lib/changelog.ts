@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-27',
+    title: '3 more interactive function diagrams: BIN2DEC, BIN2HEX, BIN2OCT',
+    description:
+      "238 functions now have a \"how it works\" diagram. Inverts the DEC2BIN/DEC2HEX/DEC2OCT batch exactly, reusing its \"1100100\" result as this batch's shared input: BIN2DEC gives back the number 100, while BIN2HEX and BIN2OCT skip the decimal step entirely and convert straight to \"64\" and \"144\".",
+    tags: ['Improvement'],
+    href: '/docs/engineering/bin2dec',
+  },
+  {
+    date: '2026-12-27',
     title: '3 more interactive function diagrams: DEC2BIN, DEC2HEX, DEC2OCT',
     description:
       "235 functions now have a \"how it works\" diagram. The decimal-to-base conversion trio, sharing one input (100) across all three so each result note cross-references the other two: DEC2BIN gives \"1100100\", DEC2HEX gives \"64\", and DEC2OCT gives \"144\" \u2014 each a digit-only string that's genuinely text, not a number.",
