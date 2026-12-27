@@ -228,6 +228,9 @@ import { csc } from './csc';
 import { acot } from './acot';
 import { coth } from './coth';
 import { acoth } from './acoth';
+import { bitand } from './bitand';
+import { bitor } from './bitor';
+import { bitxor } from './bitxor';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -460,4 +463,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   acot,
   coth,
   acoth,
+  bitand,
+  bitor,
+  bitxor,
 };

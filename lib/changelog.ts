@@ -17,6 +17,22 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-27',
+    title: '3 more interactive function diagrams: BITAND, BITOR, BITXOR',
+    description:
+      "232 functions now have a \"how it works\" diagram. The bitwise-logic trio, sharing the same pair (5 and 3, binary 101 and 011) across all three: BITAND gives 1 (only the shared bit survives), BITOR gives 7 (every set bit carries through), and BITXOR gives 6 (only disagreeing bits survive) \u2014 each result note cross-references the other two.",
+    tags: ['Improvement'],
+    href: '/docs/engineering/bitand',
+  },
+  {
+    date: '2026-12-27',
+    title: 'Homepage now shows a freshness line: last-updated date and weekly change count',
+    description:
+      'The hero now reads "Updated [date] \u00b7 N changes in the last week \u00b7 See what\u2019s new", computed directly from the changelog\u2019s own entries so it can never go stale on its own.',
+    tags: ['Feature'],
+    href: '/changelog',
+  },
+  {
     date: '2026-12-26',
     title: '3 more interactive function diagrams: ACOT, COTH, ACOTH',
     description:
