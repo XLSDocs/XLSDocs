@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { GitHubIcon } from '@/components/github-icon';
 import { gitConfig } from '@/lib/shared';
+import { FooterGrid } from './footer-grid';
 
 const FOOTER_COLUMNS = [
   {
@@ -47,86 +48,6 @@ const moreDocs = [
   { label: 'fabdocs.dev', href: 'https://fabdocs.dev', blurb: 'Microsoft Fabric' },
   { label: 'tsqldocs.com', href: 'https://tsqldocs.com', blurb: 'SQL reference' },
 ];
-
-// Decorative spreadsheet grid behind the copyright bar — column-letter header
-// row + a couple of "result" cells lit in the brand accent, echoing
-// FunctionDiagram's own grid rather than a generic chart motif.
-function FooterGrid() {
-  const cols = 14;
-  const colWidth = 90;
-  const rowHeight = 22;
-  const headerH = 22;
-  const rows = 3;
-  const totalW = cols * colWidth;
-  const totalH = headerH + rowHeight * rows;
-  const letters = 'ABCDEFGHIJKLMN'.split('');
-  // Top and bottom rows only — the middle row sits behind the copyright
-  // text, so keeping it plain avoids a lit cell glowing right under it.
-  const litCells = [
-    { col: 3, row: 0, delay: '0s' },
-    { col: 9, row: 2, delay: '-2.5s' },
-  ];
-
-  return (
-    <svg
-      aria-hidden
-      viewBox={`0 0 ${totalW} ${totalH}`}
-      preserveAspectRatio="none"
-      className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)] opacity-60"
-    >
-      <rect x={0} y={0} width={totalW} height={headerH} fill="var(--color-fd-muted)" />
-      {letters.map((l, i) => (
-        <text
-          key={l}
-          x={i * colWidth + colWidth / 2}
-          y={headerH / 2 + 4}
-          textAnchor="middle"
-          fontSize={11}
-          fill="var(--color-fd-muted-foreground)"
-        >
-          {l}
-        </text>
-      ))}
-      {Array.from({ length: cols + 1 }, (_, i) => (
-        <line
-          key={`v${i}`}
-          x1={i * colWidth}
-          y1={0}
-          x2={i * colWidth}
-          y2={totalH}
-          stroke="var(--color-fd-border)"
-          strokeWidth={1}
-        />
-      ))}
-      {Array.from({ length: rows + 1 }, (_, i) => (
-        <line
-          key={`h${i}`}
-          x1={0}
-          y1={headerH + i * rowHeight}
-          x2={totalW}
-          y2={headerH + i * rowHeight}
-          stroke="var(--color-fd-border)"
-          strokeWidth={1}
-        />
-      ))}
-      {litCells.map(({ col, row, delay }) => (
-        <rect
-          key={`${col}-${row}`}
-          className="xlsdocs-footer-grid-cell"
-          style={{ animationDelay: delay }}
-          x={col * colWidth + 2}
-          y={headerH + row * rowHeight + 2}
-          width={colWidth - 4}
-          height={rowHeight - 4}
-          rx={2}
-          fill="var(--color-fd-primary)"
-          stroke="var(--color-fd-primary)"
-          strokeOpacity={0.45}
-        />
-      ))}
-    </svg>
-  );
-}
 
 export function Footer() {
   return (

@@ -18,6 +18,13 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-28',
+    title: "The footer grid's highlighted cells now shuffle on every visit",
+    description:
+      'Previously the same two cells always lit up; now a different pair is picked each time the page loads, so the footer looks a little different from one visit to the next.',
+    tags: ['Improvement'],
+  },
+  {
+    date: '2026-12-28',
     title: "A subtle glow on the footer's decorative grid",
     description:
       'The spreadsheet grid behind the footer\u2019s copyright line now has two "result" cells that breathe gently rather than sitting static, and they\u2019re positioned in the top and bottom rows so they no longer crowd the text in the middle.',
