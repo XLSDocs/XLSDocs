@@ -243,6 +243,9 @@ import { hex2oct } from './hex2oct';
 import { oct2dec } from './oct2dec';
 import { oct2bin } from './oct2bin';
 import { oct2hex } from './oct2hex';
+import { ceilingMath } from './ceiling-math';
+import { ceilingPrecise } from './ceiling-precise';
+import { isoCeiling } from './iso-ceiling';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -490,4 +493,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   oct2dec,
   oct2bin,
   oct2hex,
+  'ceiling-math': ceilingMath,
+  'ceiling-precise': ceilingPrecise,
+  'iso-ceiling': isoCeiling,
 };

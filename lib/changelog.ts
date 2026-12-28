@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-28',
+    title: '3 more interactive function diagrams: CEILING.MATH, CEILING.PRECISE, ISO.CEILING',
+    description:
+      "247 functions now have a \"how it works\" diagram. [CEILING.MATH](/docs/math/ceiling-math)(-5.5, 2, -1) rounds away from zero to -6 once its mode argument is set, while [CEILING.PRECISE](/docs/math/ceiling-precise) and [ISO.CEILING](/docs/math/iso-ceiling) always round toward positive infinity to -4 on that same input \u2014 the two are functionally identical, with ISO.CEILING added purely for Open Document Format compatibility.",
+    tags: ['Improvement'],
+    href: '/docs/math/ceiling-math',
+  },
+  {
+    date: '2026-12-28',
     title: '3 more interactive function diagrams: OCT2DEC, OCT2BIN, OCT2HEX',
     description:
       "244 functions now have a \"how it works\" diagram. Completes the full 12-function base-conversion family (decimal/binary/hex/octal, every pair now linked): [OCT2DEC](/docs/engineering/oct2dec)(\"144\") gives back the number 100, closing the loop with [DEC2OCT](/docs/engineering/dec2oct), while [OCT2BIN](/docs/engineering/oct2bin) and [OCT2HEX](/docs/engineering/oct2hex) convert straight to \"1100100\" and \"64\".",
