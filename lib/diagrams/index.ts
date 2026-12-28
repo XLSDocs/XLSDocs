@@ -237,6 +237,9 @@ import { dec2oct } from './dec2oct';
 import { bin2dec } from './bin2dec';
 import { bin2hex } from './bin2hex';
 import { bin2oct } from './bin2oct';
+import { hex2dec } from './hex2dec';
+import { hex2bin } from './hex2bin';
+import { hex2oct } from './hex2oct';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -478,4 +481,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   bin2dec,
   bin2hex,
   bin2oct,
+  hex2dec,
+  hex2bin,
+  hex2oct,
 };

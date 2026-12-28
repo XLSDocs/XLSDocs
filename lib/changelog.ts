@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-28',
+    title: '3 more interactive function diagrams: HEX2DEC, HEX2BIN, HEX2OCT',
+    description:
+      "241 functions now have a \"how it works\" diagram. Continues the base-conversion family, reusing DEC2HEX's \"64\" result as this batch's shared input: HEX2DEC gives back the number 100, while HEX2BIN and HEX2OCT convert straight to \"1100100\" and \"144\" without passing through decimal.",
+    tags: ['Improvement'],
+    href: '/docs/engineering/hex2dec',
+  },
+  {
     date: '2026-12-27',
     title: 'Footer now has a subtle decorative spreadsheet grid',
     description:
