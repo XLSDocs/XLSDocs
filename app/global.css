@@ -367,6 +367,28 @@ figure.shiki.no-wrap .line {
   }
 }
 
+/* Footer decorative grid's lit "result" cells (components/home/footer.tsx) */
+@keyframes xlsdocs-footer-cell-glow {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.xlsdocs-footer-grid-cell {
+  animation: xlsdocs-footer-cell-glow 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xlsdocs-footer-grid-cell {
+    animation: none;
+    opacity: 0.18;
+  }
+}
+
 html {
   scrollbar-gutter: stable;
 }

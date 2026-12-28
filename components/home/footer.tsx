@@ -54,14 +54,17 @@ const moreDocs = [
 function FooterGrid() {
   const cols = 14;
   const colWidth = 90;
-  const rowHeight = 26;
+  const rowHeight = 22;
   const headerH = 22;
+  const rows = 3;
   const totalW = cols * colWidth;
-  const totalH = headerH + rowHeight * 2;
+  const totalH = headerH + rowHeight * rows;
   const letters = 'ABCDEFGHIJKLMN'.split('');
+  // Top and bottom rows only — the middle row sits behind the copyright
+  // text, so keeping it plain avoids a lit cell glowing right under it.
   const litCells = [
-    { col: 3, row: 0 },
-    { col: 9, row: 1 },
+    { col: 3, row: 0, delay: '0s' },
+    { col: 9, row: 2, delay: '-2.5s' },
   ];
 
   return (
@@ -95,7 +98,7 @@ function FooterGrid() {
           strokeWidth={1}
         />
       ))}
-      {Array.from({ length: 3 }, (_, i) => (
+      {Array.from({ length: rows + 1 }, (_, i) => (
         <line
           key={`h${i}`}
           x1={0}
@@ -106,16 +109,17 @@ function FooterGrid() {
           strokeWidth={1}
         />
       ))}
-      {litCells.map(({ col, row }) => (
+      {litCells.map(({ col, row, delay }) => (
         <rect
           key={`${col}-${row}`}
+          className="xlsdocs-footer-grid-cell"
+          style={{ animationDelay: delay }}
           x={col * colWidth + 2}
           y={headerH + row * rowHeight + 2}
           width={colWidth - 4}
           height={rowHeight - 4}
           rx={2}
           fill="var(--color-fd-primary)"
-          opacity={0.18}
           stroke="var(--color-fd-primary)"
           strokeOpacity={0.45}
         />
@@ -177,7 +181,7 @@ export function Footer() {
           ))}
         </ul>
       </div>
-      <div className="relative h-16 overflow-hidden border-t border-fd-border">
+      <div className="relative h-20 overflow-hidden border-t border-fd-border">
         <FooterGrid />
         <p className="relative z-10 flex h-full items-center justify-center text-xs text-fd-muted-foreground">
           © {new Date().getFullYear()} xlsdocs.com

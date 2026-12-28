@@ -18,6 +18,13 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-28',
+    title: "A subtle glow on the footer's decorative grid",
+    description:
+      'The spreadsheet grid behind the footer\u2019s copyright line now has two "result" cells that breathe gently rather than sitting static, and they\u2019re positioned in the top and bottom rows so they no longer crowd the text in the middle.',
+    tags: ['Improvement'],
+  },
+  {
+    date: '2026-12-28',
     title: '3 more interactive function diagrams: CEILING.MATH, CEILING.PRECISE, ISO.CEILING',
     description:
       "247 functions now have a \"how it works\" diagram. [CEILING.MATH](/docs/math/ceiling-math)(-5.5, 2, -1) rounds away from zero to -6 once its mode argument is set, while [CEILING.PRECISE](/docs/math/ceiling-precise) and [ISO.CEILING](/docs/math/iso-ceiling) always round toward positive infinity to -4 on that same input \u2014 the two are functionally identical, with ISO.CEILING added purely for Open Document Format compatibility.",
