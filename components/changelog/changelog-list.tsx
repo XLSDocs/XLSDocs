@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import type { ChangelogEntry, ChangelogTag } from '@/lib/changelog';
 
 const TAG_STYLES: Record<ChangelogTag, string> = {
@@ -22,6 +23,31 @@ function formatDate(date: string) {
   });
 }
 
+// Lets a description name several functions/pages and link each one inline
+// (`[XLOOKUP](/docs/lookup/xlookup)`) instead of only the single entry-level
+// `href`. Plain descriptions with no `[...](...)` are unaffected, so this is
+// opt-in per entry — most of the existing history stays untouched.
+const LINK_PATTERN = /\[([^\]]+)\]\(([^)]+)\)/g;
+
+function renderDescription(text: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  let lastIndex = 0;
+  let key = 0;
+  LINK_PATTERN.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = LINK_PATTERN.exec(text))) {
+    if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index));
+    nodes.push(
+      <Link key={key++} href={match[2]} className="text-fd-primary hover:underline">
+        {match[1]}
+      </Link>,
+    );
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) nodes.push(text.slice(lastIndex));
+  return nodes;
+}
+
 export function ChangelogList({ entries }: { entries: ChangelogEntry[] }) {
   return (
     <ol className="relative space-y-10 border-l border-fd-border pl-8">
@@ -38,7 +64,7 @@ export function ChangelogList({ entries }: { entries: ChangelogEntry[] }) {
               entry.title
             )}
           </h2>
-          <p className="mt-1.5 text-sm text-fd-muted-foreground break-words">{entry.description}</p>
+          <p className="mt-1.5 text-sm text-fd-muted-foreground break-words">{renderDescription(entry.description)}</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {entry.tags.map((tag) => (
               <span

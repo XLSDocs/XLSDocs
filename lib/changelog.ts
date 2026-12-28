@@ -18,9 +18,16 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-28',
+    title: 'Changelog entries can now link individual functions inline',
+    description:
+      'Previously only an entry\u2019s title could link anywhere; now a description can name several functions and link each one directly, like [BITAND](/docs/engineering/bitand) here, instead of sending every reader through a single link. Wired up on the 14 most recent entries; older history is left as plain text.',
+    tags: ['Improvement'],
+  },
+  {
+    date: '2026-12-28',
     title: '3 more interactive function diagrams: HEX2DEC, HEX2BIN, HEX2OCT',
     description:
-      "241 functions now have a \"how it works\" diagram. Continues the base-conversion family, reusing DEC2HEX's \"64\" result as this batch's shared input: HEX2DEC gives back the number 100, while HEX2BIN and HEX2OCT convert straight to \"1100100\" and \"144\" without passing through decimal.",
+      "241 functions now have a \"how it works\" diagram. Continues the base-conversion family, reusing [DEC2HEX](/docs/engineering/dec2hex)'s \"64\" result as this batch's shared input: [HEX2DEC](/docs/engineering/hex2dec) gives back the number 100, while [HEX2BIN](/docs/engineering/hex2bin) and [HEX2OCT](/docs/engineering/hex2oct) convert straight to \"1100100\" and \"144\" without passing through decimal.",
     tags: ['Improvement'],
     href: '/docs/engineering/hex2dec',
   },
@@ -35,7 +42,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-27',
     title: '3 more interactive function diagrams: BIN2DEC, BIN2HEX, BIN2OCT',
     description:
-      "238 functions now have a \"how it works\" diagram. Inverts the DEC2BIN/DEC2HEX/DEC2OCT batch exactly, reusing its \"1100100\" result as this batch's shared input: BIN2DEC gives back the number 100, while BIN2HEX and BIN2OCT skip the decimal step entirely and convert straight to \"64\" and \"144\".",
+      "238 functions now have a \"how it works\" diagram. Inverts the [DEC2BIN](/docs/engineering/dec2bin)/[DEC2HEX](/docs/engineering/dec2hex)/[DEC2OCT](/docs/engineering/dec2oct) batch exactly, reusing its \"1100100\" result as this batch's shared input: [BIN2DEC](/docs/engineering/bin2dec) gives back the number 100, while [BIN2HEX](/docs/engineering/bin2hex) and [BIN2OCT](/docs/engineering/bin2oct) skip the decimal step entirely and convert straight to \"64\" and \"144\".",
     tags: ['Improvement'],
     href: '/docs/engineering/bin2dec',
   },
@@ -43,7 +50,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-27',
     title: '3 more interactive function diagrams: DEC2BIN, DEC2HEX, DEC2OCT',
     description:
-      "235 functions now have a \"how it works\" diagram. The decimal-to-base conversion trio, sharing one input (100) across all three so each result note cross-references the other two: DEC2BIN gives \"1100100\", DEC2HEX gives \"64\", and DEC2OCT gives \"144\" \u2014 each a digit-only string that's genuinely text, not a number.",
+      "235 functions now have a \"how it works\" diagram. The decimal-to-base conversion trio, sharing one input (100) across all three so each result note cross-references the other two: [DEC2BIN](/docs/engineering/dec2bin) gives \"1100100\", [DEC2HEX](/docs/engineering/dec2hex) gives \"64\", and [DEC2OCT](/docs/engineering/dec2oct) gives \"144\" \u2014 each a digit-only string that's genuinely text, not a number.",
     tags: ['Improvement'],
     href: '/docs/engineering/dec2bin',
   },
@@ -51,7 +58,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-27',
     title: '3 more interactive function diagrams: BITAND, BITOR, BITXOR',
     description:
-      "232 functions now have a \"how it works\" diagram. The bitwise-logic trio, sharing the same pair (5 and 3, binary 101 and 011) across all three: BITAND gives 1 (only the shared bit survives), BITOR gives 7 (every set bit carries through), and BITXOR gives 6 (only disagreeing bits survive) \u2014 each result note cross-references the other two.",
+      "232 functions now have a \"how it works\" diagram. The bitwise-logic trio, sharing the same pair (5 and 3, binary 101 and 011) across all three: [BITAND](/docs/engineering/bitand) gives 1 (only the shared bit survives), [BITOR](/docs/engineering/bitor) gives 7 (every set bit carries through), and [BITXOR](/docs/engineering/bitxor) gives 6 (only disagreeing bits survive) \u2014 each result note cross-references the other two.",
     tags: ['Improvement'],
     href: '/docs/engineering/bitand',
   },
@@ -67,7 +74,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-26',
     title: '3 more interactive function diagrams: ACOT, COTH, ACOTH',
     description:
-      "229 functions now have a \"how it works\" diagram. ACOT(1.7321) inverts the just-shipped COT(30\u00b0) back to 0.5236 rad \u2014 note that its result range (0 to \u03c0) differs from ATAN's (-\u03c0/2 to \u03c0/2). COTH(2) \u2248 1.0373, the reciprocal of TANH(2), and ACOTH(1.0373) inverts it back to 2 exactly \u2014 with the opposite input restriction from ATANH (|x| > 1 instead of |x| < 1).",
+      "229 functions now have a \"how it works\" diagram. [ACOT](/docs/math/acot)(1.7321) inverts the just-shipped [COT](/docs/math/cot)(30\u00b0) back to 0.5236 rad \u2014 note that its result range (0 to \u03c0) differs from [ATAN](/docs/math/atan)'s (-\u03c0/2 to \u03c0/2). [COTH](/docs/math/coth)(2) \u2248 1.0373, the reciprocal of [TANH](/docs/math/tanh)(2), and [ACOTH](/docs/math/acoth)(1.0373) inverts it back to 2 exactly \u2014 with the opposite input restriction from [ATANH](/docs/math/atanh) (|x| > 1 instead of |x| < 1).",
     tags: ['Improvement'],
     href: '/docs/math/acot',
   },
@@ -75,7 +82,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-26',
     title: '3 more interactive function diagrams: COT, SEC, CSC',
     description:
-      "226 functions now have a \"how it works\" diagram. The reciprocal-trig trio, extending the SIN/COS/TAN family at the exact same 30\u00b0/0.5236-radian angle: COT(30\u00b0) \u2248 1.7321 (the reciprocal of TAN), SEC(30\u00b0) \u2248 1.1547 (the reciprocal of COS), and CSC(30\u00b0) = 2 exactly (the reciprocal of SIN) \u2014 each result note shows the 1/x relationship directly.",
+      "226 functions now have a \"how it works\" diagram. The reciprocal-trig trio, extending the [SIN](/docs/math/sin)/[COS](/docs/math/cos)/[TAN](/docs/math/tan) family at the exact same 30\u00b0/0.5236-radian angle: [COT](/docs/math/cot)(30\u00b0) \u2248 1.7321 (the reciprocal of TAN), [SEC](/docs/math/sec)(30\u00b0) \u2248 1.1547 (the reciprocal of COS), and [CSC](/docs/math/csc)(30\u00b0) = 2 exactly (the reciprocal of SIN) \u2014 each result note shows the 1/x relationship directly.",
     tags: ['Improvement'],
     href: '/docs/math/cot',
   },
@@ -83,7 +90,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-26',
     title: '3 more interactive function diagrams: ASINH, ACOSH, ATANH',
     description:
-      "223 functions now have a \"how it works\" diagram. These invert the SINH/COSH/TANH batch back to 2 exactly: ASINH(3.6269) = 2 with no restricted input range at all, ACOSH(3.7622) = 2 but only for inputs of 1 or greater, and ATANH(0.9640) = 2 with an unbounded result \u2014 unlike ATAN, which caps at \u00b190\u00b0.",
+      "223 functions now have a \"how it works\" diagram. These invert the [SINH](/docs/math/sinh)/[COSH](/docs/math/cosh)/[TANH](/docs/math/tanh) batch back to 2 exactly: [ASINH](/docs/math/asinh)(3.6269) = 2 with no restricted input range at all, [ACOSH](/docs/math/acosh)(3.7622) = 2 but only for inputs of 1 or greater, and [ATANH](/docs/math/atanh)(0.9640) = 2 with an unbounded result \u2014 unlike [ATAN](/docs/math/atan), which caps at \u00b190\u00b0.",
     tags: ['Improvement'],
     href: '/docs/math/asinh',
   },
@@ -91,7 +98,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-26',
     title: '3 more interactive function diagrams: SINH, COSH, TANH',
     description:
-      "220 functions now have a \"how it works\" diagram. The hyperbolic-trig counterpart to the SIN/COS/TAN batch — all 3 share one input, 2, to contrast genuinely different outputs: SINH(2) \u2248 3.6269 (unbounded, grows fast), COSH(2) \u2248 3.7622 (always 1 or greater), and TANH(2) \u2248 0.9640, the one of the three that stays strictly between -1 and 1.",
+      "220 functions now have a \"how it works\" diagram. The hyperbolic-trig counterpart to the [SIN](/docs/math/sin)/[COS](/docs/math/cos)/[TAN](/docs/math/tan) batch — all 3 share one input, 2, to contrast genuinely different outputs: [SINH](/docs/math/sinh)(2) \u2248 3.6269 (unbounded, grows fast), [COSH](/docs/math/cosh)(2) \u2248 3.7622 (always 1 or greater), and [TANH](/docs/math/tanh)(2) \u2248 0.9640, the one of the three that stays strictly between -1 and 1.",
     tags: ['Improvement'],
     href: '/docs/math/sinh',
   },
@@ -99,7 +106,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-25',
     title: '3 more interactive function diagrams: TRUE, FALSE, LOG10',
     description:
-      "217 functions now have a \"how it works\" diagram. TRUE() and FALSE() close out the basic logical family alongside AND/OR/NOT/XOR \u2014 both take no arguments and are identical to just typing the word directly into a cell. LOG10 completes the EXP/LN/LOG trio: LOG10(1000) returns 3, the same answer as LOG(1000, 10), since LOG10 is just shorthand for base 10.",
+      "217 functions now have a \"how it works\" diagram. [TRUE](/docs/logical/true)() and [FALSE](/docs/logical/false)() close out the basic logical family alongside [AND](/docs/logical/and)/[OR](/docs/logical/or)/[NOT](/docs/logical/not)/[XOR](/docs/logical/xor) \u2014 both take no arguments and are identical to just typing the word directly into a cell. [LOG10](/docs/math/log10) completes the [EXP](/docs/math/exp)/[LN](/docs/math/ln)/[LOG](/docs/math/log) trio: LOG10(1000) returns 3, the same answer as LOG(1000, 10), since LOG10 is just shorthand for base 10.",
     tags: ['Improvement'],
     href: '/docs/logical/true',
   },
@@ -107,7 +114,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-25',
     title: '3 more interactive function diagrams: RAND, RANDBETWEEN, RANDARRAY',
     description:
-      "214 functions now have a \"how it works\" diagram. These are the first diagrams for genuinely random functions — RAND returns a decimal between 0 and 1 with no arguments at all, RANDBETWEEN returns a whole number within a chosen range, and RANDARRAY spills an entire grid of random decimals in one formula. Each diagram's example value is frozen for illustration, with a note explaining it would be different every time the sheet recalculates.",
+      "214 functions now have a \"how it works\" diagram. These are the first diagrams for genuinely random functions — [RAND](/docs/math/rand) returns a decimal between 0 and 1 with no arguments at all, [RANDBETWEEN](/docs/math/randbetween) returns a whole number within a chosen range, and [RANDARRAY](/docs/math/randarray) spills an entire grid of random decimals in one formula. Each diagram's example value is frozen for illustration, with a note explaining it would be different every time the sheet recalculates.",
     tags: ['Improvement'],
     href: '/docs/math/rand',
   },
@@ -115,7 +122,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-25',
     title: '3 more interactive function diagrams: EXPAND, ARRAYTOTEXT, VALUETOTEXT',
     description:
-      "211 functions now have a \"how it works\" diagram. EXPAND pads the same 2\u00d72 grid TOROW, TOCOL, WRAPROWS, and WRAPCOLS all reshape \u2014 but unlike those, it can only grow an array, never shrink it. ARRAYTOTEXT and VALUETOTEXT are an array/single-value pair: VALUETOTEXT(\"Apple\", 1) wraps a text value in quotes exactly as it would need to be typed into a formula, while format=0 leaves it bare.",
+      "211 functions now have a \"how it works\" diagram. [EXPAND](/docs/lookup/expand) pads the same 2\u00d72 grid [TOROW](/docs/arrays/torow), [TOCOL](/docs/arrays/tocol), [WRAPROWS](/docs/lookup/wraprows), and [WRAPCOLS](/docs/lookup/wrapcols) all reshape \u2014 but unlike those, it can only grow an array, never shrink it. [ARRAYTOTEXT](/docs/text/arraytotext) and [VALUETOTEXT](/docs/text/valuetotext) are an array/single-value pair: VALUETOTEXT(\"Apple\", 1) wraps a text value in quotes exactly as it would need to be typed into a formula, while format=0 leaves it bare.",
     tags: ['Improvement'],
     href: '/docs/lookup/expand',
   },
@@ -123,7 +130,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-25',
     title: '3 more interactive function diagrams: PI, ROMAN, ARABIC',
     description:
-      "208 functions now have a \"how it works\" diagram. PI takes no arguments at all and always returns the same 3.14159265358979 \u2014 the exact value referenced throughout today's RADIANS/DEGREES diagrams. ROMAN and ARABIC are a genuine inverse pair: ROMAN(1994) returns \"MCMXCIV\", and ARABIC(\"MCMXCIV\") converts it straight back to 1994.",
+      "208 functions now have a \"how it works\" diagram. [PI](/docs/math/pi) takes no arguments at all and always returns the same 3.14159265358979 \u2014 the exact value referenced throughout today's [RADIANS](/docs/math/radians)/[DEGREES](/docs/math/degrees) diagrams. [ROMAN](/docs/math/roman) and [ARABIC](/docs/math/arabic) are a genuine inverse pair: ROMAN(1994) returns \"MCMXCIV\", and ARABIC(\"MCMXCIV\") converts it straight back to 1994.",
     tags: ['Improvement'],
     href: '/docs/math/pi',
   },
@@ -131,7 +138,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-25',
     title: 'New guide: why VLOOKUP returns #N/A when the value is clearly there',
     description:
-      "A new kind of guide, targeting the exact way people search for this problem rather than the function name: a live, editable demo shows VLOOKUP returning #N/A against a value with an invisible trailing space, then flips to a real match when the space is removed — followed by how to confirm it (TRIM(A2)=TRIM(B2)) and how to fix it (wrapping the lookup value in TRIM, or stripping a non-breaking space with SUBSTITUTE first).",
+      "A new kind of guide, targeting the exact way people search for this problem rather than the function name: a live, editable demo shows [VLOOKUP](/docs/lookup/vlookup) returning #N/A against a value with an invisible trailing space, then flips to a real match when the space is removed — followed by how to confirm it (TRIM(A2)=TRIM(B2)) and how to fix it (wrapping the lookup value in [TRIM](/docs/text/trim), or stripping a non-breaking space with [SUBSTITUTE](/docs/text/substitute) first).",
     tags: ['Feature'],
     href: '/docs/guides/vlookup-na-trailing-spaces',
   },
@@ -139,7 +146,7 @@ const entries: ChangelogEntry[] = [
     date: '2026-12-25',
     title: '3 more interactive function diagrams: RADIANS, DEGREES, ATAN2',
     description:
-      "205 functions now have a \"how it works\" diagram. RADIANS and DEGREES are true inverses, converting the exact 30\u00b0/0.5236-radian angle used throughout SIN/COS/TAN/ASIN/ACOS/ATAN's own diagrams back and forth. ATAN2 shows why it exists alongside ATAN: ATAN2(-1, 1) correctly places a point in quadrant II, while plain ATAN(1/-1) returns the wrong quadrant \u2014 and its diagram highlights Excel's reversed x-before-y argument order, a classic gotcha.",
+      "205 functions now have a \"how it works\" diagram. [RADIANS](/docs/math/radians) and [DEGREES](/docs/math/degrees) are true inverses, converting the exact 30\u00b0/0.5236-radian angle used throughout [SIN](/docs/math/sin)/[COS](/docs/math/cos)/[TAN](/docs/math/tan)/[ASIN](/docs/math/asin)/[ACOS](/docs/math/acos)/[ATAN](/docs/math/atan)'s own diagrams back and forth. [ATAN2](/docs/math/atan2) shows why it exists alongside ATAN: ATAN2(-1, 1) correctly places a point in quadrant II, while plain ATAN(1/-1) returns the wrong quadrant \u2014 and its diagram highlights Excel's reversed x-before-y argument order, a classic gotcha.",
     tags: ['Improvement'],
     href: '/docs/math/radians',
   },
