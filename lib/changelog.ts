@@ -18,9 +18,17 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-29',
+    title: 'Power Query gets its own function reference page',
+    description:
+      '[Power Query](/power-query-functions) now has a dedicated, searchable reference page of its own, mirroring the [Excel Functions](/functions) page \u2014 every documented M function in one place, with live search.',
+    tags: ['Feature'],
+    href: '/power-query-functions',
+  },
+  {
+    date: '2026-12-29',
     title: 'A Functions dropdown in the top nav',
     description:
-      'The nav\u2019s "Functions" link is now a dropdown pointing to both function references on the site: [Excel Functions](/functions) and [Power Query](/docs/power-query), each showing a live count.',
+      'The nav\u2019s "Functions" link is now a dropdown pointing to both function references on the site: [Excel Functions](/functions) and [Power Query](/power-query-functions), each showing a live count.',
     tags: ['Improvement'],
   },
   {

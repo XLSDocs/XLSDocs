@@ -5,7 +5,7 @@ import { NavSearchButton } from './nav-search-button';
 import { ToolsMenu } from './tools-menu';
 import { FunctionsMenu } from './functions-menu';
 import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
-import { getFunctionCatalog, source } from '@/lib/source';
+import { getFunctionCatalog, getPowerQueryFunctions } from '@/lib/source';
 
 const NAV_LINKS = [
   { href: '/blog', label: 'Blog' },
@@ -17,7 +17,7 @@ const NAV_LINKS = [
 // Mobile has no hover dropdown — list every tool individually instead.
 const MOBILE_LINKS = [
   { href: '/functions', label: 'Functions' },
-  { href: '/docs/power-query', label: 'Power Query' },
+  { href: '/power-query-functions', label: 'Power Query' },
   { href: '/blog', label: 'Blog' },
   { href: '/tools/formula-builder', label: 'AI Formula Builder' },
   { href: '/tools/quick-fix', label: 'Quick Fix' },
@@ -33,9 +33,7 @@ const MOBILE_LINKS = [
 
 export function HomeNav() {
   const excelCount = getFunctionCatalog().reduce((sum, c) => sum + c.functions.length, 0);
-  const powerQueryCount = source
-    .getPages()
-    .filter((p) => p.slugs.length === 2 && p.slugs[0] === 'power-query').length;
+  const powerQueryCount = getPowerQueryFunctions().length;
 
   return (
     <header className="sticky top-0 z-40 border-b border-fd-border bg-fd-background/80 backdrop-blur-lg">

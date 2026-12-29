@@ -208,3 +208,30 @@ export function getFunctionCatalog(): FunctionCategory[] {
     // inherit that incidental ordering.
     .sort((a, b) => a.title.localeCompare(b.title));
 }
+
+export interface PowerQueryFunction {
+  slug: string;
+  title: string;
+  description?: string;
+  url: string;
+}
+
+/**
+ * Flat list of Power Query M-function pages, for /power-query-functions.
+ * Unlike getFunctionCatalog(), there's no 365/deprecated distinction here —
+ * those are Excel-release concepts that don't apply to M — and no category
+ * grouping, since every M function currently lives directly under the one
+ * `power-query` folder (no subcategories yet).
+ */
+export function getPowerQueryFunctions(): PowerQueryFunction[] {
+  return source
+    .getPages()
+    .filter((p) => p.slugs.length === 2 && p.slugs[0] === 'power-query')
+    .map((fn) => ({
+      slug: fn.slugs[1],
+      title: fn.data.title,
+      description: fn.data.description,
+      url: fn.url,
+    }))
+    .sort((a, b) => a.title.localeCompare(b.title));
+}

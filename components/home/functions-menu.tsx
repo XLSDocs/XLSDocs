@@ -49,7 +49,7 @@ export function FunctionsMenu({ excelCount, powerQueryCount }: FunctionsMenuProp
               <li>
                 <NavigationMenu.Link asChild>
                   <Link
-                    href="/docs/power-query"
+                    href="/power-query-functions"
                     className="flex items-start gap-3 rounded-lg border border-fd-border p-3 transition-colors hover:bg-fd-background"
                   >
                     <Braces className="mt-0.5 size-4 shrink-0 text-fd-primary" />
