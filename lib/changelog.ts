@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-29',
+    title: '3 more interactive function diagrams: FLOOR.MATH, FLOOR.PRECISE, CSCH',
+    description:
+      "250 functions now have a \"how it works\" diagram. [FLOOR.MATH](/docs/math/floor-math) and [CEILING.MATH](/docs/math/ceiling-math) have opposite default rounding directions for negative numbers \u2014 on the identical -5.5/2/-1 input, FLOOR.MATH(-5.5, 2, -1) returns -4 while CEILING.MATH(-5.5, 2, -1) returns -6. [FLOOR.PRECISE](/docs/math/floor-precise) is CEILING.PRECISE's mirror image, always rounding toward negative infinity. [CSCH](/docs/math/csch) joins the hyperbolic-reciprocal family, the reciprocal of SINH.",
+    tags: ['Improvement'],
+    href: '/docs/math/floor-math',
+  },
+  {
     date: '2026-12-28',
     title: "The footer grid's highlighted cells now shuffle on every visit",
     description:

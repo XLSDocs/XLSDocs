@@ -246,6 +246,9 @@ import { oct2hex } from './oct2hex';
 import { ceilingMath } from './ceiling-math';
 import { ceilingPrecise } from './ceiling-precise';
 import { isoCeiling } from './iso-ceiling';
+import { floorMath } from './floor-math';
+import { floorPrecise } from './floor-precise';
+import { csch } from './csch';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -496,4 +499,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   'ceiling-math': ceilingMath,
   'ceiling-precise': ceilingPrecise,
   'iso-ceiling': isoCeiling,
+  'floor-math': floorMath,
+  'floor-precise': floorPrecise,
+  csch,
 };
