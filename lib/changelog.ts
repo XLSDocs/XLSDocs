@@ -18,6 +18,13 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-29',
+    title: 'A Functions dropdown in the top nav',
+    description:
+      'The nav\u2019s "Functions" link is now a dropdown pointing to both function references on the site: [Excel Functions](/functions) and [Power Query](/docs/power-query), each showing a live count.',
+    tags: ['Improvement'],
+  },
+  {
+    date: '2026-12-29',
     title: '3 more interactive function diagrams: FLOOR.MATH, FLOOR.PRECISE, CSCH',
     description:
       "250 functions now have a \"how it works\" diagram. [FLOOR.MATH](/docs/math/floor-math) and [CEILING.MATH](/docs/math/ceiling-math) have opposite default rounding directions for negative numbers \u2014 on the identical -5.5/2/-1 input, FLOOR.MATH(-5.5, 2, -1) returns -4 while CEILING.MATH(-5.5, 2, -1) returns -6. [FLOOR.PRECISE](/docs/math/floor-precise) is CEILING.PRECISE's mirror image, always rounding toward negative infinity. [CSCH](/docs/math/csch) joins the hyperbolic-reciprocal family, the reciprocal of SINH.",
