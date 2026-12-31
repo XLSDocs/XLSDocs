@@ -47,6 +47,7 @@ const moreDocs = [
   { label: 'pbidocs.com', href: 'https://pbidocs.com', blurb: 'Power BI and DAX' },
   { label: 'fabdocs.dev', href: 'https://fabdocs.dev', blurb: 'Microsoft Fabric' },
   { label: 'tsqldocs.com', href: 'https://tsqldocs.com', blurb: 'SQL reference' },
+  { label: 'iedocs.dev', href: 'https://iedocs.dev', blurb: 'Manufacturing calculators' },
 ];
 
 export function Footer() {
@@ -90,7 +91,7 @@ export function Footer() {
         ))}
       </div>
       <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-4 border-t border-fd-border px-6 py-8 text-sm sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <p className="sm:col-span-2 lg:col-span-1 text-xs font-medium tracking-wider text-fd-muted-foreground uppercase">More docs</p>
+        <p className="sm:col-span-2 lg:col-span-4 text-xs font-medium tracking-wider text-fd-muted-foreground uppercase">More docs</p>
         <ul className="contents">
           {moreDocs.map((site) => (
             <li key={site.href}>
