@@ -40,23 +40,25 @@ const FOOTER_COLUMNS = [
       { href: '/terms', label: 'Terms' },
     ],
   },
-];
-
-// Sister docs sites, linked from every footer.
-const moreDocs = [
-  { label: 'pbidocs.com', href: 'https://pbidocs.com', blurb: 'Power BI and DAX' },
-  { label: 'fabdocs.dev', href: 'https://fabdocs.dev', blurb: 'Microsoft Fabric' },
-  { label: 'tsqldocs.com', href: 'https://tsqldocs.com', blurb: 'SQL reference' },
-  { label: 'iedocs.dev', href: 'https://iedocs.dev', blurb: 'Manufacturing calculators' },
+  {
+    // Sister sites, linked from every footer.
+    title: 'More docs',
+    links: [
+      { href: 'https://pbidocs.com', label: 'pbidocs.com: Power BI' },
+      { href: 'https://fabdocs.dev', label: 'fabdocs.dev: Fabric' },
+      { href: 'https://tsqldocs.com', label: 'tsqldocs.com: T-SQL' },
+      { href: 'https://iedocs.dev', label: 'iedocs.dev: Manufacturing' },
+    ],
+  },
 ];
 
 export function Footer() {
   return (
     <footer className="border-t border-fd-border">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.4fr_0.8fr_0.8fr_1.1fr] lg:gap-x-8">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Logo />
-          <p className="mt-3 max-w-2xs text-sm text-fd-muted-foreground">
+          <p className="mt-3 max-w-2xs text-balance text-sm text-fd-muted-foreground">
             The Excel reference built for the AI era.
           </p>
           <a
@@ -89,19 +91,6 @@ export function Footer() {
             </nav>
           </div>
         ))}
-      </div>
-      <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-4 border-t border-fd-border px-6 py-8 text-sm sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <p className="sm:col-span-2 lg:col-span-4 text-xs font-medium tracking-wider text-fd-muted-foreground uppercase">More docs</p>
-        <ul className="contents">
-          {moreDocs.map((site) => (
-            <li key={site.href}>
-              <a href={site.href} className="text-fd-muted-foreground transition-colors hover:text-fd-foreground">
-                {site.label}
-              </a>
-              <span className="block text-xs text-fd-muted-foreground">{site.blurb}</span>
-            </li>
-          ))}
-        </ul>
       </div>
       <div className="relative h-20 overflow-hidden border-t border-fd-border">
         <FooterGrid />
