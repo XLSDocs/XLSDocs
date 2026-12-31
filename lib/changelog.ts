@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-31',
+    title: '3 more interactive function diagrams: MAXA, MINA, HARMEAN',
+    description:
+      "268 functions now have a \"how it works\" diagram. [MAXA](/docs/statistical/maxa) and [MINA](/docs/statistical/mina) extend MAX/MIN to count text and logical values instead of skipping them \u2014 MAXA shows a stray TRUE outranking an all-negative range, MINA reuses MAX/MIN's own shared dataset to show a stray \"N/A\" dragging the result to 0. [HARMEAN](/docs/statistical/harmean) finds the true average speed for a two-leg trip (60 then 30 mph) at 40 \u2014 lower than AVERAGE's misleading 45.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/maxa',
+  },
+  {
+    date: '2026-12-31',
     title: '3 more interactive function diagrams: COVARIANCE.S, PEARSON, MODE.MULT',
     description:
       "265 functions now have a \"how it works\" diagram. [COVARIANCE.S](/docs/statistical/covariance-s) pairs with [COVARIANCE.P](/docs/statistical/covariance-p) on the identical CORREL dataset (2.0 vs 1.3333, the n\u22121-vs-n divisor gap). [PEARSON](/docs/statistical/pearson) is [CORREL](/docs/statistical/correl)'s legacy name, reusing its exact dataset to show the identical 1.00 result. [MODE.MULT](/docs/statistical/mode-mult) is the first diagram to spill two tied values at once \u2014 3 and 8 \u2014 where [MODE.SNGL](/docs/statistical/mode-sngl) could only report the first.",

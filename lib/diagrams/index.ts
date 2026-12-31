@@ -264,6 +264,9 @@ import { covarianceP } from './covariance-p';
 import { covarianceS } from './covariance-s';
 import { pearson } from './pearson';
 import { modeMult } from './mode-mult';
+import { maxa } from './maxa';
+import { mina } from './mina';
+import { harmean } from './harmean';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -532,4 +535,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   'covariance-s': covarianceS,
   pearson,
   'mode-mult': modeMult,
+  maxa,
+  mina,
+  harmean,
 };
