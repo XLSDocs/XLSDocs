@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2026-12-31',
+    title: '3 more interactive function diagrams: SECH, COMBINA, FACTDOUBLE',
+    description:
+      "253 functions now have a \"how it works\" diagram. [SECH](/docs/math/sech) completes the hyperbolic-reciprocal family alongside [COT](/docs/math/cot), [SEC](/docs/math/sec), [CSC](/docs/math/csc), [COTH](/docs/math/coth), and [CSCH](/docs/math/csch). [COMBINA](/docs/math/combina) allows repeated items where [COMBIN](/docs/math/combin) doesn't \u2014 on the identical 5-choose-3 input, COMBINA returns 35 against COMBIN's 10. [FACTDOUBLE](/docs/math/factdouble) multiplies only every other integer, a smaller, different result than plain [FACT](/docs/math/fact).",
+    tags: ['Improvement'],
+    href: '/docs/math/sech',
+  },
+  {
     date: '2026-12-29',
     title: 'Power Query gets its own function reference page',
     description:

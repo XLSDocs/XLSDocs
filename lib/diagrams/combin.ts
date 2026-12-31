@@ -14,6 +14,6 @@ export const combin: DiagramSpec = {
     { name: 'number', ref: 'A2', color: 'blue', badgeSide: 'left', note: 'A2 holds 5, the same total pool PERMUT uses.' },
     { name: 'number_chosen', ref: 'B2', color: 'red', badgeSide: 'left', note: 'B2 holds 3, the same number chosen PERMUT uses.' },
   ],
-  result: { ref: 'D2', note: 'COMBIN returns 10 — PERMUT(5,3)=60 divided by 3!=6, since COMBIN treats every ordering of the same 3 items as one single group. FACT(5)=120 is the common starting point both functions divide down from.' },
+  result: { ref: 'D2', note: 'COMBIN returns 10 — PERMUT(5,3)=60 divided by 3!=6, since COMBIN treats every ordering of the same 3 items as one single group. FACT(5)=120 is the common starting point both functions divide down from. On this identical 5/3 input, COMBINA (which allows the same item to be chosen more than once) returns 35.' },
   arrow: { from: 'B2', to: 'D2' },
 };

@@ -141,6 +141,8 @@ import { modeSngl } from './mode-sngl';
 import { fact } from './fact';
 import { permut } from './permut';
 import { combin } from './combin';
+import { combina } from './combina';
+import { factdouble } from './factdouble';
 import { geomean } from './geomean';
 import { correl } from './correl';
 import { address } from './address';
@@ -249,6 +251,7 @@ import { isoCeiling } from './iso-ceiling';
 import { floorMath } from './floor-math';
 import { floorPrecise } from './floor-precise';
 import { csch } from './csch';
+import { sech } from './sech';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -394,6 +397,8 @@ export const diagrams: Record<string, DiagramSpec> = {
   fact,
   permut,
   combin,
+  combina,
+  factdouble,
   geomean,
   correl,
   address,
@@ -502,4 +507,5 @@ export const diagrams: Record<string, DiagramSpec> = {
   'floor-math': floorMath,
   'floor-precise': floorPrecise,
   csch,
+  sech,
 };
