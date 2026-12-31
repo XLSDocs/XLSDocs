@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-31',
+    title: '3 more interactive function diagrams: SUMX2MY2, SUMX2PY2, SUMXMY2',
+    description:
+      "256 functions now have a \"how it works\" diagram. [SUMX2MY2](/docs/math/sumx2my2), [SUMX2PY2](/docs/math/sumx2py2), and [SUMXMY2](/docs/math/sumxmy2) all share the identical pair of arrays, X=(3,5,7) and Y=(1,2,4), to show how differently each one combines them: SUMX2MY2 subtracts the squares (62), SUMX2PY2 adds them (104), and SUMXMY2 squares the difference of each pair instead (22).",
+    tags: ['Improvement'],
+    href: '/docs/math/sumx2my2',
+  },
+  {
+    date: '2026-12-31',
     title: '3 more interactive function diagrams: SECH, COMBINA, FACTDOUBLE',
     description:
       "253 functions now have a \"how it works\" diagram. [SECH](/docs/math/sech) completes the hyperbolic-reciprocal family alongside [COT](/docs/math/cot), [SEC](/docs/math/sec), [CSC](/docs/math/csc), [COTH](/docs/math/coth), and [CSCH](/docs/math/csch). [COMBINA](/docs/math/combina) allows repeated items where [COMBIN](/docs/math/combin) doesn't \u2014 on the identical 5-choose-3 input, COMBINA returns 35 against COMBIN's 10. [FACTDOUBLE](/docs/math/factdouble) multiplies only every other integer, a smaller, different result than plain [FACT](/docs/math/fact).",

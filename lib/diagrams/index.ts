@@ -252,6 +252,9 @@ import { floorMath } from './floor-math';
 import { floorPrecise } from './floor-precise';
 import { csch } from './csch';
 import { sech } from './sech';
+import { sumx2my2 } from './sumx2my2';
+import { sumx2py2 } from './sumx2py2';
+import { sumxmy2 } from './sumxmy2';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -508,4 +511,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   'floor-precise': floorPrecise,
   csch,
   sech,
+  sumx2my2,
+  sumx2py2,
+  sumxmy2,
 };
