@@ -40,22 +40,22 @@ const FOOTER_COLUMNS = [
       { href: '/terms', label: 'Terms' },
     ],
   },
-  {
-    // Sister sites, linked from every footer.
-    title: 'More docs',
-    links: [
-      { href: 'https://pbidocs.com', label: 'pbidocs.com: Power BI' },
-      { href: 'https://fabdocs.dev', label: 'fabdocs.dev: Fabric' },
-      { href: 'https://tsqldocs.com', label: 'tsqldocs.com: T-SQL' },
-      { href: 'https://iedocs.dev', label: 'iedocs.dev: Manufacturing' },
-    ],
-  },
+];
+
+// Sister sites, linked from every footer. Rendered as its own two-column
+// block (not a plain FOOTER_COLUMNS entry) since a single narrow column
+// isn't wide enough to hold these labels without wrapping.
+const SIBLING_SITES = [
+  { href: 'https://pbidocs.com', label: 'pbidocs.com: Power BI' },
+  { href: 'https://fabdocs.dev', label: 'fabdocs.dev: Fabric' },
+  { href: 'https://tsqldocs.com', label: 'tsqldocs.com: T-SQL' },
+  { href: 'https://iedocs.dev', label: 'iedocs.dev: Manufacturing' },
 ];
 
 export function Footer() {
   return (
     <footer className="border-t border-fd-border">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.4fr_0.8fr_0.8fr_1.1fr] lg:gap-x-8">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.4fr_0.8fr_0.8fr_1fr_1fr] lg:gap-x-8">
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-3 max-w-2xs text-balance text-sm text-fd-muted-foreground">
@@ -91,6 +91,24 @@ export function Footer() {
             </nav>
           </div>
         ))}
+
+        <div className="lg:col-span-2">
+          <p className="text-xs font-medium tracking-wider text-fd-muted-foreground uppercase">
+            More docs
+          </p>
+          <nav className="mt-3 flex flex-col gap-2 text-sm text-fd-muted-foreground">
+            {SIBLING_SITES.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="group inline-flex w-fit items-center gap-1 transition-colors hover:text-fd-foreground"
+              >
+                {link.label}
+                <ArrowRight className="size-3 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
       <div className="relative h-20 overflow-hidden border-t border-fd-border">
         <FooterGrid />
