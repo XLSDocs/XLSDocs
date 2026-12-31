@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-31',
+    title: '3 more interactive function diagrams: RSQ, STEYX, COVARIANCE.P',
+    description:
+      "262 functions now have a \"how it works\" diagram. [RSQ](/docs/statistical/rsq), [STEYX](/docs/statistical/steyx), and [COVARIANCE.P](/docs/statistical/covariance-p) all extend the same perfect-fit dataset already used by [CORREL](/docs/statistical/correl), [SLOPE](/docs/statistical/slope), and [INTERCEPT](/docs/statistical/intercept): RSQ returns 1 (CORREL's own 1.00, squared), STEYX returns 0 (zero prediction error on a perfect line), and COVARIANCE.P returns 1.3333 \u2014 the raw, unnormalized number CORREL is built from.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/rsq',
+  },
+  {
+    date: '2026-12-31',
     title: '3 more interactive function diagrams: MDETERM, MINVERSE, MMULT',
     description:
       "259 functions now have a \"how it works\" diagram \u2014 the first matrix family, spilling a full grid of results rather than a single value. [MDETERM](/docs/math/mdeterm) finds a 2\u00d72 matrix's determinant (10), [MINVERSE](/docs/math/minverse) spills that same matrix's inverse across 4 cells, and [MMULT](/docs/math/mmult) multiplies the original matrix by that inverse to confirm it's correct \u2014 landing back on the identity matrix.",
