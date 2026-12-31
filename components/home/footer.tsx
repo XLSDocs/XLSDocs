@@ -42,9 +42,9 @@ const FOOTER_COLUMNS = [
   },
 ];
 
-// Sister sites, linked from every footer. Rendered as its own two-column
-// block (not a plain FOOTER_COLUMNS entry) since a single narrow column
-// isn't wide enough to hold these labels without wrapping.
+// Sister sites, linked from every footer. Kept separate from FOOTER_COLUMNS
+// since it needs its own minmax() grid track width (see below) rather than
+// a plain fr share, to keep these longer labels from wrapping.
 const SIBLING_SITES = [
   { href: 'https://pbidocs.com', label: 'pbidocs.com: Power BI' },
   { href: 'https://fabdocs.dev', label: 'fabdocs.dev: Fabric' },
@@ -55,7 +55,7 @@ const SIBLING_SITES = [
 export function Footer() {
   return (
     <footer className="border-t border-fd-border">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.4fr_0.8fr_0.8fr_1fr_1fr] lg:gap-x-8">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_minmax(230px,1.4fr)_0.7fr_0.7fr_minmax(230px,1.1fr)] lg:gap-x-8">
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-3 max-w-2xs text-balance text-sm text-fd-muted-foreground">
@@ -92,7 +92,7 @@ export function Footer() {
           </div>
         ))}
 
-        <div className="lg:col-span-2">
+        <div>
           <p className="text-xs font-medium tracking-wider text-fd-muted-foreground uppercase">
             More docs
           </p>
