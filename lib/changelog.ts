@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-31',
+    title: '3 more interactive function diagrams: MDETERM, MINVERSE, MMULT',
+    description:
+      "259 functions now have a \"how it works\" diagram \u2014 the first matrix family, spilling a full grid of results rather than a single value. [MDETERM](/docs/math/mdeterm) finds a 2\u00d72 matrix's determinant (10), [MINVERSE](/docs/math/minverse) spills that same matrix's inverse across 4 cells, and [MMULT](/docs/math/mmult) multiplies the original matrix by that inverse to confirm it's correct \u2014 landing back on the identity matrix.",
+    tags: ['Improvement'],
+    href: '/docs/math/mdeterm',
+  },
+  {
+    date: '2026-12-31',
     title: '3 more interactive function diagrams: SUMX2MY2, SUMX2PY2, SUMXMY2',
     description:
       "256 functions now have a \"how it works\" diagram. [SUMX2MY2](/docs/math/sumx2my2), [SUMX2PY2](/docs/math/sumx2py2), and [SUMXMY2](/docs/math/sumxmy2) all share the identical pair of arrays, X=(3,5,7) and Y=(1,2,4), to show how differently each one combines them: SUMX2MY2 subtracts the squares (62), SUMX2PY2 adds them (104), and SUMXMY2 squares the difference of each pair instead (22).",
