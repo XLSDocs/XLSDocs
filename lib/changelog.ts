@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-31',
+    title: '3 more interactive function diagrams: COVARIANCE.S, PEARSON, MODE.MULT',
+    description:
+      "265 functions now have a \"how it works\" diagram. [COVARIANCE.S](/docs/statistical/covariance-s) pairs with [COVARIANCE.P](/docs/statistical/covariance-p) on the identical CORREL dataset (2.0 vs 1.3333, the n\u22121-vs-n divisor gap). [PEARSON](/docs/statistical/pearson) is [CORREL](/docs/statistical/correl)'s legacy name, reusing its exact dataset to show the identical 1.00 result. [MODE.MULT](/docs/statistical/mode-mult) is the first diagram to spill two tied values at once \u2014 3 and 8 \u2014 where [MODE.SNGL](/docs/statistical/mode-sngl) could only report the first.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/covariance-s',
+  },
+  {
+    date: '2026-12-31',
     title: '3 more interactive function diagrams: RSQ, STEYX, COVARIANCE.P',
     description:
       "262 functions now have a \"how it works\" diagram. [RSQ](/docs/statistical/rsq), [STEYX](/docs/statistical/steyx), and [COVARIANCE.P](/docs/statistical/covariance-p) all extend the same perfect-fit dataset already used by [CORREL](/docs/statistical/correl), [SLOPE](/docs/statistical/slope), and [INTERCEPT](/docs/statistical/intercept): RSQ returns 1 (CORREL's own 1.00, squared), STEYX returns 0 (zero prediction error on a perfect line), and COVARIANCE.P returns 1.3333 \u2014 the raw, unnormalized number CORREL is built from.",
