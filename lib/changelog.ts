@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2026-12-31',
+    title: '3 more interactive function diagrams: FREQUENCY, BITLSHIFT, BITRSHIFT',
+    description:
+      "271 functions now have a \"how it works\" diagram. [FREQUENCY](/docs/statistical/frequency) sorts 5 values into 3 bins, spilling every count at once \u2014 the formula behind a histogram. [BITLSHIFT](/docs/engineering/bitlshift) and [BITRSHIFT](/docs/engineering/bitrshift) are a genuine round trip: shifting 3 left by 2 gives 12, then shifting 12 right by 2 lands back on 3, with no bits lost.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/frequency',
+  },
+  {
+    date: '2026-12-31',
     title: '3 more interactive function diagrams: MAXA, MINA, HARMEAN',
     description:
       "268 functions now have a \"how it works\" diagram. [MAXA](/docs/statistical/maxa) and [MINA](/docs/statistical/mina) extend MAX/MIN to count text and logical values instead of skipping them \u2014 MAXA shows a stray TRUE outranking an all-negative range, MINA reuses MAX/MIN's own shared dataset to show a stray \"N/A\" dragging the result to 0. [HARMEAN](/docs/statistical/harmean) finds the true average speed for a two-leg trip (60 then 30 mph) at 40 \u2014 lower than AVERAGE's misleading 45.",

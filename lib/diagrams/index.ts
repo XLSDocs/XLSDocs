@@ -267,6 +267,9 @@ import { modeMult } from './mode-mult';
 import { maxa } from './maxa';
 import { mina } from './mina';
 import { harmean } from './harmean';
+import { frequency } from './frequency';
+import { bitlshift } from './bitlshift';
+import { bitrshift } from './bitrshift';
 
 /** Keyed by lowercase function name. Add one line per new spec file. */
 export const diagrams: Record<string, DiagramSpec> = {
@@ -538,4 +541,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   maxa,
   mina,
   harmean,
+  frequency,
+  bitlshift,
+  bitrshift,
 };
