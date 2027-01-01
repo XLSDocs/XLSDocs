@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2027-01-01',
+    title: '3 more interactive function diagrams: DMAX, DMIN, DGET',
+    description:
+      "277 functions now have a \"how it works\" diagram. [DMAX](/docs/database/dmax) and [DMIN](/docs/database/dmin) find the largest and smallest value in a field restricted to matching records, reusing DSUM's database and criteria layout. [DGET](/docs/database/dget) has a stricter contract than VLOOKUP or XLOOKUP \u2014 it only returns a value when criteria match exactly one record, erroring instead of guessing if 0 or 2+ records match.",
+    tags: ['Improvement'],
+    href: '/docs/database/dmax',
+  },
+  {
+    date: '2027-01-01',
     title: '3 more interactive function diagrams: DSUM, DAVERAGE, DCOUNT',
     description:
       "274 functions now have a \"how it works\" diagram \u2014 the first for Excel's database (D-) function family. [DSUM](/docs/database/dsum) and [DAVERAGE](/docs/database/daverage) total and average a field using a separate criteria range instead of inline conditions. [DCOUNT](/docs/database/dcount) only counts numeric values \u2014 its diagram shows a matching record skipped entirely because its field holds text, not a number.",

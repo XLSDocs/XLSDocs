@@ -2,6 +2,9 @@ import type { DiagramSpec } from './types';
 import { dsum } from './dsum';
 import { daverage } from './daverage';
 import { dcount } from './dcount';
+import { dmax } from './dmax';
+import { dmin } from './dmin';
+import { dget } from './dget';
 import { ifFn } from './if';
 import { xlookup } from './xlookup';
 import { vlookup } from './vlookup';
@@ -550,4 +553,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   dsum,
   daverage,
   dcount,
+  dmax,
+  dmin,
+  dget,
 };
