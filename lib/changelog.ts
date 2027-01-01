@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2027-01-01',
+    title: '3 more interactive function diagrams: DSUM, DAVERAGE, DCOUNT',
+    description:
+      "274 functions now have a \"how it works\" diagram \u2014 the first for Excel's database (D-) function family. [DSUM](/docs/database/dsum) and [DAVERAGE](/docs/database/daverage) total and average a field using a separate criteria range instead of inline conditions. [DCOUNT](/docs/database/dcount) only counts numeric values \u2014 its diagram shows a matching record skipped entirely because its field holds text, not a number.",
+    tags: ['Improvement'],
+    href: '/docs/database/dsum',
+  },
+  {
     date: '2026-12-31',
     title: '3 more interactive function diagrams: FREQUENCY, BITLSHIFT, BITRSHIFT',
     description:

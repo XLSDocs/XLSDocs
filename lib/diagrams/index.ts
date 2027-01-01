@@ -1,4 +1,7 @@
 import type { DiagramSpec } from './types';
+import { dsum } from './dsum';
+import { daverage } from './daverage';
+import { dcount } from './dcount';
 import { ifFn } from './if';
 import { xlookup } from './xlookup';
 import { vlookup } from './vlookup';
@@ -544,4 +547,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   frequency,
   bitlshift,
   bitrshift,
+  dsum,
+  daverage,
+  dcount,
 };
