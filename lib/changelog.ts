@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2027-01-02',
+    title: '3 more interactive function diagrams: SKEW, SKEW.P, KURT',
+    description:
+      "292 functions now have a \"how it works\" diagram. [SKEW](/docs/statistical/skew) and [SKEW.P](/docs/statistical/skew-p) measure the same single-outlier dataset's asymmetry, landing on 0.8185 vs. a smaller 0.66. [KURT](/docs/statistical/kurt) measures the same data's tail weight instead \u2014 0.9406, heavier-tailed than a normal distribution.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/skew',
+  },
+  {
+    date: '2027-01-02',
     title: '3 more interactive function diagrams: STDEVPA, WORKDAY.INTL, NETWORKDAYS.INTL',
     description:
       "289 functions now have a \"how it works\" diagram. [STDEVPA](/docs/statistical/stdevpa) closes out the text-inclusive variance family. [WORKDAY.INTL](/docs/date/workday-intl) and [NETWORKDAYS.INTL](/docs/date/networkdays-intl) repeat WORKDAY and NETWORKDAYS' exact same inputs with a Friday/Saturday weekend instead of Saturday/Sunday \u2014 landing on a different date and counting a different number of working days on the identical data.",

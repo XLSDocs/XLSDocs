@@ -17,6 +17,9 @@ import { stdeva } from './stdeva';
 import { stdevpa } from './stdevpa';
 import { workdayIntl } from './workday-intl';
 import { networkdaysIntl } from './networkdays-intl';
+import { skew } from './skew';
+import { skewP } from './skew-p';
+import { kurt } from './kurt';
 import { ifFn } from './if';
 import { xlookup } from './xlookup';
 import { vlookup } from './vlookup';
@@ -580,4 +583,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   stdevpa,
   'workday-intl': workdayIntl,
   'networkdays-intl': networkdaysIntl,
+  skew,
+  'skew-p': skewP,
+  kurt,
 };
