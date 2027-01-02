@@ -5,6 +5,9 @@ import { dcount } from './dcount';
 import { dmax } from './dmax';
 import { dmin } from './dmin';
 import { dget } from './dget';
+import { dcounta } from './dcounta';
+import { dproduct } from './dproduct';
+import { dstdev } from './dstdev';
 import { ifFn } from './if';
 import { xlookup } from './xlookup';
 import { vlookup } from './vlookup';
@@ -556,4 +559,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   dmax,
   dmin,
   dget,
+  dcounta,
+  dproduct,
+  dstdev,
 };

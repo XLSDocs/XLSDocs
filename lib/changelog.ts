@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2027-01-01',
+    title: '3 more interactive function diagrams: DCOUNTA, DPRODUCT, DSTDEV',
+    description:
+      "280 functions now have a \"how it works\" diagram. [DCOUNTA](/docs/database/dcounta) counts both a number and a text value on the same records where [DCOUNT](/docs/database/dcount) skips the text one \u2014 same data, 2 vs 1. [DPRODUCT](/docs/database/dproduct) compounds 3 successive growth rates into a single multiplier. [DSTDEV](/docs/database/dstdev) estimates sample standard deviation \u2014 literally the square root of DVAR on the same matching records.",
+    tags: ['Improvement'],
+    href: '/docs/database/dcounta',
+  },
+  {
+    date: '2027-01-01',
     title: '3 more interactive function diagrams: DMAX, DMIN, DGET',
     description:
       "277 functions now have a \"how it works\" diagram. [DMAX](/docs/database/dmax) and [DMIN](/docs/database/dmin) find the largest and smallest value in a field restricted to matching records, reusing DSUM's database and criteria layout. [DGET](/docs/database/dget) has a stricter contract than VLOOKUP or XLOOKUP \u2014 it only returns a value when criteria match exactly one record, erroring instead of guessing if 0 or 2+ records match.",
