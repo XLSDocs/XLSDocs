@@ -8,6 +8,9 @@ import { dget } from './dget';
 import { dcounta } from './dcounta';
 import { dproduct } from './dproduct';
 import { dstdev } from './dstdev';
+import { dvar } from './dvar';
+import { dvarp } from './dvarp';
+import { dstdevp } from './dstdevp';
 import { ifFn } from './if';
 import { xlookup } from './xlookup';
 import { vlookup } from './vlookup';
@@ -562,4 +565,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   dcounta,
   dproduct,
   dstdev,
+  dvar,
+  dvarp,
+  dstdevp,
 };

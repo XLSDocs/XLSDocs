@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2027-01-01',
+    title: '3 more interactive function diagrams: DVAR, DVARP, DSTDEVP — database family complete',
+    description:
+      "283 functions now have a \"how it works\" diagram \u2014 all 12 of Excel's database (D-) functions now have one. [DVAR](/docs/database/dvar) and [DVARP](/docs/database/dvarp) estimate sample vs. population variance on the same 2 records, landing on 7,220,000 vs. exactly half that, 3,610,000. [DSTDEVP](/docs/database/dstdevp) is DVARP's square root \u2014 a clean 1,900, precisely how far each matching record sits from the mean.",
+    tags: ['Improvement'],
+    href: '/docs/database/dvar',
+  },
+  {
+    date: '2027-01-01',
     title: '3 more interactive function diagrams: DCOUNTA, DPRODUCT, DSTDEV',
     description:
       "280 functions now have a \"how it works\" diagram. [DCOUNTA](/docs/database/dcounta) counts both a number and a text value on the same records where [DCOUNT](/docs/database/dcount) skips the text one \u2014 same data, 2 vs 1. [DPRODUCT](/docs/database/dproduct) compounds 3 successive growth rates into a single multiplier. [DSTDEV](/docs/database/dstdev) estimates sample standard deviation \u2014 literally the square root of DVAR on the same matching records.",
