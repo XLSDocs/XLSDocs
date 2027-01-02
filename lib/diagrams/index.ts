@@ -14,6 +14,9 @@ import { dstdevp } from './dstdevp';
 import { vara } from './vara';
 import { varpa } from './varpa';
 import { stdeva } from './stdeva';
+import { stdevpa } from './stdevpa';
+import { workdayIntl } from './workday-intl';
+import { networkdaysIntl } from './networkdays-intl';
 import { ifFn } from './if';
 import { xlookup } from './xlookup';
 import { vlookup } from './vlookup';
@@ -574,4 +577,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   vara,
   varpa,
   stdeva,
+  stdevpa,
+  'workday-intl': workdayIntl,
+  'networkdays-intl': networkdaysIntl,
 };

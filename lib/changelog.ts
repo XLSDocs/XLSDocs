@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2027-01-02',
+    title: '3 more interactive function diagrams: STDEVPA, WORKDAY.INTL, NETWORKDAYS.INTL',
+    description:
+      "289 functions now have a \"how it works\" diagram. [STDEVPA](/docs/statistical/stdevpa) closes out the text-inclusive variance family. [WORKDAY.INTL](/docs/date/workday-intl) and [NETWORKDAYS.INTL](/docs/date/networkdays-intl) repeat WORKDAY and NETWORKDAYS' exact same inputs with a Friday/Saturday weekend instead of Saturday/Sunday \u2014 landing on a different date and counting a different number of working days on the identical data.",
+    tags: ['Improvement'],
+    href: '/docs/date/workday-intl',
+  },
+  {
+    date: '2027-01-02',
     title: '3 more interactive function diagrams: VARA, VARPA, STDEVA',
     description:
       "286 functions now have a \"how it works\" diagram. [VARA](/docs/statistical/vara) and [VARPA](/docs/statistical/varpa) count a text value as 0 instead of skipping it, pushing sample variance to 4666.67 and population variance to 3500 \u2014 vs. VAR.S and VAR.P's 1600 and 1066.67 on the same genuine numbers. [STDEVA](/docs/statistical/stdeva) is VARA's square root, \u224868.31.",
