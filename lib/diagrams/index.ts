@@ -11,6 +11,9 @@ import { dstdev } from './dstdev';
 import { dvar } from './dvar';
 import { dvarp } from './dvarp';
 import { dstdevp } from './dstdevp';
+import { vara } from './vara';
+import { varpa } from './varpa';
+import { stdeva } from './stdeva';
 import { ifFn } from './if';
 import { xlookup } from './xlookup';
 import { vlookup } from './vlookup';
@@ -568,4 +571,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   dvar,
   dvarp,
   dstdevp,
+  vara,
+  varpa,
+  stdeva,
 };

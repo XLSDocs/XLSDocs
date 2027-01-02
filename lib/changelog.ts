@@ -17,6 +17,14 @@ export interface ChangelogEntry {
 // so entry order in this file doesn't have to be kept perfectly chronological.
 const entries: ChangelogEntry[] = [
   {
+    date: '2027-01-02',
+    title: '3 more interactive function diagrams: VARA, VARPA, STDEVA',
+    description:
+      "286 functions now have a \"how it works\" diagram. [VARA](/docs/statistical/vara) and [VARPA](/docs/statistical/varpa) count a text value as 0 instead of skipping it, pushing sample variance to 4666.67 and population variance to 3500 \u2014 vs. VAR.S and VAR.P's 1600 and 1066.67 on the same genuine numbers. [STDEVA](/docs/statistical/stdeva) is VARA's square root, \u224868.31.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/vara',
+  },
+  {
     date: '2027-01-01',
     title: '3 more interactive function diagrams: DVAR, DVARP, DSTDEVP — database family complete',
     description:
