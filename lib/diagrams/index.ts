@@ -23,6 +23,9 @@ import { kurt } from './kurt';
 import { percentrankInc } from './percentrank-inc';
 import { percentrankExc } from './percentrank-exc';
 import { trimmean } from './trimmean';
+import { normDist } from './norm-dist';
+import { normSDist } from './norm-s-dist';
+import { normInv } from './norm-inv';
 import { ifFn } from './if';
 import { xlookup } from './xlookup';
 import { vlookup } from './vlookup';
@@ -592,4 +595,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   'percentrank-inc': percentrankInc,
   'percentrank-exc': percentrankExc,
   trimmean,
+  'norm-dist': normDist,
+  'norm-s-dist': normSDist,
+  'norm-inv': normInv,
 };

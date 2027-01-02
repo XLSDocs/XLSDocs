@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2027-01-02',
+    title: '3 more interactive function diagrams: NORM.DIST, NORM.S.DIST, NORM.INV',
+    description:
+      "298 functions now have a \"how it works\" diagram \u2014 the first for Excel's normal distribution functions. [NORM.DIST](/docs/statistical/norm-dist), [NORM.S.DIST](/docs/statistical/norm-s-dist), and [NORM.INV](/docs/statistical/norm-inv) all run through one real IQ example (mean 100, SD 15): a score of 115 lands at 0.8413 either way, and NORM.INV rounds 0.9772 back to the exact 130 NORM.DIST derived it from.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/norm-dist',
+  },
+  {
+    date: '2027-01-02',
     title: '3 more interactive function diagrams: PERCENTRANK.INC, PERCENTRANK.EXC, TRIMMEAN',
     description:
       "295 functions now have a \"how it works\" diagram. [PERCENTRANK.INC](/docs/statistical/percentrank-inc) finds a dataset's own minimum ranks at exactly 0 \u2014 [PERCENTRANK.EXC](/docs/statistical/percentrank-exc) never returns exactly 0 or 1, landing on 0.2 instead for that same value. [TRIMMEAN](/docs/statistical/trimmean) trims a single 100 outlier out of a 10-value dataset, averaging 5.5 where AVERAGE returns 14.5.",
