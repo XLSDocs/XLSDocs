@@ -20,6 +20,9 @@ import { networkdaysIntl } from './networkdays-intl';
 import { skew } from './skew';
 import { skewP } from './skew-p';
 import { kurt } from './kurt';
+import { percentrankInc } from './percentrank-inc';
+import { percentrankExc } from './percentrank-exc';
+import { trimmean } from './trimmean';
 import { ifFn } from './if';
 import { xlookup } from './xlookup';
 import { vlookup } from './vlookup';
@@ -586,4 +589,7 @@ export const diagrams: Record<string, DiagramSpec> = {
   skew,
   'skew-p': skewP,
   kurt,
+  'percentrank-inc': percentrankInc,
+  'percentrank-exc': percentrankExc,
+  trimmean,
 };

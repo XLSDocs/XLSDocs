@@ -18,6 +18,14 @@ export interface ChangelogEntry {
 const entries: ChangelogEntry[] = [
   {
     date: '2027-01-02',
+    title: '3 more interactive function diagrams: PERCENTRANK.INC, PERCENTRANK.EXC, TRIMMEAN',
+    description:
+      "295 functions now have a \"how it works\" diagram. [PERCENTRANK.INC](/docs/statistical/percentrank-inc) finds a dataset's own minimum ranks at exactly 0 \u2014 [PERCENTRANK.EXC](/docs/statistical/percentrank-exc) never returns exactly 0 or 1, landing on 0.2 instead for that same value. [TRIMMEAN](/docs/statistical/trimmean) trims a single 100 outlier out of a 10-value dataset, averaging 5.5 where AVERAGE returns 14.5.",
+    tags: ['Improvement'],
+    href: '/docs/statistical/trimmean',
+  },
+  {
+    date: '2027-01-02',
     title: '3 more interactive function diagrams: SKEW, SKEW.P, KURT',
     description:
       "292 functions now have a \"how it works\" diagram. [SKEW](/docs/statistical/skew) and [SKEW.P](/docs/statistical/skew-p) measure the same single-outlier dataset's asymmetry, landing on 0.8185 vs. a smaller 0.66. [KURT](/docs/statistical/kurt) measures the same data's tail weight instead \u2014 0.9406, heavier-tailed than a normal distribution.",
